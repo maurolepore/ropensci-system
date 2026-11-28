@@ -61,7 +61,37 @@ Keep the surrounding lines (`languages <- ...`, `stat_chks$percentile <- 100 * .
 
 - [ ] **Step 2: Run the pkgcheck test suite.** `devtools::test()` (or `Rscript -e 'devtools::test()'`). Expected: all pass; snapshots unchanged. If a snapshot diff appears, inspect whether it is a legitimate new flag (only acceptable if a `files_*` measure is genuinely in a tail in that fixture) and accept with `testthat::snapshot_accept()` only after review.
 
-- [ ] **Step 3: Add a regression check (optional but recommended).** Either a small unit test calling `stats_checks()` on a constructed summary where a `files_*` measure is at an extreme percentile, asserting `noteworthy == TRUE`, or document the behavior in the wiki. Given the test harness uses `fake_pkgstats_test_data`, a focused test may be awkward; prefer adding a note to the wiki concept if skipping.
+- [ ] **Step 3: Add a regression check (recommended).** `fmt_pkgstats_info()` recomputes the summary internally, so inject an extreme `files_R` by monkey-patching `pkgstats::pkgstats_summary` (verified working: files_R = 1e6 -> percentile 100, noteworthy TRUE). Create `tests/testthat/test-pkgstats-noteworthy.R`:
+
+```r
+test_that("files_* measures in the tail are flagged noteworthy (#462)", {
+    Sys.setenv(PKGCHECK_TESTS = "true")
+    f <- system.file("extdata", "pkgstats_9.9.tar.gz", package = "pkgstats")
+    path <- pkgstats::extract_tarball(f)
+    s <- pkgstats::pkgstats(path)
+    s$path <- path
+    orig <- pkgstats::pkgstats_summary
+    ns <- asNamespace("pkgstats")
+    unlockBinding("pkgstats_summary", ns)
+    assign("pkgstats_summary", function(x) {
+        r <- orig(x)
+        r$files_R <- 1e6
+        attr(r, "path") <- x$path
+        r
+    }, envir = ns)
+    on.exit({
+        unlockBinding("pkgstats_summary", ns)
+        assign("pkgstats_summary", orig, envir = ns)
+        lockBinding("pkgstats_summary", ns)
+    }, add = TRUE)
+    lockBinding("pkgstats_summary", ns)
+    out <- pkgcheck:::fmt_pkgstats_info(s)
+    row <- out[out$measure == "files_R", ]
+    expect_true(isTRUE(row$noteworthy))
+})
+```
+
+With the override present this test fails (noteworthy becomes `""`); with it removed it passes.
 
 - [ ] **Step 4: Update NEWS.md** with a one-line entry under the development version: "Fixed: `files_*` measures in the upper/lower 5th percentile are now flagged as noteworthy (previously suppressed)."
 
