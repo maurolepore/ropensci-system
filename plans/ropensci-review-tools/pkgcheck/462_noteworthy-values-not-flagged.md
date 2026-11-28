@@ -87,7 +87,8 @@ test_that("files_* measures in the tail are flagged noteworthy (#462)", {
     lockBinding("pkgstats_summary", ns)
     out <- pkgcheck:::fmt_pkgstats_info(s)
     row <- out[out$measure == "files_R", ]
-    expect_true(isTRUE(row$noteworthy))
+    # noteworthy is stored as "TRUE"/"" (character) after fmt_pkgstats_info
+    expect_equal(row$noteworthy, "TRUE")
 })
 ```
 
