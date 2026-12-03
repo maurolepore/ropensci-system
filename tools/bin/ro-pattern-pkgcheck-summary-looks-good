@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF'
+The summary of `check package` shows the package is in general good shape.
+RO_TEMPLATE_EOF

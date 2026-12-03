@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF'
+Please expand the goodpractice details and consider addressing it's findings. You may also like [`jarl check .`](https://jarl.etiennebacher.com/) and [`checktor::checktor()`](https://r-pkg.thecoatlessprofessor.com/checktor/).
+RO_TEMPLATE_EOF
+
