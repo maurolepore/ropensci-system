@@ -9,6 +9,6 @@ https://github.com/<OWNER>/<REPO>/graphs/code-frequency
 
 Also, unfortunately we currently have a relatively large backlog and several unavailable editors, so I'm prioritizing the packages that have been on the queue the longest. 
 
-I'll put this submission on hold and let the bot remind us to every 3 months and up to 1 year. At each reminder we can re-assess the stability of the package. 
+I'll put this submission on [hold](https://devguide.ropensci.org/softwarereview_policies.html#policiesreviewprocess) and let the bot remind us to every 3 months and up to 1 year. At each reminder we can re-assess the stability of the package. 
 
 RO_TEMPLATE_EOF
