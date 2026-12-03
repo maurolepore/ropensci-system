@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF'
+The statistical properties of this package show a large amount of code
+
+TODO ADD LINK
+
+TODO ADD IMAGE
+
+We're running some experiments to better understand how to handle larger submissions like this one. But unfortunately I don't expect a solution within my current 3-months Editor-in-Chief rotation, so I'll put this submission on hold to prioritize other "typical", smaller submissions.
+
+The editorial policy about hold is [documented here](https://devguide.ropensci.org/softwarereview_policies.html#policiesreviewprocess). Every three months and up to 1 year, we'll get reminders to review the holding label, and then we can discuss your continued interest and our capacity at the time.
+
+Alternatively, you may consider identifying the core functionality and extract it into a smaller package that is still useful. In that case you may close this submission and open a new one with the extracted package.
+RO_TEMPLATE_EOF

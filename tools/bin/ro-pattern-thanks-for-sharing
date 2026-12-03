@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF'
+Thanks so much for sharing your work with the rOpenSci community.
+RO_TEMPLATE_EOF
