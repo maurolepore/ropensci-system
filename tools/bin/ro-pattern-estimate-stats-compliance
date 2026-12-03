@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF'
+You can use this [skill](https://github.com/ropensci-review-tools/ropensci-skills/blob/main/skills/run-srr-compliance/SKILL.md) to estimate feasibility and pick a submission category, before doing any formal srr compliance work.
+RO_TEMPLATE_EOF
