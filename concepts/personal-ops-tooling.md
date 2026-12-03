@@ -106,6 +106,9 @@ sources:
   - id: learn-checklist-for-any-role-template
     title: tools/bin/ro-learn-checklist-for-any-role
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-checklist-for-any-role
+  - id: assess-stats-compliance-template
+    title: tools/bin/ro-learn-assess-stats-compliance
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-assess-stats-compliance
   - id: new-script
     title: tools/bin/ro-new
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-new
@@ -157,7 +160,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, and `ro-learn-checklist-for-any-role`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, and `ro-learn-assess-stats-compliance`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -180,6 +183,7 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `checklist-blog-new-editor`[^checklist-blog-new-editor-template] | Details to collect from a new editor for their welcome blog post - full name and preferred spelling, headshot, links, the date they joined, a bio, and a quote about why they joined; links to the 2024 editors post as an example. |
 | `checklist-rotate-gh-pat-in-server`[^checklist-rotate-gh-pat-in-server-template] | Checklist for rotating the GitHub PAT used in the roreviewapi server's `.env` - create and test a new token, update the `.env` and restart the service, notify staff, and revoke the old token; printed by `ro-checklist-rotate-gh-pat-in-server`. |
 | `learn-checklist-for-any-role`[^learn-checklist-for-any-role-template] | Prompt for a terse, action-oriented workflow checklist for any rOpenSci role based strictly on one dev-guide URL - required R and bot commands, deadlines, and direct links in sequence, optional background and style nits in a separate tail section, output escaped for pasting into a GitHub issue; printed by `ro-learn-checklist-for-any-role`. |
+| `assess-stats-compliance`[^assess-stats-compliance-template] | Prompt to assess whether an R package is likely to meet rOpenSci's Statistical Software peer review standards and which category fits best - downloads the General and category-specific standards with `srr`, judges every standard Y/N/NA on potential compliance, scores each set as Y / (Y + N + NA), and writes a verifiable report to `srr/standards-compliance.md`; printed by `ro-learn-assess-stats-compliance`. |
 
 ## Related
 
@@ -216,6 +220,7 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 [^pattern-see-goodpractice-template]: Source pattern-see-goodpractice-template - see frontmatter `sources`.
 [^pattern-use-pkgdown-github-pages-template]: Source pattern-use-pkgdown-github-pages-template - see frontmatter `sources`.
 [^learn-checklist-for-any-role-template]: Source learn-checklist-for-any-role-template - see frontmatter `sources`.
+[^assess-stats-compliance-template]: Source `assess-stats-compliance-template` - see frontmatter `sources`.
 [^ro-script]: Source `ro-script` - see frontmatter `sources`.
 [^bot-commands-script]: Source `bot-commands-script` - see frontmatter `sources`.
 [^new-script]: Source `new-script` - see frontmatter `sources`.
