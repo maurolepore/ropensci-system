@@ -97,6 +97,12 @@ sources:
   - id: pattern-see-goodpractice-template
     title: tools/bin/ro-pattern-see-goodpractice
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-see-goodpractice
+  - id: pattern-address-goodpractice-template
+    title: tools/bin/ro-pattern-address-goodpractice
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-address-goodpractice
+  - id: pattern-pkgcheck-summary-looks-good-template
+    title: tools/bin/ro-pattern-pkgcheck-summary-looks-good
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-pkgcheck-summary-looks-good
   - id: pattern-use-pkgdown-github-pages-template
     title: tools/bin/ro-pattern-use-pkgdown-github-pages
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-use-pkgdown-github-pages
@@ -160,7 +166,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, and `ro-learn-assess-stats-compliance`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, and `ro-learn-assess-stats-compliance`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -175,6 +181,8 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `pattern-large-repo`[^pattern-large-repo-template] | Ready-to-paste note asking the author to remove large, unnecessary files from the `.git` history, pointing to `git-filter-repo` as recommended by `git filter-branch --help`; printed by `ro-pattern-large-repo`. |
 | `pattern-large-codebase`[^pattern-large-codebase-template] | Ready-to-paste hold note for a submission whose statistical properties show a large amount of code: it will be put on hold to prioritize smaller submissions, links the editorial hold policy with 3-month/1-year reminders, and suggests extracting core functionality into a smaller package; has `TODO ADD LINK` and `TODO ADD IMAGE` placeholders to fill in; printed by `ro-pattern-large-codebase`. |
 | `pattern-see-goodpractice`[^pattern-see-goodpractice-template] | Ready-to-paste comment directing the author to the details, particularly the recommendations in the "goodpractice" section; printed by `ro-pattern-see-goodpractice`. |
+| `pattern-address-goodpractice`[^pattern-address-goodpractice-template] | Ready-to-paste comment asking the author to expand the goodpractice details and consider addressing its findings, also suggesting `jarl check .` and `checktor::checktor()`; printed by `ro-pattern-address-goodpractice`. |
+| `pattern-pkgcheck-summary-looks-good`[^pattern-pkgcheck-summary-looks-good-template] | Ready-to-paste one-line comment stating that the `check package` summary shows the package is in general good shape; printed by `ro-pattern-pkgcheck-summary-looks-good`. |
 | `pattern-use-pkgdown-github-pages`[^pattern-use-pkgdown-github-pages-template] | Ready-to-paste note that a pkgdown site is already present in the branch, linking to `usethis::use_pkgdown_github_pages()` for publishing it to the `gh-pages` branch; printed by `ro-pattern-use-pkgdown-github-pages`. |
 | `pattern-thanks-for-sharing`[^pattern-thanks-for-sharing-template] | Ready-to-paste one-line comment thanking the author for sharing their work with the rOpenSci community; printed by `ro-pattern-thanks-for-sharing`. |
 | `checklist-onboard-editor`[^checklist-onboard-editor-template] | Onboarding checklist for a new guest or full editor - the details to collect, the links used at each step, the full-editor and guest-editor setup items (each split into Invite and Confirm sub-tasks), and a hidden TODO block for items to send in one email. |
@@ -218,6 +226,8 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 [^pattern-large-backlog-template]: Source pattern-large-backlog-template - see frontmatter `sources`.
 [^pattern-large-repo-template]: Source pattern-large-repo-template - see frontmatter `sources`.
 [^pattern-see-goodpractice-template]: Source pattern-see-goodpractice-template - see frontmatter `sources`.
+[^pattern-address-goodpractice-template]: Source `pattern-address-goodpractice-template` - see frontmatter `sources`.
+[^pattern-pkgcheck-summary-looks-good-template]: Source `pattern-pkgcheck-summary-looks-good-template` - see frontmatter `sources`.
 [^pattern-use-pkgdown-github-pages-template]: Source pattern-use-pkgdown-github-pages-template - see frontmatter `sources`.
 [^learn-checklist-for-any-role-template]: Source learn-checklist-for-any-role-template - see frontmatter `sources`.
 [^assess-stats-compliance-template]: Source `assess-stats-compliance-template` - see frontmatter `sources`.
