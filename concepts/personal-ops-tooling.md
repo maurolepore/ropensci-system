@@ -70,6 +70,9 @@ sources:
   - id: checklist-rotate-gh-pat-in-server-template
     title: tools/bin/ro-checklist-rotate-gh-pat-in-server
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-checklist-rotate-gh-pat-in-server
+  - id: checklist-workday-script
+    title: tools/bin/ro-checklist-workday
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-checklist-workday
   - id: pattern-stats-template
     title: tools/bin/ro-pattern-stats-need-pre-submission
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-stats-need-pre-submission
@@ -85,12 +88,18 @@ sources:
   - id: pattern-large-repo-template
     title: tools/bin/ro-pattern-large-repo
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-large-repo
+  - id: pattern-large-codebase-template
+    title: tools/bin/ro-pattern-large-codebase
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-large-codebase
   - id: pattern-see-goodpractice-template
     title: tools/bin/ro-pattern-see-goodpractice
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-see-goodpractice
   - id: pattern-use-pkgdown-github-pages-template
     title: tools/bin/ro-pattern-use-pkgdown-github-pages
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-use-pkgdown-github-pages
+  - id: pattern-thanks-for-sharing-template
+    title: tools/bin/ro-pattern-thanks-for-sharing
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-thanks-for-sharing
   - id: learn-checklist-for-any-role-template
     title: tools/bin/ro-learn-checklist-for-any-role
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-checklist-for-any-role
@@ -121,6 +130,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-bot-alert-if-down` | script in the owner's `~/git/bin/`, outside this repo[^alert-script] | Health-check the review API. The [roreviewapi](./roreviewapi.md) plumber API has no route at `/`, so a healthy server answers HTTP 404 at the root; the script treats `404` as UP and anything else as down. |
 | `ro-bot-commands` | script in this repo's `tools/bin/`[^bot-commands-script] | Print the list of `@ropensci-review-bot` chat-ops commands with a one-line description of each. |
 | `ro-bot-releases` | alias[^aliases] | List the [buffy](./buffy.md) Heroku app's releases, newest first - check when buffy last deployed. |
+| `ro-checklist-workday` | script in this repo's `tools/bin/`[^checklist-workday-script] | Open the workday checklist gist in a web browser; the checklist text lives in a GitHub gist rather than in this repo. |
 | `ro-commits-monthly` | script in this repo's `tools/bin/`[^commits-monthly-script] | Print a text histogram of the Git commit count per month for the current Git repository, including zero-commit months; `--commits-per-dot NUM` (or a positional `NUM`) marks one dot per NUM commits (default 1). |
 | `ro-editors-airtable` | script in this repo's `tools/bin/`[^editors-airtable-script] | Print an aligned terminal table of active editors from the Airtable editors view, excluding Emeritus and On Leave, with columns `name`, `github`, `editor`, `other_langs`, `email`; `-f` / `--fields-to-add FIELD` appends more Airtable fields (repeatable or comma-separated), `--help` prints usage, an example, and the table URL; reads the Airtable token from this repo's `.env`. |
 | `ro-email` | alias[^aliases] | Print the reviewtools@ropensci.org address and the reviewtools Google Group URL. |
@@ -144,7 +154,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, and `ro-learn-checklist-for-any-role`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`), and `ro-pattern-<name>` (`ro-pattern-stats-need-pre-submission`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-see-goodpractice`, `ro-pattern-use-pkgdown-github-pages`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, and `ro-learn-checklist-for-any-role`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-stats-need-pre-submission`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -156,8 +166,10 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `pattern-repo-stability`[^pattern-repo-stability-template] | Ready-to-paste quote from the dev guide asking the author to keep the branch unchanged during review apart from hot fixes, so reviewers assess a stable version; printed by `ro-pattern-repo-stability`. |
 | `pattern-large-backlog`[^pattern-large-backlog-template] | Ready-to-paste note that finding an available editor may take a while because of a large backlog; printed by `ro-pattern-large-backlog`. |
 | `pattern-large-repo`[^pattern-large-repo-template] | Ready-to-paste note asking the author to remove large, unnecessary files from the `.git` history, pointing to `git-filter-repo` as recommended by `git filter-branch --help`; printed by `ro-pattern-large-repo`. |
+| `pattern-large-codebase`[^pattern-large-codebase-template] | Ready-to-paste hold note for a submission whose statistical properties show a large amount of code: it will be put on hold to prioritize smaller submissions, links the editorial hold policy with 3-month/1-year reminders, and suggests extracting core functionality into a smaller package; has `TODO ADD LINK` and `TODO ADD IMAGE` placeholders to fill in; printed by `ro-pattern-large-codebase`. |
 | `pattern-see-goodpractice`[^pattern-see-goodpractice-template] | Ready-to-paste comment directing the author to the details, particularly the recommendations in the "goodpractice" section; printed by `ro-pattern-see-goodpractice`. |
 | `pattern-use-pkgdown-github-pages`[^pattern-use-pkgdown-github-pages-template] | Ready-to-paste note that a pkgdown site is already present in the branch, linking to `usethis::use_pkgdown_github_pages()` for publishing it to the `gh-pages` branch; printed by `ro-pattern-use-pkgdown-github-pages`. |
+| `pattern-thanks-for-sharing`[^pattern-thanks-for-sharing-template] | Ready-to-paste one-line comment thanking the author for sharing their work with the rOpenSci community; printed by `ro-pattern-thanks-for-sharing`. |
 | `checklist-onboard-editor`[^checklist-onboard-editor-template] | Onboarding checklist for a new guest or full editor - the details to collect, the links used at each step, the full-editor and guest-editor setup items (each split into Invite and Confirm sub-tasks), and a hidden TODO block for items to send in one email. |
 | `checklist-offboard-editor`[^checklist-offboard-editor-template] | Offboarding checklist for an editor who is leaving, mirroring the dev guide - thank them, tell staff so the newsletter announces the departure, remove them from the "editors-only" channel and the GitHub editors team, edit `team.json`, remove Airtable access and relabel them "Emeritus" there, then check the generated editor lists the next day. |
 | `checklist-editor`[^checklist-editor-template] | Ready-to-paste editor-checks comment for a submission issue: the required dev-guide checkboxes for the author to address or justify, a request to keep the `mlNN` tag sequence and the branch stable, a note that AI must not write the posted comments, and a hidden TODO block of Mauro's review commands. |
@@ -202,3 +214,6 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 [^ro-script]: Source `ro-script` - see frontmatter `sources`.
 [^bot-commands-script]: Source `bot-commands-script` - see frontmatter `sources`.
 [^new-script]: Source `new-script` - see frontmatter `sources`.
+[^checklist-workday-script]: Source `checklist-workday-script` - see frontmatter `sources`.
+[^pattern-large-codebase-template]: Source `pattern-large-codebase-template` - see frontmatter `sources`.
+[^pattern-thanks-for-sharing-template]: Source `pattern-thanks-for-sharing-template` - see frontmatter `sources`.
