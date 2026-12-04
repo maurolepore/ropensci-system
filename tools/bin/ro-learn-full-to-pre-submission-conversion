@@ -10,7 +10,10 @@ Return markdown escaped in 4 backtics
 your resopnse
 ````
 
-IMPORTANT: Ensure not to make this error, reported in previous runs: The URL and BugReports fields in the DESCRIPTION block had been rendered as Markdown links inside the code block.
+IMPORTANT: Ensure not to make these errors, reported in previous runs: 
+
+
+- Error 1: The URL and BugReports fields in the DESCRIPTION block had been rendered as Markdown links inside the code block.
 
     Good
     ```
@@ -32,6 +35,24 @@ IMPORTANT: Ensure not to make this error, reported in previous runs: The URL and
     BugReports:[https://github.com/diogoprov/lagprotest/issues](https://github.com/diogoprov/lagprotest/issues)
     ```
 
+- Error 2: The output includes the yaml header, which should be removed and only show the useful stuff. 
+
+    Good
+    ```
+    <Useful stuff>
+    ```
+
+    Bad
+    ```
+    ---
+    name: Submit a presubmission inquiry
+    about: Not sure your software fits, or submitting a statistical package? Use this template to get a quick response from
+      the editors
+    labels: "0/presubmission"
+
+    ---
+    <Useful stuff>
+    ```
 # Full
 
 TODO Paste here the raw contents of the first comment
