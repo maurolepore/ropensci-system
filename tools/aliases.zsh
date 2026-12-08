@@ -12,4 +12,5 @@ alias ro-gh-review-meta="gh -R ropensci/software-review-meta"
 alias ro-email="echo 'reviewtools@ropensci.org'; echo https://groups.google.com/a/ropensci.org/g/reviewtools/about"
 
 alias ro-url-airtable-eic-rotation='echo https://airtable.com/app8dssb6a7PG6Vwj/tblicWp7nb1VCs9Zz/viwueKpkievjFhehj'
+alias test_all='RRT_TEST_ALL=true'
 
