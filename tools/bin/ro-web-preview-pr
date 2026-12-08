@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+#
+# ro-web-preview-pr - Open a software-review Netlify deploy preview for a PR.
+# Usage: ro-web-preview-pr <pr-number>
+#
+# Opens the deploy preview of the software-review site in the default browser.
+# Takes a single positive-integer PR number. Never mutates remote state.
+
+set -euo pipefail
+
+usage() {
+    cat <<'HELP'
+Usage: ro-web-preview-pr <pr-number>
+
+Open the Netlify deploy preview of the software-review site for a pull request
+in the default browser.
+
+Options:
+  -h, --help    Show this help message and exit.
+
+Example:
+  ro-web-preview-pr 142
+
+Opens:
+  https://deploy-preview-142--ropensci.netlify.app/software-review/
+HELP
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+    usage
+    exit 0
+fi
+
+if [[ $# -ne 1 ]]; then
+    echo "Error: expected exactly one PR number (usage: ro-web-preview-pr <pr-number>)" >&2
+    exit 2
+fi
+
+pr=$1
+if ! [[ "$pr" =~ ^[1-9][0-9]*$ ]]; then
+    echo "Error: PR number must be a positive integer, got: $pr" >&2
+    exit 2
+fi
+
+open "https://deploy-preview-${pr}--ropensci.netlify.app/software-review/"

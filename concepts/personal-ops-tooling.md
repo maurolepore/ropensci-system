@@ -121,6 +121,9 @@ sources:
   - id: new-script
     title: tools/bin/ro-new
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-new
+  - id: web-preview-script
+    title: tools/bin/ro-web-preview-pr
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-web-preview-pr
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -166,6 +169,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-server-copy-check-gh-pat` | script in this repo's `tools/bin/`[^copy-check-script] | Copy `ro-server-check-gh-pat` from this repo's `tools/bin/` to `/tmp/` on the roreviewapi droplet, preserving its executable mode. Takes no arguments. |
 | `ro-server-pull-env-to-tmp` | script in this repo's `tools/bin/`[^pull-env-script] | Download the roreviewapi `.env` from the droplet to a dated file in local `/tmp/` with `scp` (read-only on the server; contents are never printed). Creates the file with mode 0600, refuses to overwrite an existing destination, and removes partial files on failure. Takes no arguments; `RO_SERVER_ENV_DATE_FORMAT` defaults to `%Y-%d-%m` (set to `%Y-%m-%d` for ISO). |
 | `ro-url-airtable-eic-rotation` | alias[^aliases] | Print the Airtable view URL used for the EiC rotation. |
+| `ro-web-preview-pr` | script in this repo's `tools/bin/`[^web-preview-script] | Open the Netlify deploy preview of the software-review site for a PR in the default browser. Usage: `ro-web-preview-pr <pr-number>` (a positive integer); `-h` / `--help` prints usage; a missing, extra, or non-numeric argument is rejected with exit status 2. |
 | `test_all` | alias[^aliases] | Set `RRT_TEST_ALL=true` in the current shell, the local opt-in that includes the slow and network tests of the ropensci-review-tools R packages (e.g. pkgcheck, pkgstats) that are otherwise skipped; as a plain assignment it is not exported, so R subprocesses still need the variable set at invocation, as in the [pkgcheck test-scenarios plan](../plans/maurolepore/ropensci-system/2026-12-06-pkgcheck-contributing-test-scenarios.md). |
 
 ## Prompt templates
@@ -243,3 +247,4 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 [^checklist-workday-script]: Source `checklist-workday-script` - see frontmatter `sources`.
 [^pattern-large-codebase-template]: Source `pattern-large-codebase-template` - see frontmatter `sources`.
 [^pattern-thanks-for-sharing-template]: Source `pattern-thanks-for-sharing-template` - see frontmatter `sources`.
+[^web-preview-script]: Source `web-preview-script` - see frontmatter `sources`.
