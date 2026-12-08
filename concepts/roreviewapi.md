@@ -69,6 +69,7 @@ generated: { by: opencode/kimi-k3, at: 2026-10-23T00:18:04Z }
 - [Software peer-review infrastructure architecture](./software-peer-review-architecture.md) - system overview
 - [buffy](./buffy.md) - the caller of this API
 - [pkgcheck suite](./pkgcheck-suite.md) - what `/editorcheck` runs
+- [pkgcheck fix propagation](./pkgcheck-image-pipeline.md) - when the container's pkgcheck version actually changes after a fix
 
 [^readme]: Source `readme` - see frontmatter `sources`.
 [^endpoints]: Source `endpoints` - see frontmatter `sources`.

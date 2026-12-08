@@ -51,6 +51,7 @@ pkgcheck runs as a **background process** on the server with stdout/stderr to lo
 
 - [Software peer-review infrastructure architecture](./software-peer-review-architecture.md) - system overview
 - [roreviewapi](./roreviewapi.md) - the API that hosts these checks
+- [pkgcheck fix propagation](./pkgcheck-image-pipeline.md) - how source changes reach CI and reviewbot through Docker image rebuilds
 
 [^overview]: Source `overview` - see frontmatter `sources`.
 [^packages]: Source `packages` - see frontmatter `sources`.

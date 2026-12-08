@@ -12,6 +12,7 @@ Knowledge base for all things [rOpenSci](https://ropensci.org/), particularly th
 - [buffy](./concepts/buffy.md) - the chat-ops bot on Heroku
 - [roreviewapi](./concepts/roreviewapi.md) - the plumber API at reviewbot.ropensci.org
 - [pkgcheck suite](./concepts/pkgcheck-suite.md) - automated check machinery
+- [pkgcheck fix propagation](./concepts/pkgcheck-image-pipeline.md) - how a merged fix reaches CI and reviewbot through Docker image rebuilds
 - [software-review repository](./concepts/software-review-repo.md) - the venue where reviews happen
 - [statistical-software-review](./concepts/statistical-software-review.md) - the legacy sandbox for testing editorial tooling
 - [bot accounts](./concepts/bot-accounts.md) - ropensci-review-bot vs ropenscibot
