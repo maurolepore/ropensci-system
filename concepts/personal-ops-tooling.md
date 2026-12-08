@@ -166,6 +166,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-server-copy-check-gh-pat` | script in this repo's `tools/bin/`[^copy-check-script] | Copy `ro-server-check-gh-pat` from this repo's `tools/bin/` to `/tmp/` on the roreviewapi droplet, preserving its executable mode. Takes no arguments. |
 | `ro-server-pull-env-to-tmp` | script in this repo's `tools/bin/`[^pull-env-script] | Download the roreviewapi `.env` from the droplet to a dated file in local `/tmp/` with `scp` (read-only on the server; contents are never printed). Creates the file with mode 0600, refuses to overwrite an existing destination, and removes partial files on failure. Takes no arguments; `RO_SERVER_ENV_DATE_FORMAT` defaults to `%Y-%d-%m` (set to `%Y-%m-%d` for ISO). |
 | `ro-url-airtable-eic-rotation` | alias[^aliases] | Print the Airtable view URL used for the EiC rotation. |
+| `test_all` | alias[^aliases] | Set `RRT_TEST_ALL=true` in the current shell, the local opt-in that includes the slow and network tests of the ropensci-review-tools R packages (e.g. pkgcheck, pkgstats) that are otherwise skipped; as a plain assignment it is not exported, so R subprocesses still need the variable set at invocation, as in the [pkgcheck test-scenarios plan](../plans/maurolepore/ropensci-system/2026-12-06-pkgcheck-contributing-test-scenarios.md). |
 
 ## Prompt templates
 

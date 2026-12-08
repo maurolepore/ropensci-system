@@ -270,3 +270,7 @@ choose the row of the scenario table that matches the request, and only set
 - [ ] Re-run the minimal command (expected pass) and the full command (expect the 5 known stale snapshot diffs in `test-pkgcheck.R`).
 - [ ] If the stale snapshots should be refreshed, do that in a separate ticket/PR; this plan only covers documentation.
 - [ ] Commit this KB working tree with `Co-Authored-By: Hy4 flash Free (OpenCode) <noreply@opencode.ai>`; stage only this plan file — `tools/aliases.zsh` is unrelated local work.
+
+## 2026-12-08 addendum - `test_all` alias
+
+Commit `5b353c9` ("Lots of new commands") added `alias test_all='RRT_TEST_ALL=true'` to `tools/aliases.zsh`, now indexed in [Personal ops tooling](../../../concepts/personal-ops-tooling.md). The alias only assigns a shell variable; it does not export it (verified with an interactive zsh), so R subprocesses cannot see it through `Sys.getenv()`. The `Rscript -e 'Sys.setenv (RRT_TEST_ALL = "true", NOT_CRAN = "true"); testthat::test_local()'` recipe above remains the reliable way to run the full suite locally.
