@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Run the local pkgcheck-dev Docker image interactively on the current directory with GITHUB_PAT from gitcreds.
+
+Usage:
+  ro-pkgcheck-run
+
+Example:
+  ro-pkgcheck-run  # from inside the package being checked
+HELP
+  exit 0
+fi
+
+
+docker run --rm -it \
+  -v "$PWD":/pkgcheck \
+  -e GITHUB_PAT="$(Rscript -e 'cat(gitcreds::gitcreds_get()$password)')" \
+  --name pkgcheck-dev \
+  pkgcheck-dev bash

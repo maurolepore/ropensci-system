@@ -1,3 +1,16 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Open the workday checklist gist in a web browser.
+
+Usage:
+  ro-checklist-workday
+
+Example:
+  ro-checklist-workday
+HELP
+  exit 0
+fi
+
 
 open https://gist.github.com/maurolepore/dc4911046131ab8964d6e2b0c243b598

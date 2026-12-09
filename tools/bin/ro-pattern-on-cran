@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a note that the package is already on CRAN and that review feedback may bring breaking changes.
+
+Usage:
+  ro-pattern-on-cran
+
+Example:
+  ro-pattern-on-cran
+HELP
+  exit 0
+fi
+
+
+cat <<'RO_TEMPLATE_EOF'
+I see the package is already on CRAN. Please note:
+
+> "Review feedback may result in major improvements and updates to your package, including renaming and breaking changes to functions."
+> -- https://devguide.ropensci.org/softwarereview_author.html#lifecycle
+RO_TEMPLATE_EOF

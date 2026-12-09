@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a prompt that analyzes a software-review GitHub thread into current status, a summary of events, and next steps.
+
+Usage:
+  ro-learn-summarize-thread
+
+Example:
+  ro-learn-summarize-thread
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 ### System & Analysis Instructions

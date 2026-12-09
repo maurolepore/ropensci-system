@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the checklist for rotating the GitHub PAT in the roreviewapi server's .env.
+
+Usage:
+  ro-checklist-rotate-gh-pat-in-server
+
+Example:
+  ro-checklist-rotate-gh-pat-in-server
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 - [ ] On GitHub switch to ropensci-review-bot

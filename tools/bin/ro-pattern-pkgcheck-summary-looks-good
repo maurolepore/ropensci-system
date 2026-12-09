@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a one-line comment that the check package summary shows the package in general good shape.
+
+Usage:
+  ro-pattern-pkgcheck-summary-looks-good
+
+Example:
+  ro-pattern-pkgcheck-summary-looks-good
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 The summary of `check package` shows the package is in general good shape.

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the checklist for rebuilding the pkgcheck Docker images and restarting roreviewapi.
+
+Usage:
+  ro-checklist-update-pkgcheck-users
+
+Example:
+  ro-checklist-update-pkgcheck-users
+HELP
+  exit 0
+fi
+
+
+cat <<'RO_TEMPLATE_EOF'
+- [ ] Run the pkgcheck/ workflow via workflow dispatch or push a commit with 'docker build' in the message.
+
+- [ ] Wait until the pkgcheck-action/ workflow "Build & Push Docker" finishes
+  ```
+  gh run list -R ropensci-review-tools/pkgcheck-action --workflow "Build & Push Docker"
+  gh run watch <ID>
+  ```
+
+- [ ] Restart the roreviewapi service on the server
+  ```
+  ro-server
+  
+  cd /home/shared/roreviewapi
+  sudo bash restart.sh
+  ```
+
+- [ ] Test the bot's `check package` command
+RO_TEMPLATE_EOF

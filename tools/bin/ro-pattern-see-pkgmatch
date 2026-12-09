@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a note pointing to the pkgmatch results to spot similar packages the authors may not know about.
+
+Usage:
+  ro-pattern-see-pkgmatch
+
+Example:
+  ro-pattern-see-pkgmatch
+HELP
+  exit 0
+fi
+
+
+cat <<'RO_TEMPLATE_EOF'
+See pkgmatch results. Sometimes it helps identify similar packages the authors didn't know about.
+RO_TEMPLATE_EOF

@@ -4,6 +4,19 @@
 # roreviewapi droplet's /tmp directory.
 # Usage: ro-server-copy-check-gh-pat
 # Credentials are handled by scp, which prompts interactively when needed.
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Copy ro-server-check-gh-pat to the roreviewapi droplet's /tmp/ directory.
+
+Usage:
+  ro-server-copy-check-gh-pat
+
+Example:
+  ro-server-copy-check-gh-pat
+HELP
+  exit 0
+fi
+
 
 set -euo pipefail
 

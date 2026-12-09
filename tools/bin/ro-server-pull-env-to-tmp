@@ -15,6 +15,19 @@
 #   RO_SERVER_ENV_PATH           remote file    (default: /home/shared/roreviewapi/.env)
 #   RO_SERVER_ENV_DATE_FORMAT    date +FORMAT   (default: %Y-%d-%m, i.e. yyyy-dd-mm)
 #                                Set to %Y-%m-%d for ISO yyyy-mm-dd.
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Download the roreviewapi .env to a dated local /tmp file with scp, without printing its contents.
+
+Usage:
+  ro-server-pull-env-to-tmp
+
+Example:
+  ro-server-pull-env-to-tmp
+HELP
+  exit 0
+fi
+
 
 set -euo pipefail
 umask 077

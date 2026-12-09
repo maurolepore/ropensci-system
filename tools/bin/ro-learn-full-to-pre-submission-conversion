@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a prompt that converts a populated full-submission comment into a pre-submission enquiry template.
+
+Usage:
+  ro-learn-full-to-pre-submission-conversion
+
+Example:
+  ro-learn-full-to-pre-submission-conversion
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 I'll give you two templates: full (populated) and pre (empty). Extract

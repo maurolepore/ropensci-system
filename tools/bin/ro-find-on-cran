@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Open the CRAN page for a package in a web browser.
+
+Usage:
+  ro-find-on-cran <package>
+
+Example:
+  ro-find-on-cran pkgcheck
+HELP
+  exit 0
+fi
+
+
+open "https://CRAN.R-project.org/package=$1"
+
+

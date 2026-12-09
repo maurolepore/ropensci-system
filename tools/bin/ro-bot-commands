@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the list of @ropensci-review-bot chat-ops commands with a one-line description of each.
+
+Usage:
+  ro-bot-commands
+
+Example:
+  ro-bot-commands
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 

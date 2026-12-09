@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the offboarding checklist for an editor who is leaving.
+
+Usage:
+  ro-checklist-offboard-editor
+
+Example:
+  ro-checklist-offboard-editor
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 <!-- For discoverability please use the title: "Offboarding checklist for [name]" -->

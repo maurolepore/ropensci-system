@@ -31,6 +31,11 @@ while [[ $# -gt 0 ]]; do
             echo "Prints monthly commit frequency with zero-gap months."
             echo "  -c, --commits-per-dot NUM   Number of commits per dot (default: 1)"
             echo "  -h, --help                  Show this help message"
+            echo ""
+            echo "Example:"
+            echo "  ro-commits-monthly"
+            echo "  ro-commits-monthly --commits-per-dot 10"
+            echo "  ro-commits-monthly 5"
             exit 0
             ;;
         *)

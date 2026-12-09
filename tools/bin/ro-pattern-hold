@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the dev-guide quote explaining that a submission can be put on hold and revisited every 3 months.
+
+Usage:
+  ro-pattern-hold
+
+Example:
+  ro-pattern-hold
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 > The author can choose to have their submission put on hold (editor applies the holding label). The holding status will be revisited every 3 months, and after one year the issue will be closed.

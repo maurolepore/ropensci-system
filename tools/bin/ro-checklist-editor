@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the ready-to-paste editor-checks comment for a submission issue.
+
+Usage:
+  ro-checklist-editor
+
+Example:
+  ro-checklist-editor
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 <@author>

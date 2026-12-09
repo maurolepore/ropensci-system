@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the notes for putting the software-review system on pause over a holiday.
+
+Usage:
+  ro-learn-pause-system
+
+Example:
+  ro-learn-pause-system
+HELP
+  exit 0
+fi
+
+
+cat <<'RO_TEMPLATE_EOF'
+Prepare a local branch with changes to put the software review system on pause.
+
+Note the examples are a lil old. We need to do the same but the files to change may now be different.
+
+Crate the brach and work independently but do not push.
+
+## Docs
+
+If you want to put the system on a break for instance over the holidays, before leaving:
+
+Add a vacation message to the about field of issue templates. Example PR.
+Add a vacation message to the bot’s standard welcome response. Example PR.
+Upon resuming activities:
+
+Remove the vacation message from issue templates. Example PR.
+Remove the vacation message from the bot’s standard welcome response. Example commit.
+
+-- https://devguide.ropensci.org/softwarereview_editor_management.html#vacation
+
+## Example of older PRs that achieve the same goal
+
+- https://github.com/ropensci-org/buffy/pull/108/changes
+- https://github.com/ropensci/software-review/pull/679/changes
+
+RO_TEMPLATE_EOF

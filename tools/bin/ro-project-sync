@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Add missing open issues and PRs of every repo on the board to the ropensci GitHub Project board (12).
+
+Usage:
+  ro-project-sync [--dry-run]
+
+Example:
+  ro-project-sync --dry-run
+  ro-project-sync
+HELP
+  exit 0
+fi
+
 
 # Exit immediately if a command exits with a non-zero status
 set -euo pipefail

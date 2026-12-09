@@ -1,9 +1,20 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a hold note for a submission whose statistical properties show a large amount of code.
+
+Usage:
+  ro-pattern-large-codebase
+
+Example:
+  ro-pattern-large-codebase
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
-The statistical properties of this package show a large amount of code
-
-TODO ADD LINK
+The section "2. Statistical properties" shows  the package has a large amount of code:
 
 TODO ADD IMAGE
 

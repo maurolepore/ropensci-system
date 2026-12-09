@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a note that finding an available editor may take a while because of a large backlog.
+
+Usage:
+  ro-pattern-large-backlog
+
+Example:
+  ro-pattern-large-backlog
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 Please note it may take a while to find an available editor. We currently have a large backlog.

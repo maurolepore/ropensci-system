@@ -5,6 +5,20 @@
 # The default destination is /tmp/ on the server. Pass a trailing slash for a
 # directory; otherwise scp treats the destination as a file name. Credentials
 # are handled by ssh/scp, which prompt interactively when needed.
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Copy a local file to the roreviewapi droplet with scp, preserving mode and timestamps.
+
+Usage:
+  ro-server-copy <file> [server-destination]
+
+Example:
+  ro-server-copy ro-server-check-gh-pat
+  ro-server-copy notes.txt /home/shared/roreviewapi/
+HELP
+  exit 0
+fi
+
 
 set -euo pipefail
 

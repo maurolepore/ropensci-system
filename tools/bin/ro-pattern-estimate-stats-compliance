@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a comment pointing the author to the run-srr-compliance skill before any formal srr work.
+
+Usage:
+  ro-pattern-estimate-stats-compliance
+
+Example:
+  ro-pattern-estimate-stats-compliance
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 You can use this [skill](https://github.com/ropensci-review-tools/ropensci-skills/blob/main/skills/run-srr-compliance/SKILL.md) to estimate feasibility and pick a submission category, before doing any formal srr compliance work.

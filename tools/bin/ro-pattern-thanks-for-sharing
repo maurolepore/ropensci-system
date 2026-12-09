@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a one-line comment thanking the author for sharing their work with the rOpenSci community.
+
+Usage:
+  ro-pattern-thanks-for-sharing
+
+Example:
+  ro-pattern-thanks-for-sharing
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 Thanks so much for sharing your work with the rOpenSci community.

@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the dev-guide quote asking the author to keep the branch unchanged during review apart from hot fixes.
+
+Usage:
+  ro-pattern-repo-stability
+
+Example:
+  ro-pattern-repo-stability
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 > While your package is under review, please refrain from making any change, apart from hot fixes. Indeed, reviewers should be able to review the latest (best until now) version of your software, and that version should not be changing.

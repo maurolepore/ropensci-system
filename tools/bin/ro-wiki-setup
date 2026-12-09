@@ -7,6 +7,19 @@
 # remotes, guard-hook symlink, git config, and the nested OK project. It never
 # creates a fork, never pushes, and never restarts the OK server. Those stay
 # explicit, approval-gated steps.
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Set up the codebase-wiki worktree for a cloned repo: branch, worktree, remotes, guard hook, and nested OK project.
+
+Usage:
+  ro-wiki-setup <org>/<repo>
+
+Example:
+  ro-wiki-setup ropensci-org/buffy
+HELP
+  exit 0
+fi
+
 
 set -euo pipefail
 

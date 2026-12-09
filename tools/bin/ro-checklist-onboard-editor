@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the onboarding checklist for a new guest or full editor.
+
+Usage:
+  ro-checklist-onboard-editor
+
+Example:
+  ro-checklist-onboard-editor
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 <!-- For discoverability please use the title: "Onboarding checklist as [guest/full] editor for [name] -->

@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a note that all statistical software submissions should begin with a pre-submission enquiry.
+
+Usage:
+  ro-pattern-stats-need-pre-submission
+
+Example:
+  ro-pattern-stats-need-pre-submission
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 > All statistical software submissions should begin with a pre-submission enquiry,

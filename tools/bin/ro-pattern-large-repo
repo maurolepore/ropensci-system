@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a note asking the author to remove large, unnecessary files from the .git history.
+
+Usage:
+  ro-pattern-large-repo
+
+Example:
+  ro-pattern-large-repo
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 The repository seems quite large. Consider removing large and unnecessary files from the .git history. The documentation in `git filter-branch --help` recommends [filter-repo](https://github.com/newren/git-filter-repo).

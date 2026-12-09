@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a prompt that estimates an R package's likely compliance with rOpenSci's statistical standards and picks a submission category.
+
+Usage:
+  ro-learn-estimate-stats-compliance
+
+Example:
+  ro-learn-estimate-stats-compliance
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 Source: https://github.com/ropensci-review-tools/ropensci-skills/blob/main/skills/run-srr-compliance/SKILL.md

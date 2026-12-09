@@ -7,6 +7,19 @@
 # the script exits non-zero if any check fails. Nothing is changed: the only
 # side effects are Docker status reads, one GET to the public /mean endpoint,
 # and GitHub API reads.
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Run read-only checks that the GitHub PAT used by the roreviewapi container is valid and has the permissions the API needs.
+
+Usage:
+  ro-server-check-gh-pat
+
+Example:
+  sudo bash /tmp/ro-server-check-gh-pat  # on the droplet
+HELP
+  exit 0
+fi
+
 set -euo pipefail
 
 # Defaults to the droplet's project directory; override with

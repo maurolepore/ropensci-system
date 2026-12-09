@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a comment directing the author to the details, particularly the goodpractice section.
+
+Usage:
+  ro-pattern-see-goodpractice
+
+Example:
+  ro-pattern-see-goodpractice
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 Please see the details, particularly the "goodpractice" section has some recomendations.

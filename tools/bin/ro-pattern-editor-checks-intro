@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the ready-to-paste intro to the editor-checks comment.
+
+Usage:
+  ro-pattern-editor-checks-intro
+
+Example:
+  ro-pattern-editor-checks-intro
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 Here are my editor-checks. The items marked with a checkbox can help make the review process smoother; please address or justify them. The comments marked with regular bullets are optional.

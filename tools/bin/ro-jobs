@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Run every routine job as one sweep and report system OK/DOWN; a failing job does not stop the rest.
+
+Usage:
+  ro-jobs
+
+Example:
+  ro-jobs
+HELP
+  exit 0
+fi
+
 
 # Run every routine job as one sweep, e.g. a morning check.
 # Each job runs for real; a failing job does not stop the remaining jobs.

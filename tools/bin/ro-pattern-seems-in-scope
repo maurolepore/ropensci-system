@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a note that the package seems in scope pending the handling editor's deeper checks.
+
+Usage:
+  ro-pattern-seems-in-scope
+
+Example:
+  ro-pattern-seems-in-scope
+HELP
+  exit 0
+fi
+
+
+cat <<'RO_TEMPLATE_EOF'
+The package seems in scope, although the final call needs the deeper checks of the handling editor.
+RO_TEMPLATE_EOF

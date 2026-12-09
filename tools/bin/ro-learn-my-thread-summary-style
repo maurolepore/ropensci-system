@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a prompt that rewrites a thread analysis into Mauro's EiC rotation-start comment voice.
+
+Usage:
+  ro-learn-my-thread-summary-style
+
+Example:
+  ro-learn-my-thread-summary-style
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 # Mauro's EiC rotation-start summary: how to write the comment

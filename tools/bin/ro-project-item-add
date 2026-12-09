@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Bulk-add every open issue of a GitHub repository to the ropensci GitHub Project board (project 12).
+
+Usage:
+  ro-project-item-add <owner/repo>
+
+Example:
+  ro-project-item-add ropenscilabs/statistical-software-review
+HELP
+  exit 0
+fi
+
 
 # Exit immediately if a command exits with a non-zero status
 set -euo pipefail

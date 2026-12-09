@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the checklist of details to collect from a new editor for their welcome blog post.
+
+Usage:
+  ro-checklist-blog-new-editor
+
+Example:
+  ro-checklist-blog-new-editor
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 - [ ] Full name (and any preferred spelling, for example, Yani instead of Yanina)

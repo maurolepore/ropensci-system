@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a note suggesting use_pkgdown_github_pages() to publish the pkgdown site to gh-pages.
+
+Usage:
+  ro-pattern-use-pkgdown-github-pages
+
+Example:
+  ro-pattern-use-pkgdown-github-pages
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 I see the pkgdown website in this branch. Consider [use_pkgdown_github_pages()`](https://usethis.r-lib.org/reference/use_pkgdown.html) for how to setup the website on the `gh-pages` branch.

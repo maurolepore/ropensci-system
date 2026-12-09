@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a comment asking the author to expand the goodpractice details and consider addressing its findings.
+
+Usage:
+  ro-pattern-address-goodpractice
+
+Example:
+  ro-pattern-address-goodpractice
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 Please expand the goodpractice details and consider addressing it's findings. You may also like [`jarl check .`](https://jarl.etiennebacher.com/) and [`checktor::checktor()`](https://r-pkg.thecoatlessprofessor.com/checktor/).

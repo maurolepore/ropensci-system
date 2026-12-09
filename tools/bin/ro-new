@@ -4,6 +4,19 @@
 # Usage: ro-new <command-name>
 # Creates tools/bin/ro-<command-name>, executable, with an empty quoted heredoc
 # ready to fill. Refuses invalid names and existing files.
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Scaffold a new ro-* command in tools/bin/ with an empty heredoc and open it in vim.
+
+Usage:
+  ro-new <command-name>
+
+Example:
+  ro-new pattern-my-case
+HELP
+  exit 0
+fi
+
 
 set -euo pipefail
 

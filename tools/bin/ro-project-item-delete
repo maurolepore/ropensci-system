@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Remove every project-board item of a GitHub repository from the ropensci GitHub Project board (12); the issue is untouched.
+
+Usage:
+  ro-project-item-delete <owner/repo>
+
+Example:
+  ro-project-item-delete ropenscilabs/statistical-software-review
+HELP
+  exit 0
+fi
+
 
 # Exit immediately if a command exits with a non-zero status
 set -euo pipefail

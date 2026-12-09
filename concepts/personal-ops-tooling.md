@@ -124,6 +124,33 @@ sources:
   - id: web-preview-script
     title: tools/bin/ro-web-preview-pr
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-web-preview-pr
+  - id: checklist-update-pkgcheck-users-template
+    title: tools/bin/ro-checklist-update-pkgcheck-users
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-checklist-update-pkgcheck-users
+  - id: find-on-cran-script
+    title: tools/bin/ro-find-on-cran
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-find-on-cran
+  - id: learn-pause-system-template
+    title: tools/bin/ro-learn-pause-system
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-pause-system
+  - id: pattern-hold-template
+    title: tools/bin/ro-pattern-hold
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-hold
+  - id: pattern-on-cran-template
+    title: tools/bin/ro-pattern-on-cran
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-on-cran
+  - id: pattern-see-pkgmatch-template
+    title: tools/bin/ro-pattern-see-pkgmatch
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-see-pkgmatch
+  - id: pattern-seems-in-scope-template
+    title: tools/bin/ro-pattern-seems-in-scope
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-seems-in-scope
+  - id: pkgcheck-run-script
+    title: tools/bin/ro-pkgcheck-run
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pkgcheck-run
+  - id: wiki-setup-script
+    title: tools/bin/ro-wiki-setup
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-wiki-setup
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -138,7 +165,7 @@ type: Concept
 
 ## Summary
 
-maurolepore's personal tools. They are not part of official rOpenSci infrastructure; for the official system see [Software peer-review infrastructure architecture](./software-peer-review-architecture.md). Use `which <name>` to locate a tool[^zshrc].
+maurolepore's personal tools. They are not part of official rOpenSci infrastructure; for the official system see [Software peer-review infrastructure architecture](./software-peer-review-architecture.md). Use `which <name>` to locate a tool[^zshrc]. Every script in `tools/bin/` accepts `-h` / `--help`, which prints its purpose, `Usage:`, and a concrete example, then exits before doing any work[^ro-script].
 
 ## Tools
 
@@ -152,11 +179,13 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-commits-monthly` | script in this repo's `tools/bin/`[^commits-monthly-script] | Print a text histogram of the Git commit count per month for the current Git repository, including zero-commit months; `--commits-per-dot NUM` (or a positional `NUM`) marks one dot per NUM commits (default 1). |
 | `ro-editors-airtable` | script in this repo's `tools/bin/`[^editors-airtable-script] | Print an aligned terminal table of active editors from the Airtable editors view, excluding Emeritus and On Leave, with columns `name`, `github`, `editor`, `other_langs`, `email`; `-f` / `--fields-to-add FIELD` appends more Airtable fields (repeatable or comma-separated), `--help` prints usage, an example, and the table URL; reads the Airtable token from this repo's `.env`. |
 | `ro-email` | alias[^aliases] | Print the reviewtools@ropensci.org address and the reviewtools Google Group URL. |
+| `ro-find-on-cran` | script in this repo's `tools/bin/`[^find-on-cran-script] | Open the CRAN page for a package in a web browser. |
 | `ro-gh-review` | alias[^aliases] | Run a `gh` command against the [software-review repository](./software-review-repo.md), e.g. `ro-gh-review issue list`. |
 | `ro-gh-review-meta` | alias[^aliases] | Run a `gh` command against the software-review-meta repository, e.g. `ro-gh-review-meta issue list`. |
 | `ro-jobs` | script in this repo's `tools/bin/`[^jobs-script] | Run every routine job as one sweep, e.g. a morning check. Runs `ro-bot-alert-if-down` and `ro-project-sync` for real; a failing job does not stop the remaining jobs, and the exit status is non-zero if any job failed so a scheduler can alert. Ends with a one-line summary, `system OK\|DOWN \| added N issues and M PRs`, where the count covers the items `ro-project-sync` actually added. |
 | `ro-meet-me` | alias[^aliases] | Copy Mauro's Google Calendar booking link to the clipboard. |
 | `ro-new` | script in this repo's `tools/bin/`[^new-script] | Scaffold a new `ro-*` command with `ro-new <command-name>`: creates `tools/bin/ro-<command-name>` as an executable bash script containing an empty `RO_TEMPLATE_EOF` heredoc, then opens the new file in vim. Rejects invalid names and refuses to overwrite an existing command. |
+| `ro-pkgcheck-run` | script in this repo's `tools/bin/`[^pkgcheck-run-script] | Run the local `pkgcheck-dev` Docker image interactively on the current directory, passing the GitHub PAT from `gitcreds`; run it from inside the package being checked. |
 | `ro-project-browse` | alias[^aliases] | Open the ropensci GitHub Project board (project 12) in a web browser. |
 | `ro-project-item-add` | script in this repo's `tools/bin/`[^project-script] | Bulk-add every open issue of a GitHub repository to the ropensci GitHub Project board (project 12). Usage: `ro-project-item-add <owner/repo>`. |
 | `ro-project-item-delete` | script in this repo's `tools/bin/`[^project-delete-script] | Remove every project-board item of a GitHub repository from the ropensci GitHub Project board (project 12). Only the board entry is deleted; the underlying issue is untouched. Usage: `ro-project-item-delete <owner/repo>`. |
@@ -170,11 +199,12 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-server-pull-env-to-tmp` | script in this repo's `tools/bin/`[^pull-env-script] | Download the roreviewapi `.env` from the droplet to a dated file in local `/tmp/` with `scp` (read-only on the server; contents are never printed). Creates the file with mode 0600, refuses to overwrite an existing destination, and removes partial files on failure. Takes no arguments; `RO_SERVER_ENV_DATE_FORMAT` defaults to `%Y-%d-%m` (set to `%Y-%m-%d` for ISO). |
 | `ro-url-airtable-eic-rotation` | alias[^aliases] | Print the Airtable view URL used for the EiC rotation. |
 | `ro-web-preview-pr` | script in this repo's `tools/bin/`[^web-preview-script] | Open the Netlify deploy preview of the software-review site for a PR in the default browser. Usage: `ro-web-preview-pr <pr-number>` (a positive integer); `-h` / `--help` prints usage; a missing, extra, or non-numeric argument is rejected with exit status 2. |
+| `ro-wiki-setup` | script in this repo's `tools/bin/`[^wiki-setup-script] | Set up the codebase-wiki worktree for a cloned repo: branch, worktree, remotes, guard-hook symlink, git config, and the nested OK project. Usage: `ro-wiki-setup <org>/<repo>`; it never creates a fork, pushes, or restarts the OK server. |
 | `test_all` | alias[^aliases] | Set `RRT_TEST_ALL=true` in the current shell, the local opt-in that includes the slow and network tests of the ropensci-review-tools R packages (e.g. pkgcheck, pkgstats) that are otherwise skipped; as a plain assignment it is not exported, so R subprocesses still need the variable set at invocation, as in the [pkgcheck test-scenarios plan](../plans/maurolepore/ropensci-system/2026-12-06-pkgcheck-contributing-test-scenarios.md). |
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, and `ro-learn-estimate-stats-compliance`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-estimate-stats-compliance`, and `ro-learn-pause-system`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -201,6 +231,66 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `checklist-rotate-gh-pat-in-server`[^checklist-rotate-gh-pat-in-server-template] | Checklist for rotating the GitHub PAT used in the roreviewapi server's `.env` - create and test a new token, update the `.env` and restart the service, notify staff, and revoke the old token; printed by `ro-checklist-rotate-gh-pat-in-server`. |
 | `learn-checklist-for-any-role`[^learn-checklist-for-any-role-template] | Prompt for a terse, action-oriented workflow checklist for any rOpenSci role based strictly on one dev-guide URL - required R and bot commands, deadlines, and direct links in sequence, optional background and style nits in a separate tail section, output escaped for pasting into a GitHub issue; printed by `ro-learn-checklist-for-any-role`. |
 | `estimate-stats-compliance`[^estimate-stats-compliance-template] | Prompt to assess whether an R package is likely to meet rOpenSci's Statistical Software peer review standards and which category fits best - downloads the General and category-specific standards with `srr`, judges every standard Y/N/NA on potential compliance, scores each set as Y / (Y + N + NA), and writes a verifiable report to `srr/standards-compliance.md`; printed by `ro-learn-estimate-stats-compliance`. |
+| `checklist-update-pkgcheck-users`[^checklist-update-pkgcheck-users-template] | Checklist for rebuilding the pkgcheck Docker images via workflow dispatch and restarting the roreviewapi service, ending with a `check package` test; printed by `ro-checklist-update-pkgcheck-users`. |
+| `learn-pause-system`[^learn-pause-system-template] | Notes for putting the software-review system on pause over a holiday: add and later remove a vacation message in the issue templates and the bot's welcome response, with links to older PRs; printed by `ro-learn-pause-system`. |
+| `pattern-hold`[^pattern-hold-template] | Ready-to-paste dev-guide quote that a submission can be put on hold, revisited every 3 months and closed after a year; printed by `ro-pattern-hold`. |
+| `pattern-on-cran`[^pattern-on-cran-template] | Ready-to-paste note that the package is already on CRAN and that review feedback may bring renaming and breaking changes; printed by `ro-pattern-on-cran`. |
+| `pattern-see-pkgmatch`[^pattern-see-pkgmatch-template] | Ready-to-paste note pointing to the pkgmatch results to spot similar packages the authors may not know about; printed by `ro-pattern-see-pkgmatch`. |
+| `pattern-seems-in-scope`[^pattern-seems-in-scope-template] | Ready-to-paste note that the package seems in scope pending the handling editor's deeper checks; printed by `ro-pattern-seems-in-scope`. |
+
+## Help
+
+Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`, and one or more examples, then exits without doing work. The examples below are the canonical invocations; they are also printed by `--help`[^ro-script].
+
+| Command | Example |
+| --- | --- |
+| `ro` | `ro pattern` |
+| `ro-bot-commands` | `ro-bot-commands` |
+| `ro-checklist-blog-new-editor` | `ro-checklist-blog-new-editor` |
+| `ro-checklist-editor` | `ro-checklist-editor` |
+| `ro-checklist-offboard-editor` | `ro-checklist-offboard-editor` |
+| `ro-checklist-onboard-editor` | `ro-checklist-onboard-editor` |
+| `ro-checklist-rotate-gh-pat-in-server` | `ro-checklist-rotate-gh-pat-in-server` |
+| `ro-checklist-update-pkgcheck-users` | `ro-checklist-update-pkgcheck-users` |
+| `ro-checklist-workday` | `ro-checklist-workday` |
+| `ro-commits-monthly` | `ro-commits-monthly --commits-per-dot 10` |
+| `ro-editors-airtable` | `ro-editors-airtable -f comfort_other_langs,Affiliation` |
+| `ro-find-on-cran` | `ro-find-on-cran pkgcheck` |
+| `ro-jobs` | `ro-jobs` |
+| `ro-learn-checklist-for-any-role` | `ro-learn-checklist-for-any-role` |
+| `ro-learn-estimate-stats-compliance` | `ro-learn-estimate-stats-compliance` |
+| `ro-learn-full-to-pre-submission-conversion` | `ro-learn-full-to-pre-submission-conversion` |
+| `ro-learn-my-thread-summary-style` | `ro-learn-my-thread-summary-style` |
+| `ro-learn-pause-system` | `ro-learn-pause-system` |
+| `ro-learn-summarize-thread` | `ro-learn-summarize-thread` |
+| `ro-new` | `ro-new pattern-my-case` |
+| `ro-pattern-address-goodpractice` | `ro-pattern-address-goodpractice` |
+| `ro-pattern-editor-checks-intro` | `ro-pattern-editor-checks-intro` |
+| `ro-pattern-estimate-stats-compliance` | `ro-pattern-estimate-stats-compliance` |
+| `ro-pattern-hold` | `ro-pattern-hold` |
+| `ro-pattern-large-backlog` | `ro-pattern-large-backlog` |
+| `ro-pattern-large-codebase` | `ro-pattern-large-codebase` |
+| `ro-pattern-large-repo` | `ro-pattern-large-repo` |
+| `ro-pattern-on-cran` | `ro-pattern-on-cran` |
+| `ro-pattern-pkgcheck-summary-looks-good` | `ro-pattern-pkgcheck-summary-looks-good` |
+| `ro-pattern-repo-stability` | `ro-pattern-repo-stability` |
+| `ro-pattern-see-goodpractice` | `ro-pattern-see-goodpractice` |
+| `ro-pattern-see-pkgmatch` | `ro-pattern-see-pkgmatch` |
+| `ro-pattern-seems-in-scope` | `ro-pattern-seems-in-scope` |
+| `ro-pattern-short-history` | `ro-pattern-short-history` |
+| `ro-pattern-stats-need-pre-submission` | `ro-pattern-stats-need-pre-submission` |
+| `ro-pattern-thanks-for-sharing` | `ro-pattern-thanks-for-sharing` |
+| `ro-pattern-use-pkgdown-github-pages` | `ro-pattern-use-pkgdown-github-pages` |
+| `ro-pkgcheck-run` | `ro-pkgcheck-run  # from the package directory` |
+| `ro-project-item-add` | `ro-project-item-add ropenscilabs/statistical-software-review` |
+| `ro-project-item-delete` | `ro-project-item-delete ropenscilabs/statistical-software-review` |
+| `ro-project-sync` | `ro-project-sync --dry-run` |
+| `ro-server-check-gh-pat` | `sudo bash /tmp/ro-server-check-gh-pat  # on the droplet` |
+| `ro-server-copy` | `ro-server-copy ro-server-check-gh-pat` |
+| `ro-server-copy-check-gh-pat` | `ro-server-copy-check-gh-pat` |
+| `ro-server-pull-env-to-tmp` | `ro-server-pull-env-to-tmp` |
+| `ro-web-preview-pr` | `ro-web-preview-pr 142` |
+| `ro-wiki-setup` | `ro-wiki-setup ropensci-org/buffy` |
 
 ## Related
 
@@ -248,3 +338,12 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 [^pattern-large-codebase-template]: Source `pattern-large-codebase-template` - see frontmatter `sources`.
 [^pattern-thanks-for-sharing-template]: Source `pattern-thanks-for-sharing-template` - see frontmatter `sources`.
 [^web-preview-script]: Source `web-preview-script` - see frontmatter `sources`.
+[^checklist-update-pkgcheck-users-template]: Source `checklist-update-pkgcheck-users-template` - see frontmatter `sources`.
+[^find-on-cran-script]: Source `find-on-cran-script` - see frontmatter `sources`.
+[^learn-pause-system-template]: Source `learn-pause-system-template` - see frontmatter `sources`.
+[^pattern-hold-template]: Source `pattern-hold-template` - see frontmatter `sources`.
+[^pattern-on-cran-template]: Source `pattern-on-cran-template` - see frontmatter `sources`.
+[^pattern-see-pkgmatch-template]: Source `pattern-see-pkgmatch-template` - see frontmatter `sources`.
+[^pattern-seems-in-scope-template]: Source `pattern-seems-in-scope-template` - see frontmatter `sources`.
+[^pkgcheck-run-script]: Source `pkgcheck-run-script` - see frontmatter `sources`.
+[^wiki-setup-script]: Source `wiki-setup-script` - see frontmatter `sources`.
