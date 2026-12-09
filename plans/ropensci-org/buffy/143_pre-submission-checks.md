@@ -201,3 +201,16 @@ Implementation: add the existing `srrcheck` service to `submission_stats` in `co
 The full-Stats `srrcheck` addition above was reverted at the user's direction because `check package` results already include srr checks for full submissions.
 
 Effective behavior: full submissions remain unchanged; only Stats pre-submissions gain the automatic `srrcheck` job.
+
+---
+
+## Work location (2026-12-09)
+
+The implementation is uncommitted in the detached Buffy worktree `/Users/maurolepore/.local/share/opencode/worktree/eedef8/143-pre-submission-checks`, forked from `ropensci` at `dc0d294`.
+
+- Production config: `config/settings-production.yml` — staged.
+- Regression spec: `spec/responders/ropensci/pre_submission_spec.rb` — staged, plus four unstaged worker-locals assertions.
+- Executor ledger: `.superpowers/sdd/143_pre-submission-checks/progress.md`.
+- Review package: `.superpowers/sdd/143_pre-submission-checks/review-dc0d294-working-tree.diff`.
+
+The plan itself is in the KB and is committed separately; there is no Buffy branch, PR, or commit for this work. Latest verification in the worktree: `bundle exec rspec spec` — 925 examples, 0 failures.
