@@ -206,11 +206,11 @@ Effective behavior: full submissions remain unchanged; only Stats pre-submission
 
 ## Work location (2026-12-09)
 
-The implementation is uncommitted in the detached Buffy worktree `/Users/maurolepore/.local/share/opencode/worktree/eedef8/143-pre-submission-checks`, forked from `ropensci` at `dc0d294`.
+The implementation is committed on local branch `143-pre-submission-checks` in the Buffy worktree `/Users/maurolepore/.local/share/opencode/worktree/eedef8/143-pre-submission-checks`, forked from `ropensci` at `dc0d294`. The commit is `d12e0b4`; it has not been pushed.
 
-- Production config: `config/settings-production.yml` — staged.
-- Regression spec: `spec/responders/ropensci/pre_submission_spec.rb` — staged, plus four unstaged worker-locals assertions.
+- Production config: `config/settings-production.yml` — included in `d12e0b4`.
+- Regression spec: `spec/responders/ropensci/pre_submission_spec.rb` — included in `d12e0b4`, including the Spanish-stats example and worker-locals assertions.
 - Executor ledger: `.superpowers/sdd/143_pre-submission-checks/progress.md`.
-- Review package: `.superpowers/sdd/143_pre-submission-checks/review-dc0d294-working-tree.diff`.
+- Review package: `.superpowers/sdd/143_pre-submission-checks/review-dc0d294-working-tree.diff` (pre-branch snapshot).
 
-The plan itself is in the KB and is committed separately; there is no Buffy branch, PR, or commit for this work. Latest verification in the worktree: `bundle exec rspec spec` — 925 examples, 0 failures.
+The plan itself is in the KB and is committed separately. Latest verification on the branch: `bundle exec rspec spec` — 925 examples, 0 failures.
