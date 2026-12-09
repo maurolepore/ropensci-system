@@ -193,3 +193,11 @@ Include the executing agent's required `Co-Authored-By` trailer in the commit me
 The user subsequently asked for full **Stats** submissions to trigger `check srr` too, making Stats pre-submissions and full submissions symmetrical. This supersedes the original constraint that full submissions remain unchanged and Review Focus item 4's expectation that full Stats gain no `srrcheck`.
 
 Implementation: add the existing `srrcheck` service to `submission_stats` in `config/settings-production.yml`. The full-Stats spec now expects `pkgmatch`, `editorcheck`, and `srrcheck`. Full Standard submissions remain unchanged.
+
+---
+
+## Revert of scope change (2026-12-09)
+
+The full-Stats `srrcheck` addition above was reverted at the user's direction because `check package` results already include srr checks for full submissions.
+
+Effective behavior: full submissions remain unchanged; only Stats pre-submissions gain the automatic `srrcheck` job.
