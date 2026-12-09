@@ -1,0 +1,187 @@
+---
+type: Plan
+status: draft
+---
+
+# Pre-submission Package and SRR Checks Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Make every new pre-submission enqueue the existing `check package` service, and make stats pre-submissions additionally enqueue the existing `check srr` service.
+
+**Architecture:** Reuse Buffy's existing `WelcomeResponder` external-service support; no Ruby implementation changes are needed. Convert the general pre-submission responder's single `pkgmatch` service to the already-supported array form and append `editorcheck`, then add the existing `srrcheck` service to the stats-only pre-submission responder.
+
+**Tech Stack:** YAML, Ruby, RSpec, Sidekiq. No new dependencies.
+
+**Spec:** [ropensci-org/buffy#143](https://github.com/ropensci-org/buffy/issues/143). The user explicitly scoped this to the missing pre-submission behavior: preserve every existing submission action.
+
+## Global Constraints
+
+- Modify only the `pre_submission` and `pre_submission_stats` blocks in `config/settings-production.yml`, plus the new regression spec.
+- Do not change the `standard` or `submission_stats` welcome responders, the manual `external_service` commands, any Ruby implementation, or dependencies.
+- Preserve the existing pre-submission messages, `0/presubmission` and `stats` labels, `pkgmatch` call, submission-type patterns (`Pre-submission|pre-envio`), and stats-category body regex.
+- Reuse the existing service definitions: `editorcheck` from `config/settings-production.yml:194-212` and `srrcheck` from `config/settings-production.yml:227-243`. Do not copy their manual-command authorization settings into the welcome responders.
+- Work from the `ropensci` branch, which contains production configuration.
+- No git mutations without explicit user approval. The commit step below is conditional on that approval; an agent-made commit must include its `Co-Authored-By` trailer.
+
+## Review Focus
+
+1. A non-stats pre-submission must enqueue `pkgmatch` and `editorcheck` exactly once each, but never `srrcheck` (Task 1, Steps 1 and 4).
+2. A stats pre-submission must enqueue `pkgmatch`, `editorcheck`, and `srrcheck` exactly once each while retaining both existing labels (Task 1, Steps 1 and 4).
+3. A Spanish `pre-envio` must receive the same package check as an English pre-submission (Task 1, Step 1).
+4. Full `Standard` and `Stats` submissions must retain their current services; in particular, this change must not add automatic `srrcheck` to full Stats submissions (Task 1, Step 1).
+5. A package repository URL that includes a non-default branch must reach both check workers unchanged, with the existing template/silent response behavior (Task 1, Step 1).
+
+---
+
+### Task 1: Configure and prove pre-submission checks
+
+**Files:**
+
+- Modify: `config/settings-production.yml:55-79`
+- Create: `spec/responders/ropensci/pre_submission_spec.rb`
+
+**Interfaces:**
+
+- Consumes: `WelcomeResponder#external_service` singular and array forms (`app/responders/welcome_responder.rb:48-65`), conditional dispatch through `Responder#call`, and `ExternalServiceWorker.perform_async(service, locals)`.
+- Produces: one Sidekiq job per configured service. Each job's first argument is the serialized service hash (including `"name"`); its second argument contains `"repourl"`, `"repo"`, and `"issue_id"`.
+
+- [ ] **Step 1: Write the failing production-configuration regression spec**
+
+Create `spec/responders/ropensci/pre_submission_spec.rb` with `require_relative "../../spec_helper.rb"` and a description such as `"rOpenSci pre-submission welcome responders"`.
+
+Use this exact test seam:
+
+```ruby
+def production_config
+  path = File.expand_path("../../../config/settings-production.yml", __dir__)
+  yaml = YAML.load(ERB.new(File.read(path)).result)
+  Sinatra::IndifferentHash[yaml.fetch("buffy")]
+end
+
+def welcome_responders
+  @welcome_responders ||= ResponderRegistry.new(production_config)
+    .responders.grep(WelcomeResponder)
+end
+
+def queued_service_names
+  ExternalServiceWorker.jobs.map { |job| job.fetch("args").first.fetch("name") }
+end
+```
+
+Add a `dispatch(submission_type, stats: false)` helper that:
+
+- Builds an issue body with `<!--submission-type-->...<!--end-submission-type-->`, `<!--repourl-->https://github.com/U-Shift/GTFShift/tree/ropensci-software-review<!--end-repourl-->`, and either `- [x] Spatial Analyses` or `- [ ] Spatial Analyses`.
+- Builds an `OpenStruct` context with `event_action: "issues.opened"`, `issue_id: 143`, `issue_author`, `issue_title`, `issue_labels: []`, `repo: "ropensci/software-review"`, and `sender`.
+- Calls `disable_github_calls_for` on every welcome responder, then invokes each through `responder.call("", context)` so the production conditions are exercised.
+
+Add these examples and assertions:
+
+```ruby
+it "checks the package but not srr for a standard pre-submission" do
+  dispatch("Pre-submission")
+  expect(queued_service_names).to contain_exactly("pkgmatch", "editorcheck")
+end
+
+it "checks the package and srr for a stats pre-submission" do
+  dispatch("Pre-submission", stats: true)
+  expect(queued_service_names).to contain_exactly("pkgmatch", "editorcheck", "srrcheck")
+end
+
+it "checks the package for a Spanish pre-submission" do
+  dispatch("pre-envio")
+  expect(queued_service_names).to contain_exactly("pkgmatch", "editorcheck")
+end
+
+it "preserves services for a full Standard submission" do
+  dispatch("Standard")
+  expect(queued_service_names).to contain_exactly("pkgmatch", "editorcheck")
+end
+
+it "preserves services for a full Stats submission" do
+  dispatch("Stats", stats: true)
+  expect(queued_service_names).to contain_exactly("pkgmatch", "editorcheck")
+end
+```
+
+In the stats pre-submission example, also assert that the responder named `pre_submission` received `label_issue(["0/presubmission"])` and the responder named `pre_submission_stats` received `label_issue(["stats"])`. Find responders by `params[:name]`; `disable_github_calls_for` already stubs `label_issue`.
+
+Add a final service-configuration example after `dispatch("Pre-submission", stats: true)`:
+
+- Inspect `ExternalServiceWorker.jobs` and assert `editorcheck` includes `"url" => "https://reviewbot.ropensci.org/editorcheck"`, `"method" => "get"`, `"data_from_issue" => ["repo", "repourl", "issue_id"]`, and `"template_file" => "goodpractice.md"`.
+- Assert `srrcheck` includes `"url" => "https://reviewbot.ropensci.org/srrcheck"`, `"method" => "get"`, the same `data_from_issue`, and `"silent" => true`.
+- For both jobs, assert the second argument's `"repourl"` equals `"https://github.com/U-Shift/GTFShift/tree/ropensci-software-review"`.
+- Assert both service `query_params` hashes have a `"secret"` key; do not assert or record a secret value.
+
+- [ ] **Step 2: Run the new spec to verify the new behavior fails**
+
+Run: `bundle exec rspec spec/responders/ropensci/pre_submission_spec.rb`
+
+Expected: the three pre-submission examples and service-configuration example FAIL because only `pkgmatch` is currently enqueued; the two full-submission characterization examples PASS.
+
+- [ ] **Step 3: Add the existing services to the two pre-submission responders**
+
+In `config/settings-production.yml`, change only `pre_submission.external_service` to this array, retaining its current `pkgmatch` values and adding `editorcheck`:
+
+```yaml
+          external_service:
+            - pkgmatch:
+                url: https://reviewbot.ropensci.org/pkgmatch
+                method: get
+                query_params:
+                  secret: <%= ENV['PKGCHECK_TOKEN'] %>
+                data_from_issue:
+                  - repourl
+                  - repo
+                  - issue_id
+                silent: true
+            - editorcheck:
+                url: https://reviewbot.ropensci.org/editorcheck
+                method: get
+                query_params:
+                  secret: <%= ENV['PKGCHECK_TOKEN'] %>
+                data_from_issue:
+                  - repo
+                  - repourl
+                  - issue_id
+                template_file: goodpractice.md
+```
+
+Leave every other `pre_submission` key unchanged. In `pre_submission_stats`, retain the existing conditions and `add_labels`, and add:
+
+```yaml
+          external_service:
+            name: srrcheck
+            url: https://reviewbot.ropensci.org/srrcheck
+            method: get
+            query_params:
+              secret: <%= ENV['PKGCHECK_TOKEN'] %>
+            data_from_issue:
+              - repo
+              - repourl
+              - issue_id
+            silent: true
+```
+
+Do not alter `standard`, `submission_stats`, or the manual `external_service` entries.
+
+- [ ] **Step 4: Run the focused specs to verify they pass**
+
+Run: `bundle exec rspec spec/responders/ropensci/pre_submission_spec.rb spec/responders/welcome_responder_spec.rb`
+
+Expected: PASS for all examples, including the existing generic singular/array external-service specs.
+
+- [ ] **Step 5: Run the full suite**
+
+Run: `bundle exec rspec spec`
+
+Expected: PASS with no failures. The new spec parses the production YAML through ERB on every run, so this also validates the edited production configuration.
+
+- [ ] **Step 6: Commit only after explicit user approval**
+
+```bash
+git add config/settings-production.yml spec/responders/ropensci/pre_submission_spec.rb
+git commit -m "run package and srr checks on pre-submissions (#143)"
+```
+
+Include the executing agent's required `Co-Authored-By` trailer in the commit message.
