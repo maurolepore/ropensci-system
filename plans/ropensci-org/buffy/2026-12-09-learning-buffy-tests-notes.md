@@ -17,7 +17,7 @@ status: draft
 
 **Scope (first PR round):** only the English standard and stats pre-submission examples. Full Standard/Stats "preserves services" examples, Spanish, Portuguese, and the config-shape example were dropped. Portuguese config support stays — removing it would change live behaviour and belongs in a separate issue.
 
-**Result (2026-12-10):** 2 examples, 0 failures; user committed on branch `160_Pre-submissions-check-package`; working tree clean.
+**Result (2026-12-10):** 2 examples, 0 failures; user committed and pushed to the PR on branch `160_Pre-submissions-check-package`; working tree clean.
 
 ## Scratch - unanswered questions to come back to?
 
