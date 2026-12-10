@@ -18,9 +18,9 @@ The section "2. Statistical properties" shows  the package has a large amount of
 
 TODO ADD IMAGE
 
-We're running some experiments to better understand how to handle larger submissions like this one. But unfortunately I don't expect a solution within my current 3-months Editor-in-Chief rotation, so I'll put this submission on hold to prioritize other "typical", smaller submissions.
+We're running [an experimental group review](https://github.com/ropensci/software-review/issues/796#issuecomment-5916711770) to better understand how to handle larger submissions like this one. But unfortunately I don't expect a solution within my current 3-months Editor-in-Chief rotation, so I'll put this submission on hold to prioritize other "typical", smaller submissions.
 
 The editorial policy about hold is [documented here](https://devguide.ropensci.org/softwarereview_policies.html#policiesreviewprocess). Every three months and up to 1 year, we'll get reminders to review the holding label, and then we can discuss your continued interest and our capacity at the time.
 
-Alternatively, you may consider identifying the core functionality and extract it into a smaller package that is still useful. In that case you may close this submission and open a new one with the extracted package.
+Alternatively, you may consider identifying the core functionality and extract it into a smaller package that is still useful. For example, [here](https://github.com/ropensci/software-review/issues/752#issuecomment-4974433480) the hanlding editor recommended splitting a large package into multiple smaller ones, identified a "core" component, and highlighted the benefits of that modular architecture (BTW the author has a github handle very similar to mine). In that case you may close this submission and open a new one with the extracted package.
 RO_TEMPLATE_EOF
