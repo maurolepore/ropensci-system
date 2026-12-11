@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF'
+Please write your explanation once again citing the part of the definition that fits what you see in the package, and please try to unpack field-specific terms or tools, since most of us in the editorial board won't be familiar with them ([example](https://github.com/ropensci/software-review/issues/834#issuecomment-7428272031). 
+
+Categories definitions:
+
+- Data life cycle: https://devguide.ropensci.org/softwarereview_policies.html#package-categories
+- Statistical: https://stats-devguide.ropensci.org/overview.html#overview-categories
+RO_TEMPLATE_EOF
