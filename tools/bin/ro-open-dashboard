@@ -1,3 +1,16 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Open the rOpenSci review dashboard in a web browser.
+
+Usage:
+  ro-open-dashboard
+
+Example:
+  ro-open-dashboard
+HELP
+  exit 0
+fi
+
 
 open https://dashboard.ropensci.org/

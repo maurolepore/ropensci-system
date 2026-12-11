@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a ready-to-paste request asking the author to write the package-category explanation again, citing the part of the definition that fits the package and unpacking field-specific terms or tools for the editorial board.
+
+Usage:
+  ro-pattern-explain-category
+
+Example:
+  ro-pattern-explain-category
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF'
 Please write your explanation once again citing the part of the definition that fits what you see in the package, and please try to unpack field-specific terms or tools, since most of us in the editorial board won't be familiar with them ([example](https://github.com/ropensci/software-review/issues/834#issuecomment-7428272031). 
