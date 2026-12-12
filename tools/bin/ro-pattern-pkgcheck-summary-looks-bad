@@ -1,4 +1,19 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a comment that the check package summary shows a few issues we require before engaging a handling editor.
+
+Usage:
+  ro-pattern-pkgcheck-summary-looks-bad [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
+
+Example:
+  ro-pattern-pkgcheck-summary-looks-bad
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 The check package summary shows a few issues that we require before engaging a handling editor:
