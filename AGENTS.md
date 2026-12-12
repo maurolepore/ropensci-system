@@ -35,6 +35,8 @@ For any cloned repo `<org>/<repo>` that has a codebase wiki, the convention is t
 
 Documentation debt is this KB's default failure mode, so updating the docs is part of the task itself: whenever your task changes anything the docs below describe, update them **in the same turn**, before the final commit:
 
+When asked to "update the KB", "index the last commit", or anything similar, always invoke `ro-learn-polish-and-update-commands` and follow the instructions it prints.
+
 1. **`AGENTS.md`** (root and org-level files in the KB tree) — layout, conventions, structure
 2. **`index.md`** — concept list, Conventions section
 3. **`plans/**` — plans are working documents; reconcile with a dated addendum when a completed task departs from or supersedes a plan's design (never silently rewrite history)

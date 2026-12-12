@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print instructions for polishing the commands in the last commit and adding them to the knowledge base.
+
+Usage:
+  ro-learn-polish-and-update-commands [-c|--copy]
+
+Example:
+  ro-learn-polish-and-update-commands -c
+HELP
+  exit 0
+fi
+
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+---
+name: polish-and-update-commands
+description: Use when asked to update the KB or index the last commit: polish the ro-* commands in that commit and record them in the knowledge base.
+---
+
+# Polish and update the commands in the last commit
+
+Work from the last commit only: list it with `git show --stat --name-only HEAD`, then read the changed files with `git show HEAD -- <file>`. This is a prompt for an agent, not a description of work already done.
+
+## Steps
+
+1. **Find the commands.** Keep the `tools/bin/ro-*` files in that commit. Ignore markdown, plans, and everything that is not a command.
+
+2. **Document each command.** Give it a `-h` / `--help` block stating its purpose, `Usage:`, and `Example:`, written as a quoted heredoc so it works from any directory. Match the shape of an existing `ro-*` script.
+
+3. **Add `-c` / `--copy` only where the output is text.** If the command prints text meant to be read or pasted, pipe its heredoc through `ro-copy-out "$@"`: the text still goes to stdout, and `-c`/`--copy` also puts the same bytes on the clipboard. If the command exists to produce a side effect - opening a browser, copying files, running Docker, changing issues, starting an editor - do not add the flag, because there is no meaningful text to copy. Let the shared helper own the flag parsing; never duplicate it across scripts.
+
+4. **Verify.** With no flag, stdout must be byte-for-byte what the command printed before. With `-c`/`--copy`, stdout must be unchanged and `pbpaste` must match it. `-h` must describe the command and, where present, the flag.
+
+5. **Index the commands in the knowledge base.** In `concepts/personal-ops-tooling.md`, add an alphabetically placed command-inventory row with a one-sentence description, a frontmatter `sources` entry pointing at the script, and its matching footnote. If the command provides a reusable prompt, also add it to the Prompt templates table and its usage examples. Use the OpenKnowledge MCP tools for in-scope markdown, never native file tools. Update `AGENTS.md` and `index.md` only if the change alters layout, conventions, or concept coverage.
+
+6. **Commit.** Commit the KB working tree with a `Co-Authored-By` trailer, as required by `AGENTS.md`.
+
+## Guardrails
+
+- Change only what the last commit touched; do not reformat unrelated commands.
+- The flag changes where text goes, never what the text says.
+- Leave side-effect commands alone unless the commit itself changed them.
+RO_TEMPLATE_EOF
