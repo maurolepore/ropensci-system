@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+The check package summary shows a few issues that we require before engaging a handling editor:
+
+```
+
+```
+RO_TEMPLATE_EOF
