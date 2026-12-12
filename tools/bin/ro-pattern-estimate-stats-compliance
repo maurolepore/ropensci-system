@@ -12,7 +12,6 @@ HELP
   exit 0
 fi
 
-
 cat <<'RO_TEMPLATE_EOF'
 I see you intend to submit a statistical package but want to estimate fit before adding the standards. You can use this [skill](https://github.com/ropensci-review-tools/ropensci-skills/blob/main/skills/run-srr-compliance/SKILL.md) to estimate feasibility and pick a submission category, before doing any formal srr compliance work.
 
