@@ -1,3 +1,15 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Open a ro-* command's source file in vim, locating it with `which`.
+
+Usage:
+  ro-vim <command-name>
+
+Example:
+  ro-vim ro-new
+HELP
+  exit 0
+fi
 
 vim $(which $1)
