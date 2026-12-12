@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a note that all statistical software submissions should begin with a pre-submission enquiry.
 
 Usage:
-  ro-pattern-stats-need-pre-submission
+  ro-pattern-stats-need-pre-submission [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-stats-need-pre-submission
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 > All statistical software submissions should begin with a pre-submission enquiry,
 > -- https://stats-devguide.ropensci.org/pkgsubmission.html#editor-in-chief
 

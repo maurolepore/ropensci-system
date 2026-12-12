@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print the onboarding checklist for a new guest or full editor.
 
 Usage:
-  ro-checklist-onboard-editor
+  ro-checklist-onboard-editor [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-checklist-onboard-editor
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 <!-- For discoverability please use the title: "Onboarding checklist as [guest/full] editor for [name] -->
 
 Details of the new editor

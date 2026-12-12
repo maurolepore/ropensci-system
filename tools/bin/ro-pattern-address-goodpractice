@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a comment asking the author to expand the goodpractice details and consider addressing its findings.
 
 Usage:
-  ro-pattern-address-goodpractice
+  ro-pattern-address-goodpractice [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-address-goodpractice
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Please expand the goodpractice details and consider addressing it's findings. You may also like [`jarl check .`](https://jarl.etiennebacher.com/) and [`checktor::checktor()`](https://r-pkg.thecoatlessprofessor.com/checktor/).
 RO_TEMPLATE_EOF
 

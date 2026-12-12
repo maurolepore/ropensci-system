@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print the checklist of details to collect from a new editor for their welcome blog post.
 
 Usage:
-  ro-checklist-blog-new-editor
+  ro-checklist-blog-new-editor [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-checklist-blog-new-editor
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 - [ ] Full name (and any preferred spelling, for example, Yani instead of Yanina)
 - [ ] A headshot image to add to our website and the blog post.
 - [ ] Links you want to share, like your GitHub, your website, or social media.

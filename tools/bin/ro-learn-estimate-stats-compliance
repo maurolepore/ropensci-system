@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a prompt that estimates an R package's likely compliance with rOpenSci's statistical standards and picks a submission category.
 
 Usage:
-  ro-learn-estimate-stats-compliance
+  ro-learn-estimate-stats-compliance [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-learn-estimate-stats-compliance
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Source: https://github.com/ropensci-review-tools/ropensci-skills/blob/main/skills/run-srr-compliance/SKILL.md
 
 ---

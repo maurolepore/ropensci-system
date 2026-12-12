@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print the ready-to-paste intro to the editor-checks comment.
 
 Usage:
-  ro-pattern-editor-checks-intro
+  ro-pattern-editor-checks-intro [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-editor-checks-intro
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Here are my editor-checks. The items marked with a checkbox can help make the review process smoother; please address or justify them. The comments marked with regular bullets are optional.
 
 Once we check all boxes we'll start searching for reviewers. And once we assign reviewers the branch under review must stay stable (i.e. the value of the `Repository:` field at the top).

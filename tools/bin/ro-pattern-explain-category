@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a ready-to-paste request asking the author to write the package-category explanation again, citing the part of the definition that fits the package and unpacking field-specific terms or tools for the editorial board.
 
 Usage:
-  ro-pattern-explain-category
+  ro-pattern-explain-category [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-explain-category
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Please write your explanation once again citing the part of the definition that fits what you see in the package, and please try to unpack field-specific terms or tools, since most of us in the editorial board won't be familiar with them ([example](https://github.com/ropensci/software-review/issues/834#issuecomment-7428272031). 
 
 Categories definitions:

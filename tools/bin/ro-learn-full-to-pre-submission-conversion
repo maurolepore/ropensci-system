@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a prompt that converts a populated full-submission comment into a pre-submission enquiry template.
 
 Usage:
-  ro-learn-full-to-pre-submission-conversion
+  ro-learn-full-to-pre-submission-conversion [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-learn-full-to-pre-submission-conversion
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 I'll give you two templates: full (populated) and pre (empty). Extract
 the information from full to populate pre.
 

@@ -34,6 +34,9 @@ sources:
   - id: commits-monthly-script
     title: tools/bin/ro-commits-monthly
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-commits-monthly
+  - id: copy-out-script
+    title: tools/bin/ro-copy-out
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-copy-out
   - id: server-check-script
     title: tools/bin/ro-server-check-gh-pat
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-server-check-gh-pat
@@ -186,6 +189,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-bot-releases` | alias[^aliases] | List the [buffy](./buffy.md) Heroku app's releases, newest first - check when buffy last deployed. |
 | `ro-checklist-workday` | script in this repo's `tools/bin/`[^checklist-workday-script] | Open the workday checklist gist in a web browser; the checklist text lives in a GitHub gist rather than in this repo. |
 | `ro-commits-monthly` | script in this repo's `tools/bin/`[^commits-monthly-script] | Print a text histogram of the Git commit count per month for the current Git repository, including zero-commit months; `--commits-per-dot NUM` (or a positional `NUM`) marks one dot per NUM commits (default 1). |
+| `ro-copy-out` | script in this repo's `tools/bin/`[^copy-out-script] | Print stdin to stdout; with `-c`/`--copy` also copy it to the clipboard. Used as the output stage of the `ro-*` prompt scripts. |
 | `ro-editors-airtable` | script in this repo's `tools/bin/`[^editors-airtable-script] | Print an aligned terminal table of active editors from the Airtable editors view, excluding Emeritus and On Leave, with columns `name`, `github`, `editor`, `other_langs`, `email`; `-f` / `--fields-to-add FIELD` appends more Airtable fields (repeatable or comma-separated), `--help` prints usage, an example, and the table URL; reads the Airtable token from this repo's `.env`. |
 | `ro-email` | alias[^aliases] | Print the reviewtools@ropensci.org address and the reviewtools Google Group URL. |
 | `ro-find-on-cran` | script in this repo's `tools/bin/`[^find-on-cran-script] | Open the CRAN page for a package in a web browser. |
@@ -193,7 +197,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-gh-review-meta` | alias[^aliases] | Run a `gh` command against the software-review-meta repository, e.g. `ro-gh-review-meta issue list`. |
 | `ro-jobs` | script in this repo's `tools/bin/`[^jobs-script] | Run every routine job as one sweep, e.g. a morning check. Runs `ro-bot-alert-if-down` and `ro-project-sync` for real; a failing job does not stop the remaining jobs, and the exit status is non-zero if any job failed so a scheduler can alert. Ends with a one-line summary, `system OK\|DOWN \| added N issues and M PRs`, where the count covers the items `ro-project-sync` actually added. |
 | `ro-meet-me` | alias[^aliases] | Copy Mauro's Google Calendar booking link to the clipboard. |
-| `ro-new` | script in this repo's `tools/bin/`[^new-script] | Scaffold a new `ro-*` command with `ro-new <command-name>`: creates `tools/bin/ro-<command-name>` as an executable bash script containing an empty `RO_TEMPLATE_EOF` heredoc, then opens the new file in vim. Rejects invalid names and refuses to overwrite an existing command. |
+| `ro-new` | script in this repo's `tools/bin/`[^new-script] | Scaffold a new `ro-*` command with `ro-new <command-name>`: creates `tools/bin/ro-<command-name>` as an executable bash script containing an empty `RO_TEMPLATE_EOF` heredoc piped to `ro-copy-out`[^copy-out-script], then opens the new file in vim. Rejects invalid names and refuses to overwrite an existing command. |
 | `ro-open-dashboard` | script in this repo's `tools/bin/`[^open-dashboard-script] | Open the rOpenSci review dashboard (dashboard.ropensci.org) in a web browser; see [Review dashboard](./review-dashboard.md). |
 | `ro-pkgcheck-run` | script in this repo's `tools/bin/`[^pkgcheck-run-script] | Run the local `pkgcheck-dev` Docker image interactively on the current directory, passing the GitHub PAT from `gitcreds`; run it from inside the package being checked. |
 | `ro-project-browse` | alias[^aliases] | Open the ropensci GitHub Project board (project 12) in a web browser. |
@@ -215,7 +219,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-estimate-stats-compliance`, and `ro-learn-pause-system`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-estimate-stats-compliance`, and `ro-learn-pause-system`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -346,6 +350,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 [^ro-script]: Source `ro-script` - see frontmatter `sources`.
 [^bot-commands-script]: Source `bot-commands-script` - see frontmatter `sources`.
 [^new-script]: Source `new-script` - see frontmatter `sources`.
+[^copy-out-script]: Source `copy-out-script` - see frontmatter `sources`.
 [^checklist-workday-script]: Source `checklist-workday-script` - see frontmatter `sources`.
 [^pattern-large-codebase-template]: Source `pattern-large-codebase-template` - see frontmatter `sources`.
 [^pattern-thanks-for-sharing-template]: Source `pattern-thanks-for-sharing-template` - see frontmatter `sources`.

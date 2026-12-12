@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a comment pointing the author to the run-srr-compliance skill before any formal srr work.
 
 Usage:
-  ro-pattern-estimate-stats-compliance
+  ro-pattern-estimate-stats-compliance [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-estimate-stats-compliance
@@ -12,7 +14,7 @@ HELP
   exit 0
 fi
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 I see you intend to submit a statistical package but want to estimate fit before adding the standards. You can use this [skill](https://github.com/ropensci-review-tools/ropensci-skills/blob/main/skills/run-srr-compliance/SKILL.md) to estimate feasibility and pick a submission category, before doing any formal srr compliance work.
 
 Once you decide on the most suitable categories, please write your explanation once again citing the part of the [definition](https://stats-devguide.ropensci.org/overview.html#overview-categories) that fits what you see in the package, and please try to unpack field-specific terms or tools, since most of us in the editorial board won't be familiar with them ([example](https://github.com/ropensci/software-review/issues/834#issuecomment-7428272031).

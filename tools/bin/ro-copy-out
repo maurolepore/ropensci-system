@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# ro-copy-out - print stdin to stdout, and with -c/--copy also copy it to the clipboard.
+#
+# Output stage for the ro-* text commands:
+#   ro-pattern-hold [-c|--copy]  ->  cat <<'EOF' | ro-copy-out "$@"
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print stdin to stdout; with -c/--copy also copy it to the clipboard.
+
+Usage:
+  <text command> | ro-copy-out [-c|--copy]
+
+Example:
+  echo hello | ro-copy-out -c
+HELP
+  exit 0
+fi
+
+set -euo pipefail
+
+case "${1:-}" in
+  -c|--copy)
+    tmp=$(mktemp)
+    trap 'rm -f "$tmp"' EXIT
+    cat > "$tmp"
+    cat "$tmp"
+    pbcopy < "$tmp"
+    ;;
+  '')
+    cat
+    ;;
+  *)
+    printf 'Error: unknown option: %s\n' "$1" >&2
+    exit 2
+    ;;
+esac

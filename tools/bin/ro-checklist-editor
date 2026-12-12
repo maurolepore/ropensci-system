@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print the ready-to-paste editor-checks comment for a submission issue.
 
 Usage:
-  ro-checklist-editor
+  ro-checklist-editor [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-checklist-editor
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 <@author>
 
 Thanks again for sharing your work with rOpenSci. Here are my editor-checks. 

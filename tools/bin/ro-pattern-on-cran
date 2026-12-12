@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a note that the package is already on CRAN and that review feedback may bring breaking changes.
 
 Usage:
-  ro-pattern-on-cran
+  ro-pattern-on-cran [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-on-cran
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 I see the package is already on CRAN. Please note:
 
 > "Review feedback may result in major improvements and updates to your package, including renaming and breaking changes to functions."

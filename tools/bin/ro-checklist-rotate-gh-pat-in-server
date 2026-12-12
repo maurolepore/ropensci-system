@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print the checklist for rotating the GitHub PAT in the roreviewapi server's .env.
 
 Usage:
-  ro-checklist-rotate-gh-pat-in-server
+  ro-checklist-rotate-gh-pat-in-server [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-checklist-rotate-gh-pat-in-server
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 - [ ] On GitHub switch to ropensci-review-bot
 - [ ] Create a new PAT: https://github.com/settings/tokens/new
   - note: yyyy-mm-dd-for-env-in-digitalocean-ropensci-roreviewapi2

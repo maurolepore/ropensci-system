@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a one-line comment that the check package summary shows the package in general good shape.
 
 Usage:
-  ro-pattern-pkgcheck-summary-looks-good
+  ro-pattern-pkgcheck-summary-looks-good [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-pkgcheck-summary-looks-good
@@ -13,6 +15,6 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 The summary of `check package` shows the package is in general good shape.
 RO_TEMPLATE_EOF

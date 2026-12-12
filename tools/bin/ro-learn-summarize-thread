@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a prompt that analyzes a software-review GitHub thread into current status, a summary of events, and next steps.
 
 Usage:
-  ro-learn-summarize-thread
+  ro-learn-summarize-thread [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-learn-summarize-thread
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 ### System & Analysis Instructions
 
 Analyze the provided rOpenSci software peer review GitHub thread and extract the current status, a summary of events, and immediate next steps. Include critical dates and explicit timeframes (e.g., when the editor search or prep phase started and how long it has been since then as of today).

@@ -42,7 +42,7 @@ fi
 cat > "$target" <<'RO_NEW_EOF'
 #!/usr/bin/env bash
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 RO_TEMPLATE_EOF
 RO_NEW_EOF
 

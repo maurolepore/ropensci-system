@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print the offboarding checklist for an editor who is leaving.
 
 Usage:
-  ro-checklist-offboard-editor
+  ro-checklist-offboard-editor [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-checklist-offboard-editor
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 <!-- For discoverability please use the title: "Offboarding checklist for [name]" -->
 
 Details of the departing editor

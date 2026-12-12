@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print the dev-guide quote asking the author to keep the branch unchanged during review apart from hot fixes.
 
 Usage:
-  ro-pattern-repo-stability
+  ro-pattern-repo-stability [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-repo-stability
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 > While your package is under review, please refrain from making any change, apart from hot fixes. Indeed, reviewers should be able to review the latest (best until now) version of your software, and that version should not be changing.
 > -- https://devguide.ropensci.org/softwarereview_author.html#the-review-process
 

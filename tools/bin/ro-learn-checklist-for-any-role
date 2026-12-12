@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a prompt that turns a dev-guide URL into a terse, action-oriented checklist for an rOpenSci role.
 
 Usage:
-  ro-learn-checklist-for-any-role
+  ro-learn-checklist-for-any-role [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-learn-checklist-for-any-role
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 As a new rOpenSci <FIXME add your role> I would like  to have a terse, action-oriented checklist of  my expected workflow based strictly on this guide:
 
 < TODO paste URL>

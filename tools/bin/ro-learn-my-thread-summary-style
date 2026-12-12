@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a prompt that rewrites a thread analysis into Mauro's EiC rotation-start comment voice.
 
 Usage:
-  ro-learn-my-thread-summary-style
+  ro-learn-my-thread-summary-style [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-learn-my-thread-summary-style
@@ -13,7 +15,7 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 # Mauro's EiC rotation-start summary: how to write the comment
 
 Turn the output of the thread analysis (the `### Current Status` /

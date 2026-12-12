@@ -4,7 +4,9 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a note that finding an available editor may take a while because of a large backlog.
 
 Usage:
-  ro-pattern-large-backlog
+  ro-pattern-large-backlog [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
 
 Example:
   ro-pattern-large-backlog
@@ -13,6 +15,6 @@ HELP
 fi
 
 
-cat <<'RO_TEMPLATE_EOF'
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Please note it may take a while to find an available editor. We currently have a large backlog.
 RO_TEMPLATE_EOF
