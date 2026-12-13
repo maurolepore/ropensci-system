@@ -3,7 +3,7 @@ type: Plan
 status: draft
 ---
 
-# Fix yaml_space() so a later '---' does not break check package (software-review-meta #129)
+# Fix yaml_space() so a later '---' does not break check package (roreviewapi #145)
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -13,9 +13,9 @@ status: draft
 
 **Tech Stack:** R, testthat 3, base R only (`grep()`, `nzchar()`, `gsub()`).
 
-**Spec:** [ropensci/software-review-meta#129](https://github.com/ropensci/software-review-meta/issues/129).
-**Reported on:** [ropensci/software-review#844](https://github.com/ropensci/software-review/issues/844).
-**Repo:** `ropensci-review-tools/roreviewapi` — the issue is filed in `ropensci/software-review-meta` (hence the `129` prefix); the code fix belongs in roreviewapi (clone: `ropensci-review-tools/roreviewapi/`). If a roreviewapi issue/PR is opened for the fix, reconcile this filename to its number.
+**Spec:** [ropensci-review-tools/roreviewapi#145](https://github.com/ropensci-review-tools/roreviewapi/issues/145).
+**Original report:** [ropensci/software-review-meta#129](https://github.com/ropensci/software-review-meta/issues/129) (moved to #145); observed on [ropensci/software-review#844](https://github.com/ropensci/software-review/issues/844).
+**Repo:** `ropensci-review-tools/roreviewapi` — both the issue and the code fix live here (clone: `ropensci-review-tools/roreviewapi/`).
 
 ## Reflection
 
@@ -176,5 +176,9 @@ Expected: no new failures. Report any pre-existing failure by name.
 
 ```bash
 git add R/gh-issue.R tests/testthat/test-gh-issue.R
-git commit -m "fix yaml_space: ignore '---' lines after the YAML header (#129)"
+git commit -m "fix yaml_space: ignore '---' lines after the YAML header (#145)"
 ```
+
+## Addendum (2026-12-13)
+
+Re-indexed from `plans/ropensci/software-review-meta/129_fix-yaml-space.md` to this path after the bug report was moved from [software-review-meta#129](https://github.com/ropensci/software-review-meta/issues/129) to [roreviewapi#145](https://github.com/ropensci-review-tools/roreviewapi/issues/145). The task design is unchanged.
