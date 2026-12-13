@@ -213,3 +213,15 @@ The implementation is committed on local branch `143-pre-submission-checks` in t
 - The earlier linked worktree and its `.superpowers/sdd/143_pre-submission-checks` review artifacts were removed after the commit; the commit is now the record of the work.
 
 The plan itself is in the KB and is committed separately. Latest verification in the main clone: `bundle exec rspec spec` — 925 examples, 0 failures.
+
+---
+
+## Addendum (2026-12-13): match pre-submissions by label
+
+[PR ropensci-org/buffy#162](https://github.com/ropensci-org/buffy/pull/162) (closes [#160](https://github.com/ropensci-org/buffy/issues/160)) continues this feature on local branch `160_Pre-submissions-check-package`. During review Maelle flagged that Portuguese pre-submissions were missed: the `submission-type` values are `Pre-submission` (en), `pre-envio` (es), and `Pré-submissão` (pt), while the config matched only the first two.
+
+Both `pre_submission` and `pre_submission_stats` now trigger on `if: labels: ["0/presubmission"]` instead of `value_matches` on `submission-type`. All three pre-submission templates in `ropensci/software-review` declare that label in their frontmatter (added in [PR #797](https://github.com/ropensci/software-review/pull/797)), so it exists when the `issues.opened` responder runs and cannot be removed by editing the issue body. Buffy supports the condition at `app/lib/responder.rb:129` and `docs/configuration.md:180`.
+
+This supersedes the Global Constraints that said to preserve the `submission-type` patterns and the `add_labels: 0/presubmission` entry: that `add_labels` was removed as a no-op, while `pre_submission_stats` still adds `stats`. The existing regression spec's `OpenStruct` context now needs `issue_labels: [{"name" => "0/presubmission"}]` (the `issue_labels: []` above no longer exercises the condition). Per the user's direction, no additional tests were added.
+
+Commit `1e87c58` on `160_Pre-submissions-check-package` (not pushed). Verification: `bundle exec rspec` — 946 examples, 0 failures.
