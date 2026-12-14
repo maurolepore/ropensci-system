@@ -1,4 +1,19 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a comment informing the author that the submission was turned into a pre-submission.
+
+Usage:
+  ro-pattern-inform-change-to-pre-submission [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
+
+Example:
+  ro-pattern-inform-change-to-pre-submission
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 I've turned this submission into a pre-submission since it seems a more suitable context for this preliminary discussion.

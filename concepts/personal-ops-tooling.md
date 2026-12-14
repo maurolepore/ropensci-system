@@ -175,6 +175,9 @@ sources:
   - id: pattern-invite-full-submission-template
     title: tools/bin/ro-pattern-invite-full-submission
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-invite-full-submission
+  - id: pattern-inform-change-to-pre-submission-template
+    title: tools/bin/ro-pattern-inform-change-to-pre-submission
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-inform-change-to-pre-submission
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -231,7 +234,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-estimate-stats-compliance`, `ro-learn-pause-system`, `ro-learn-polish-and-update-commands`, and `ro-learn-review`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-bad`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-invite-full-submission`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-estimate-stats-compliance`, `ro-learn-pause-system`, `ro-learn-polish-and-update-commands`, and `ro-learn-review`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-bad`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-inform-change-to-pre-submission`, `ro-pattern-invite-full-submission`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -265,6 +268,7 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `learn-review`[^learn-review-template] | Prompt for a reviewer asked to review a local branch: table findings by confidence and severity (both 0-100%) with summary and type columns, follow with detail bullets, self-review to raise confidence below 80%, report the results again, and start with a tldr; printed by `ro-learn-review`. |
 | `learn-pause-system`[^learn-pause-system-template] | Notes for putting the software-review system on pause over a holiday: add and later remove a vacation message in the issue templates and the bot's welcome response, with links to older PRs; printed by `ro-learn-pause-system`. |
 | `pattern-hold`[^pattern-hold-template] | Ready-to-paste dev-guide quote that a submission can be put on hold, revisited every 3 months and closed after a year; printed by `ro-pattern-hold`. |
+| `pattern-inform-change-to-pre-submission`[^pattern-inform-change-to-pre-submission-template] | Ready-to-paste comment informing the author that the submission was turned into a pre-submission because it seems a more suitable context for the preliminary discussion; printed by `ro-pattern-inform-change-to-pre-submission`. |
 | `pattern-invite-full-submission`[^pattern-invite-full-submission-template] | Ready-to-paste comment inviting the author to open a full submission after a positive pre-submission discussion, noting that the pre-submission will be closed and that a back-link to the full submission will appear below; printed by `ro-pattern-invite-full-submission`. |
 | `pattern-on-cran`[^pattern-on-cran-template] | Ready-to-paste note that the package is already on CRAN and that review feedback may bring renaming and breaking changes; printed by `ro-pattern-on-cran`. |
 | `pattern-see-pkgmatch`[^pattern-see-pkgmatch-template] | Ready-to-paste note pointing to the pkgmatch results to spot similar packages the authors may not know about; printed by `ro-pattern-see-pkgmatch`. |
@@ -302,6 +306,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 | `ro-pattern-editor-checks-intro` | `ro-pattern-editor-checks-intro` |
 | `ro-pattern-estimate-stats-compliance` | `ro-pattern-estimate-stats-compliance` |
 | `ro-pattern-hold` | `ro-pattern-hold` |
+| `ro-pattern-inform-change-to-pre-submission` | `ro-pattern-inform-change-to-pre-submission` |
 | `ro-pattern-invite-full-submission` | `ro-pattern-invite-full-submission` |
 | `ro-pattern-large-backlog` | `ro-pattern-large-backlog` |
 | `ro-pattern-large-codebase` | `ro-pattern-large-codebase` |
@@ -387,4 +392,5 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 [^pattern-seems-in-scope-template]: Source `pattern-seems-in-scope-template` - see frontmatter `sources`.
 [^pkgcheck-run-script]: Source `pkgcheck-run-script` - see frontmatter `sources`.
 [^wiki-setup-script]: Source `wiki-setup-script` - see frontmatter `sources`.
+[^pattern-inform-change-to-pre-submission-template]: Source `pattern-inform-change-to-pre-submission-template` - see frontmatter `sources`.
 [^pattern-invite-full-submission-template]: Source `pattern-invite-full-submission-template` - see frontmatter `sources`.
