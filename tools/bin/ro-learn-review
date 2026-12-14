@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+Score and table your findings by confidence then severity, both 0-100%
+
+Include columns "summary" and "type" (e.g. security)
+
+Follow with details in bullets
+
+Do a self review of your review and try to find ways to increase the confidence when <80%.
+
+Report the results again after review.
+
+Start with a tldr
+RO_TEMPLATE_EOF
