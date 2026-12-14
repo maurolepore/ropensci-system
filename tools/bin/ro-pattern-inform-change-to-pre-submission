@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+I've turned this submission into a pre-submission since it seems a more suitable context for this preliminary discussion.
+RO_TEMPLATE_EOF
