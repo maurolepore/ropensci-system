@@ -44,6 +44,10 @@ When asked to "update the KB", "index the last commit", or anything similar, alw
 
 If a doc truly cannot be updated now, leave `(TODO: needs reconcile — <date>)` in it and surface that in your summary. This rule binds every agent working in this tree, including sessions rooted inside the clones (it reaches them through the parent `AGENTS.md` chain), for both KB markdown and clone-adjacent changes.
 
+## Reviewing a local branch
+
+When asked to review a local branch, call `ro-learn-review` and follow the instructions it prints.
+
 ## Git model
 
 - The KB repo tracks curated content and plans (`index.md`, `concepts/`, `plans/`, `AGENTS.md`, `.gitignore`, `.okignore`, `scripts/`). The `<org>/` clone dirs are **gitignored** - clones are independent repos and never enter KB history.
