@@ -1,4 +1,19 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the prompt for reviewing a local branch: table findings by confidence and severity, self-review, then report.
+
+Usage:
+  ro-learn-review [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
+
+Example:
+  ro-learn-review
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Score and table your findings by confidence then severity, both 0-100%
