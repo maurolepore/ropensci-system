@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+Following the discussion with the editorial board we think this package is in scope. 
+
+I'll ping editors and close this pre-submission.
+
+When you're ready please open a full submission and ensure to add the link to this pre-submission in the corresponding section of the template. That should also add below a back-link to the full submission so the pinged editors who land here can quickly find it.
+RO_TEMPLATE_EOF
