@@ -1,4 +1,19 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a comment inviting the author to open a full submission after a positive pre-submission discussion.
+
+Usage:
+  ro-pattern-invite-full-submission [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
+
+Example:
+  ro-pattern-invite-full-submission
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Following the discussion with the editorial board we think this package is in scope. 
