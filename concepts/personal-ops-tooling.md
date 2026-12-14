@@ -287,7 +287,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 | `ro-jobs` | `ro-jobs` |
 | `ro-learn-checklist-for-any-role` | `ro-learn-checklist-for-any-role` |
 | `ro-learn-estimate-stats-compliance` | `ro-learn-estimate-stats-compliance` |
-| `ro-learn-full-to-pre-submission-conversion` | `ro-learn-full-to-pre-submission-conversion` |
+| `ro-learn-full-to-pre-submission-conversion` | `ro-learn-full-to-pre-submission-conversion 842` |
 | `ro-learn-my-thread-summary-style` | `ro-learn-my-thread-summary-style` |
 | `ro-learn-pause-system` | `ro-learn-pause-system` |
 | `ro-learn-polish-and-update-commands` | `ro-learn-polish-and-update-commands` |

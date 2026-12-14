@@ -4,20 +4,37 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Print a prompt that converts a populated full-submission comment into a pre-submission enquiry template.
 
 Usage:
-  ro-learn-full-to-pre-submission-conversion [-c|--copy]
+  ro-learn-full-to-pre-submission-conversion <issue-number> [-c|--copy]
 
   -c, --copy  Also copy the text to the clipboard.
 
 Example:
-  ro-learn-full-to-pre-submission-conversion
+  ro-learn-full-to-pre-submission-conversion 842
 HELP
   exit 0
 fi
 
+PROVIDED_ISSUE=""
+COPY_ARG=()
+for arg in "$@"; do
+  case "$arg" in
+    -c|--copy) COPY_ARG=("$arg") ;;
+    *) PROVIDED_ISSUE="$arg" ;;
+  esac
+done
 
-cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
-I'll give you two templates: full (populated) and pre (empty). Extract
-the information from full to populate pre.
+cat <<'RO_TEMPLATE_EOF' | sed "s|@@ISSUE@@|${PROVIDED_ISSUE}|g" | ro-copy-out "${COPY_ARG[@]}"
+I'll give you two templates: 
+
+1. full (populated): Use the first comment of the provided issue: https://github.com/ropensci/software-review/issues/@@ISSUE@@
+
+2. pre (empty): Use the template corresponding to the field `Language:`
+  - If full has `Language: <!--language-->en<!--end-language-->` use pre: https://raw.githubusercontent.com/ropensci/software-review/refs/heads/main/.github/ISSUE_TEMPLATE/B-submit-a-presubmission-inquiry.md
+  - If full has `Idioma: <!--language-->es<!--end-language-->` use pre: https://raw.githubusercontent.com/ropensci/software-review/refs/heads/main/.github/ISSUE_TEMPLATE/E-proponer-software-para-revision.md 
+  - If full has `Idioma: <!--language-->pt<!--end-language-->` use pre: https://raw.githubusercontent.com/ropensci/software-review/refs/heads/main/.github/ISSUE_TEMPLATE/J-Enviar-consulta-pr%C3%A9-submiss%C3%A3o.md 
+
+
+Your task is to use the information from full to populate pre.
 
 Return markdown escaped in 4 backtics
 
