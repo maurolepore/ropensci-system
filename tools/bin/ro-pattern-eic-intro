@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+I detail what I see in the below, but here's the summary:
+
+<!-- example
+* The package might be in scope but before an assessment I'll need your help.
+* Structurally, I see the package has a few issues you may want to consider regardless of scope.
+* The codebase is too large for us to review the package right away.
+-->
+
+Feel free to ask me any questions you may have.
+RO_TEMPLATE_EOF
