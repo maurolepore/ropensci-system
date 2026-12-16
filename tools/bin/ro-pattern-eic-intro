@@ -1,4 +1,19 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print an Editor-in-Chief intro for summarizing scope and structural review concerns.
+
+Usage:
+  ro-pattern-eic-intro [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
+
+Example:
+  ro-pattern-eic-intro
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 I detail what I see in the below, but here's the summary:

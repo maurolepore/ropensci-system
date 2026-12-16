@@ -178,6 +178,9 @@ sources:
   - id: pattern-inform-change-to-pre-submission-template
     title: tools/bin/ro-pattern-inform-change-to-pre-submission
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-inform-change-to-pre-submission
+  - id: pattern-eic-intro-template
+    title: tools/bin/ro-pattern-eic-intro
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-eic-intro
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -234,7 +237,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-estimate-stats-compliance`, `ro-learn-pause-system`, `ro-learn-polish-and-update-commands`, and `ro-learn-review`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-bad`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-inform-change-to-pre-submission`, `ro-pattern-invite-full-submission`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-estimate-stats-compliance`, `ro-learn-pause-system`, `ro-learn-polish-and-update-commands`, and `ro-learn-review`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-editor-checks-intro`, `ro-pattern-eic-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-bad`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-inform-change-to-pre-submission`, `ro-pattern-invite-full-submission`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -242,6 +245,7 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `summarize-thread`[^summarize-thread-template] | Analyze a software-review GitHub thread into `Current Status` (from issue labels), `Summary of Events`, and `Next Steps` (action, responsible actor, timeframe), with exact dates for milestones. It refuses to guess when the page has hidden comments behind a "Load more" pagination control, and requires expanding them first. |
 | `pre-submission-conversion`[^pre-submission-conversion-template] | Populate a pre-submission-inquiry template (EN, ES, or PT) from the raw first comment of a full-submission issue. |
 | `pattern-editor-checks-intro`[^pattern-editor-checks-intro-template] | Ready-to-paste intro to the editor-checks comment: asks the author to address or justify checkbox items (regular bullets are optional), says reviewer search starts once all boxes are checked and that the branch must then stay stable, quotes the dev guide rule to make no changes apart from hot fixes, asks that `mlNN` tags and their sequence be preserved, and says AI may be used except for the human-to-human comments posted on the issue, with a request to disclose any AI use and a link to the rOpenSci AI policy; printed by `ro-pattern-editor-checks-intro`. |
+| `pattern-eic-intro`[^pattern-eic-intro-template] | Ready-to-paste Editor-in-Chief intro that summarizes detailed feedback, with hidden example bullets about possible scope, structural issues, and an overly large codebase, and an invitation to ask questions; printed by `ro-pattern-eic-intro`. |
 | `pattern-explain-category`[^pattern-explain-category-template] | Ready-to-paste request asking the author to write the package-category explanation again, citing the part of the definition that fits the package and unpacking field-specific terms or tools for the editorial board; includes the example comment and links to both category definitions (data life cycle and statistical); printed by `ro-pattern-explain-category`. |
 | `pattern-stats-need-pre-submission`[^pattern-stats-template] | Ready-to-paste quote from the stats dev guide that all statistical software submissions should begin with a pre-submission enquiry, with its source URL; printed by `ro-pattern-stats-need-pre-submission`. |
 | `pattern-estimate-stats-compliance`[^pattern-estimate-stats-compliance-template] | Ready-to-paste comment that acknowledges the author's intent to submit a statistical package, points to the `run-srr-compliance` skill to estimate feasibility and pick a submission category before formal srr work, then asks the author to write the category explanation again citing the fitting part of the definition and unpacking field-specific terms; printed by `ro-pattern-estimate-stats-compliance`. |
@@ -304,6 +308,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 | `ro-new` | `ro-new pattern-my-case` |
 | `ro-pattern-address-goodpractice` | `ro-pattern-address-goodpractice` |
 | `ro-pattern-editor-checks-intro` | `ro-pattern-editor-checks-intro` |
+| `ro-pattern-eic-intro` | `ro-pattern-eic-intro` |
 | `ro-pattern-estimate-stats-compliance` | `ro-pattern-estimate-stats-compliance` |
 | `ro-pattern-hold` | `ro-pattern-hold` |
 | `ro-pattern-inform-change-to-pre-submission` | `ro-pattern-inform-change-to-pre-submission` |
@@ -361,6 +366,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 [^checklist-rotate-gh-pat-in-server-template]: Source `checklist-rotate-gh-pat-in-server-template` - see frontmatter `sources`.
 [^pattern-stats-template]: Source pattern-stats-template - see frontmatter `sources`.
 [^pattern-editor-checks-intro-template]: Source `pattern-editor-checks-intro-template` - see frontmatter `sources`.
+[^pattern-eic-intro-template]: Source `pattern-eic-intro-template` - see frontmatter `sources`.
 [^pattern-short-history-template]: Source pattern-short-history-template - see frontmatter `sources`.
 [^pattern-repo-stability-template]: Source pattern-repo-stability-template - see frontmatter `sources`.
 [^pattern-large-backlog-template]: Source pattern-large-backlog-template - see frontmatter `sources`.
