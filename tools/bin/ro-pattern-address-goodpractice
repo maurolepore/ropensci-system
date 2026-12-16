@@ -16,6 +16,6 @@ fi
 
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
-Please expand the goodpractice details and consider addressing it's findings. You may also like Please expand the goodpractice details and consider addressing it's findings. You may also like [`jarl check .`](https://jarl.etiennebacher.com/) and [`checktor::checktor()`](https://r-pkg.thecoatlessprofessor.com/checktor/) and [`jarl check .`](https://jarl.etiennebacher.com/).
+Please expand the goodpractice details and consider addressing it's findings. You may also like [`checktor::checktor()`](https://r-pkg.thecoatlessprofessor.com/checktor/) and [`jarl check .`](https://jarl.etiennebacher.com/).
 RO_TEMPLATE_EOF
 
