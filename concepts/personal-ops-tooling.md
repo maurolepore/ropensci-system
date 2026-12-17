@@ -55,9 +55,6 @@ sources:
   - id: pre-submission-conversion-template
     title: tools/bin/ro-learn-full-to-pre-submission-conversion
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-full-to-pre-submission-conversion
-  - id: my-thread-summary-style-template
-    title: tools/bin/ro-learn-my-thread-summary-style
-    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-my-thread-summary-style
   - id: checklist-onboard-editor-template
     title: tools/bin/ro-checklist-onboard-editor
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-checklist-onboard-editor
@@ -241,7 +238,6 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 
 | Template | Description |
 | --- | --- |
-| `my-thread-summary-style`[^my-thread-summary-style-template] | Turn the `summarize-thread` thread analysis into an EiC rotation-start summary comment written in Mauro Lepore's (GitHub `@maurolepore`) own voice, derived with evidence counts from 40 of his real EiC comments - ready to paste on the issue, but never posted: the human reviews and pastes. |
 | `summarize-thread`[^summarize-thread-template] | Analyze a software-review GitHub thread into `Current Status` (from issue labels), `Summary of Events`, and `Next Steps` (action, responsible actor, timeframe), with exact dates for milestones. It refuses to guess when the page has hidden comments behind a "Load more" pagination control, and requires expanding them first. |
 | `pre-submission-conversion`[^pre-submission-conversion-template] | Populate a pre-submission-inquiry template (EN, ES, or PT) from the raw first comment of a full-submission issue. |
 | `pattern-editor-checks-intro`[^pattern-editor-checks-intro-template] | Ready-to-paste intro to the editor-checks comment: asks the author to address or justify checkbox items (regular bullets are optional), says reviewer search starts once all boxes are checked and that the branch must then stay stable, quotes the dev guide rule to make no changes apart from hot fixes, asks that `mlNN` tags and their sequence be preserved, and says AI may be used except for the human-to-human comments posted on the issue, with a request to disclose any AI use and a link to the rOpenSci AI policy; printed by `ro-pattern-editor-checks-intro`. |
@@ -300,7 +296,6 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 | `ro-learn-checklist-for-any-role` | `ro-learn-checklist-for-any-role` |
 | `ro-learn-estimate-stats-compliance` | `ro-learn-estimate-stats-compliance` |
 | `ro-learn-full-to-pre-submission-conversion` | `ro-learn-full-to-pre-submission-conversion 842` |
-| `ro-learn-my-thread-summary-style` | `ro-learn-my-thread-summary-style` |
 | `ro-learn-pause-system` | `ro-learn-pause-system` |
 | `ro-learn-polish-and-update-commands` | `ro-learn-polish-and-update-commands` |
 | `ro-learn-review` | `ro-learn-review` |
@@ -357,7 +352,6 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 [^pull-env-script]: Source `pull-env-script` - see frontmatter `sources`.
 [^editors-airtable-script]: Source `editors-airtable-script` - see frontmatter `sources`.
 [^summarize-thread-template]: Source `summarize-thread-template` - see frontmatter `sources`.
-[^my-thread-summary-style-template]: Source `my-thread-summary-style-template` - see frontmatter `sources`.
 [^pre-submission-conversion-template]: Source `pre-submission-conversion-template` - see frontmatter `sources`.
 [^checklist-onboard-editor-template]: Source `checklist-onboard-editor-template` - see frontmatter `sources`.
 [^checklist-offboard-editor-template]: Source `checklist-offboard-editor-template` - see frontmatter `sources`.
