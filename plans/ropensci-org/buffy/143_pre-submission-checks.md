@@ -243,3 +243,13 @@ Verification: `bundle exec rspec spec` — 955 examples, 0 failures.
 Review found the new stats pre-submission example in `spec/responders/ropensci/submissions_trigger_external_services_spec.rb` duplicated existing coverage in `spec/responders/ropensci/pre_submission_spec.rb`. The commit was amended to revert that file to its previous state; only `pre_submission_spec.rb` now changes. Final commit on branch `161_stats-pre-submissions-trigger-srr`: `47e4706`, not pushed.
 
 Verification: `bundle exec rspec spec` — 954 examples, 0 failures.
+
+---
+
+## Addendum (2026-12-18): correct base and restore config change in #161
+
+The previous addendum was based on a stale local `ropensci` branch that had been rebased onto the closed PR #158 (#143). Upstream `origin/ropensci` does **not** contain `srrcheck` for `pre_submission_stats` nor `spec/responders/ropensci/pre_submission_spec.rb`; that is why PR #166 initially showed 18 files and conflicted.
+
+After resetting the branch onto `origin/ropensci` and cherry-picking the fix, the PR now contains 2 files: the missing `srrcheck` config block in `config/settings-production.yml` and the new regression spec `spec/responders/ropensci/pre_submission_spec.rb`. Commit `dbd7bd6` on `161_stats-pre-submissions-trigger-srr` was force-pushed to update PR #166.
+
+Verification: `bundle exec rspec spec` — 954 examples, 0 failures.
