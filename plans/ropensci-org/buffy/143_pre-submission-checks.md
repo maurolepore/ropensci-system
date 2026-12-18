@@ -225,3 +225,13 @@ Both `pre_submission` and `pre_submission_stats` now trigger on `if: labels: ["0
 This supersedes the Global Constraints that said to preserve the `submission-type` patterns and the `add_labels: 0/presubmission` entry: that `add_labels` was removed as a no-op, while `pre_submission_stats` still adds `stats`. The existing regression spec's `OpenStruct` context now needs `issue_labels: [{"name" => "0/presubmission"}]` (the `issue_labels: []` above no longer exercises the condition). Per the user's direction, no additional tests were added.
 
 Commit `1e87c58` on `160_Pre-submissions-check-package` (not pushed). Verification: `bundle exec rspec` — 946 examples, 0 failures.
+
+---
+
+## Addendum (2026-12-18): issue #161 — stats pre-submissions trigger srrcheck
+
+[Issue ropensci-org/buffy#161](https://github.com/ropensci-org/buffy/issues/161) tracks the srrcheck half of this plan. The production config already triggers `srrcheck` for stats pre-submissions (commit `cb7aaa1`), so no config change was needed. The #162 squash merge (`095e579`) switched pre-submission matching to the `0/presubmission` label but left `spec/responders/ropensci/pre_submission_spec.rb` dispatching with `issue_labels: []`, so its srrcheck regression examples failed.
+
+Implementation on branch `161_stats-pre-submissions-trigger-srr` (commit `5955f38`, not pushed): the spec dispatch now supplies the `0/presubmission` label by default, full-submission characterization examples pass `labels: []`, the stale `label_issue(["0/presubmission"])` assertion was removed (that `add_labels` was dropped as a no-op in #162), and `submissions_trigger_external_services_spec.rb` gained a focused stats pre-submission example asserting `pkgmatch`, `editorcheck`, and `srrcheck`.
+
+Verification: `bundle exec rspec spec` — 955 examples, 0 failures.
