@@ -235,3 +235,11 @@ Commit `1e87c58` on `160_Pre-submissions-check-package` (not pushed). Verificati
 Implementation on branch `161_stats-pre-submissions-trigger-srr` (commit `5955f38`, not pushed): the spec dispatch now supplies the `0/presubmission` label by default, full-submission characterization examples pass `labels: []`, the stale `label_issue(["0/presubmission"])` assertion was removed (that `add_labels` was dropped as a no-op in #162), and `submissions_trigger_external_services_spec.rb` gained a focused stats pre-submission example asserting `pkgmatch`, `editorcheck`, and `srrcheck`.
 
 Verification: `bundle exec rspec spec` — 955 examples, 0 failures.
+
+---
+
+## Addendum (2026-12-18): remove duplicate example after review
+
+Review found the new stats pre-submission example in `spec/responders/ropensci/submissions_trigger_external_services_spec.rb` duplicated existing coverage in `spec/responders/ropensci/pre_submission_spec.rb`. The commit was amended to revert that file to its previous state; only `pre_submission_spec.rb` now changes. Final commit on branch `161_stats-pre-submissions-trigger-srr`: `47e4706`, not pushed.
+
+Verification: `bundle exec rspec spec` — 954 examples, 0 failures.
