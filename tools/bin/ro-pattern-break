@@ -1,4 +1,19 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a note announcing an editorial break and when activity resumes.
+
+Usage:
+  ro-pattern-break [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
+
+Example:
+  ro-pattern-break
+HELP
+  exit 0
+fi
+
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 We're currently on a break. Editorial activity will resume on January 4.
