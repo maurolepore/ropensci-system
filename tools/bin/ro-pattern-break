@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+We're currently on a break. Editorial activity will resume on January 4.
+RO_TEMPLATE_EOF
