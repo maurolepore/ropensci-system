@@ -19,4 +19,5 @@ unalias gcm 2>/dev/null
 alias gcm=buffy-trunk
 alias buffy-test-submission="Rscript -e \"devtools::load_all('script/vampire'); test_buffy(presubmission = FALSE)\""
 alias buffy-test-pre-submission="Rscript -e \"devtools::load_all('script/vampire'); test_buffy(presubmission = TRUE)\""
+alias buffy-pr="gh pr create -B ropensci"
 
