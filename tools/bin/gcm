@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 #
-# ro-gcm - Check out the main branch, or ropensci in a ropensci-org/buffy clone.
-# Usage: ro-gcm [git-checkout-options...]
+# gcm - Check out the main branch, or ropensci in a ropensci-org/buffy clone.
+# Usage: gcm [git-checkout-options...]
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   cat <<'HELP'
 Check out the main branch; in a clone of ropensci-org/buffy, check out ropensci.
 
 Usage:
-  ro-gcm [git-checkout-options...]
+  gcm [git-checkout-options...]
 
 Example:
-  ro-gcm
-  ro-gcm -q
+  gcm
+  gcm -q
 HELP
   exit 0
 fi

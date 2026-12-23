@@ -182,8 +182,8 @@ sources:
     title: tools/bin/ro-pattern-break
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-break
   - id: gcm-script
-    title: tools/bin/ro-gcm
-    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-gcm
+    title: tools/bin/gcm
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/gcm
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -204,7 +204,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 | Tool | Type | Description |
 | --- | --- | --- |
-| `gcm` | alias[^aliases] | Alias for `ro-gcm`. |
+| `gcm` | script in this repo's `tools/bin/`[^gcm-script] | Check out the repository's main branch, or the `ropensci` production branch when `origin` is `ropensci-org/buffy`; options pass to `git checkout`. |
 | `ro` | script in this repo's `tools/bin/`[^ro-script] | List the commands available in `tools/bin/`; `ro <pattern>` lists only command names matching the pattern (like `ls tools/bin \| rg <pattern>`). |
 | `ro-bot-alert-if-down` | script in the owner's `~/git/bin/`, outside this repo[^alert-script] | Health-check the review API. The [roreviewapi](./roreviewapi.md) plumber API has no route at `/`, so a healthy server answers HTTP 404 at the root; the script treats `404` as UP and anything else as down. |
 | `ro-bot-commands` | script in this repo's `tools/bin/`[^bot-commands-script] | Print the list of `@ropensci-review-bot` chat-ops commands with a one-line description of each. |
@@ -215,7 +215,6 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-editors-airtable` | script in this repo's `tools/bin/`[^editors-airtable-script] | Print an aligned terminal table of active editors from the Airtable editors view, excluding Emeritus and On Leave, with columns `name`, `github`, `editor`, `other_langs`, `email`; `-f` / `--fields-to-add FIELD` appends more Airtable fields (repeatable or comma-separated), `--help` prints usage, an example, and the table URL; reads the Airtable token from this repo's `.env`. |
 | `ro-email` | alias[^aliases] | Print the reviewtools@ropensci.org address and the reviewtools Google Group URL. |
 | `ro-find-on-cran` | script in this repo's `tools/bin/`[^find-on-cran-script] | Open the CRAN page for a package in a web browser. |
-| `ro-gcm` | script in this repo's `tools/bin/`[^gcm-script] | Check out the repository's main branch, or the `ropensci` production branch when `origin` is `ropensci-org/buffy`; options pass to `git checkout`. |
 | `ro-gh-review` | alias[^aliases] | Run a `gh` command against the [software-review repository](./software-review-repo.md), e.g. `ro-gh-review issue list`. |
 | `ro-gh-review-meta` | alias[^aliases] | Run a `gh` command against the software-review-meta repository, e.g. `ro-gh-review-meta issue list`. |
 | `ro-jobs` | script in this repo's `tools/bin/`[^jobs-script] | Run every routine job as one sweep, e.g. a morning check. Runs `ro-bot-alert-if-down` and `ro-project-sync` for real; a failing job does not stop the remaining jobs, and the exit status is non-zero if any job failed so a scheduler can alert. Ends with a one-line summary, `system OK\|DOWN \| added N issues and M PRs`, where the count covers the items `ro-project-sync` actually added. |
@@ -289,6 +288,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 
 | Command | Example |
 | --- | --- |
+| `gcm` | `gcm -q` |
 | `ro` | `ro pattern` |
 | `ro-bot-commands` | `ro-bot-commands` |
 | `ro-checklist-blog-new-editor` | `ro-checklist-blog-new-editor` |
@@ -301,7 +301,6 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 | `ro-commits-monthly` | `ro-commits-monthly --commits-per-dot 10` |
 | `ro-editors-airtable` | `ro-editors-airtable -f comfort_other_langs,Affiliation` |
 | `ro-find-on-cran` | `ro-find-on-cran pkgcheck` |
-| `ro-gcm` | `ro-gcm -q` |
 | `ro-jobs` | `ro-jobs` |
 | `ro-learn-checklist-for-any-role` | `ro-learn-checklist-for-any-role` |
 | `ro-learn-estimate-stats-compliance` | `ro-learn-estimate-stats-compliance` |
