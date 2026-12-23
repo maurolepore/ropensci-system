@@ -17,5 +17,6 @@ alias test_all='RRT_TEST_ALL=true'
 # Drop oh-my-zsh gcm alias so the tools/bin/buffy-trunk command runs instead
 unalias gcm 2>/dev/null
 alias gcm=buffy-trunk
-alias buffy-test="Rscript -e \"devtools::load_all('script/vampire'); test_buffy()\""
+alias buffy-test-submission="Rscript -e \"devtools::load_all('script/vampire'); test_buffy(presubmission = FALSE)\""
+alias buffy-test-pre-submission="Rscript -e \"devtools::load_all('script/vampire'); test_buffy(presubmission = TRUE)\""
 
