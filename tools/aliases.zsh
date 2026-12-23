@@ -17,3 +17,5 @@ alias test_all='RRT_TEST_ALL=true'
 # Drop oh-my-zsh gcm alias so the tools/bin/gcm command runs instead
 unalias gcm 2>/dev/null
 
+alias buffy-trunk=gcm
+alias buffy-test="Rscript -e 'vampire::test_buffy()'"
