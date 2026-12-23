@@ -97,3 +97,99 @@ git commit -m "Welcome pre-submissions with the pause message (#167)"
 ```
 
 Include the executing agent's required `Co-Authored-By` trailer in the commit message.
+
+---
+
+## Coverage
+
+This fix covers all four welcome paths:
+
+- **Full Standard** and **full Stats** submissions (English, Spanish, Portuguese): matched by `standard` through `submission-type: "Standard|Estándar|Padrão|Stats"`, already posting the pause message at `config/settings-production.yml:34`.
+- **Pre-submission** and **stats pre-submission** in any language: matched by `pre_submission` through the `0/presubmission` label, which all pre-submission templates declare. `pre_submission_stats` only adds the `stats` label and posts no message, so Task 1 changes the single message both receive.
+
+---
+
+### Task 2 (scheduled for the un-pause PR #155): restore both normal welcome messages
+
+**Status as of 2026-12-23:** [PR #155](https://github.com/ropensci-org/buffy/pull/155) reports **0 changed files**. It reverts commit `17bb5e1` (an earlier, unmerged duplicate of the pause) and is based on `dc0d294`, before the merged pause `7409be0` and before this plan's fix. It therefore does **not** currently revert the pause message for full submissions either. When un-pausing on Jan 4, 2027, rebuild the PR on the then-current `ropensci` so its diff contains only the un-pause change below.
+
+**Files:**
+
+- Modify: `config/settings-production.yml` (`standard.message` and `pre_submission.message`)
+- Modify: `spec/responders/ropensci/submissions_trigger_external_services_spec.rb` (the Task 1 example)
+
+**Interfaces:**
+
+- Consumes: the same `WelcomeResponder#bg_respond` seam and helpers as Task 1.
+- Produces: normal welcome messages for every new submission and pre-submission.
+
+- [ ] **Step 1: Rebuild the un-pause PR on current `ropensci`**
+
+After `ropensci` contains `7409be0` and the #167 pause fix, rebase or reset the `un-pause` branch (PR #155) onto it so the PR diff is only the two message restorations below. Only with explicit user approval to mutate git history.
+
+- [ ] **Step 2: Update the regression example to expect the normal pre-submission message**
+
+Replace the Task 1 example with:
+
+```ruby
+  it "welcomes a pre-submission with the normal message after the pause" do
+    dispatch("Pre-submission")
+    pre_submission = welcome_responders.find { |responder| responder.params[:name] == "pre_submission" }
+    expect(pre_submission).to have_received(:bg_respond)
+      .with("Thanks for your pre-submission to rOpenSci, our editors will reply soon.").once
+  end
+```
+
+Also add an example pinning the restored standard message:
+
+```ruby
+  it "welcomes a full submission with the normal message after the pause" do
+    dispatch("Standard", labels: [])
+    standard = welcome_responders.find { |responder| responder.params[:name] == "standard" }
+    expect(standard).to have_received(:bg_respond)
+      .with("Thanks for submitting to rOpenSci, our editors and @ropensci-review-bot will reply soon. Type `@ropensci-review-bot help` for help.").once
+  end
+```
+
+- [ ] **Step 3: Run the focused spec to verify the restored-message examples fail**
+
+Run: `bundle exec rspec spec/responders/ropensci/submissions_trigger_external_services_spec.rb`
+
+Expected: both new examples FAIL because both responders still post the pause message.
+
+- [ ] **Step 4: Restore both normal welcome messages and comment out both pause messages**
+
+In `config/settings-production.yml`, set the `standard` message pair to:
+
+```yaml
+          message: "Thanks for submitting to rOpenSci, our editors and @ropensci-review-bot will reply soon. Type `@ropensci-review-bot help` for help."
+          # message: "⭐️ Thanks for submitting to rOpenSci.  We are taking a break for the holidays. Activities are currently paused until January 4th 2027. Please alert us here on or after that date to proceed with your submission. ⭐️"
+```
+
+And the `pre_submission` message pair to:
+
+```yaml
+          message: "Thanks for your pre-submission to rOpenSci, our editors will reply soon."
+          # message: "⭐️ Thanks for submitting to rOpenSci.  We are taking a break for the holidays. Activities are currently paused until January 4th 2027. Please alert us here on or after that date to proceed with your submission. ⭐️"
+```
+
+Do not change any condition, label, or external service.
+
+- [ ] **Step 5: Verify the focused spec and full suite pass**
+
+Run: `bundle exec rspec spec/responders/ropensci/submissions_trigger_external_services_spec.rb`
+
+Expected: PASS for all examples.
+
+Run: `bundle exec rspec spec`
+
+Expected: PASS, 0 failures.
+
+- [ ] **Step 6: Commit only after explicit user approval**
+
+```bash
+git add config/settings-production.yml spec/responders/ropensci/submissions_trigger_external_services_spec.rb
+git commit -m "Restore normal welcomes for full and pre-submissions (#155, #167)"
+```
+
+Include the executing agent's required `Co-Authored-By` trailer in the commit message.
