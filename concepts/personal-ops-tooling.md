@@ -181,9 +181,12 @@ sources:
   - id: pattern-break-template
     title: tools/bin/ro-pattern-break
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-pattern-break
-  - id: gcm-script
-    title: tools/bin/gcm
-    resource: /Users/maurolepore/git/ropensci-system/tools/bin/gcm
+  - id: buffy-trunk-script
+    title: tools/bin/buffy-trunk
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/buffy-trunk
+  - id: vampire-readme
+    title: script/vampire README (ropensci-org/buffy clone)
+    resource: /Users/maurolepore/git/ropensci-system/ropensci-org/buffy/script/vampire/README.md
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -204,7 +207,9 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 | Tool | Type | Description |
 | --- | --- | --- |
-| `gcm` | script in this repo's `tools/bin/`[^gcm-script] | Check out the repository's main branch, or the `ropensci` production branch when `origin` is `ropensci-org/buffy`; options pass to `git checkout`. |
+| `buffy-test` | alias[^aliases] | Run buffy's smoke test from the buffy clone: `Rscript -e` loads `script/vampire` with `devtools::load_all()` and runs `test_buffy()`, which checks the bot cheatsheet commands still work[^vampire-readme]. |
+| `buffy-trunk` | script in this repo's `tools/bin/`[^buffy-trunk-script] | Check out the repository's main branch, or the `ropensci` production branch when `origin` is `ropensci-org/buffy`; options pass to `git checkout`. |
+| `gcm` | alias[^aliases] | Run `buffy-trunk`. |
 | `ro` | script in this repo's `tools/bin/`[^ro-script] | List the commands available in `tools/bin/`; `ro <pattern>` lists only command names matching the pattern (like `ls tools/bin \| rg <pattern>`). |
 | `ro-bot-alert-if-down` | script in the owner's `~/git/bin/`, outside this repo[^alert-script] | Health-check the review API. The [roreviewapi](./roreviewapi.md) plumber API has no route at `/`, so a healthy server answers HTTP 404 at the root; the script treats `404` as UP and anything else as down. |
 | `ro-bot-commands` | script in this repo's `tools/bin/`[^bot-commands-script] | Print the list of `@ropensci-review-bot` chat-ops commands with a one-line description of each. |
@@ -288,7 +293,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 
 | Command | Example |
 | --- | --- |
-| `gcm` | `gcm -q` |
+| `buffy-trunk` | `buffy-trunk -q` |
 | `ro` | `ro pattern` |
 | `ro-bot-commands` | `ro-bot-commands` |
 | `ro-checklist-blog-new-editor` | `ro-checklist-blog-new-editor` |
@@ -394,7 +399,8 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 [^web-preview-script]: Source `web-preview-script` - see frontmatter `sources`.
 [^checklist-update-pkgcheck-users-template]: Source `checklist-update-pkgcheck-users-template` - see frontmatter `sources`.
 [^find-on-cran-script]: Source `find-on-cran-script` - see frontmatter `sources`.
-[^gcm-script]: Source `gcm-script` - see frontmatter `sources`.
+[^buffy-trunk-script]: Source `buffy-trunk-script` - see frontmatter `sources`.
+[^vampire-readme]: Source `vampire-readme` - see frontmatter `sources`.
 [^learn-pause-system-template]: Source `learn-pause-system-template` - see frontmatter `sources`.
 [^learn-polish-and-update-commands-template]: Source `learn-polish-and-update-commands-template` - see frontmatter `sources`.
 [^learn-review-template]: Source `learn-review-template` - see frontmatter `sources`.

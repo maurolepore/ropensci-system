@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 #
-# gcm - Check out the main branch, or ropensci in a ropensci-org/buffy clone.
-# Usage: gcm [git-checkout-options...]
+# buffy-trunk - Check out the main branch, or ropensci in a ropensci-org/buffy clone.
+# Usage: buffy-trunk [git-checkout-options...]
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   cat <<'HELP'
 Check out the main branch; in a clone of ropensci-org/buffy, check out ropensci.
 
 Usage:
-  gcm [git-checkout-options...]
+  buffy-trunk [git-checkout-options...]
+
+Alias: gcm
 
 Example:
-  gcm
-  gcm -q
+  buffy-trunk
+  buffy-trunk -q
 HELP
   exit 0
 fi

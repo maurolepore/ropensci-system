@@ -14,7 +14,7 @@ alias ro-email="echo 'reviewtools@ropensci.org'; echo https://groups.google.com/
 alias ro-url-airtable-eic-rotation='echo https://airtable.com/app8dssb6a7PG6Vwj/tblicWp7nb1VCs9Zz/viwueKpkievjFhehj'
 alias test_all='RRT_TEST_ALL=true'
 
-# Drop oh-my-zsh gcm alias so the tools/bin/gcm command runs instead
+# Drop oh-my-zsh gcm alias so the tools/bin/buffy-trunk command runs instead
 unalias gcm 2>/dev/null
 alias gcm=buffy-trunk
 alias buffy-test="Rscript -e \"devtools::load_all('script/vampire'); test_buffy()\""
