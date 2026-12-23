@@ -14,3 +14,6 @@ alias ro-email="echo 'reviewtools@ropensci.org'; echo https://groups.google.com/
 alias ro-url-airtable-eic-rotation='echo https://airtable.com/app8dssb6a7PG6Vwj/tblicWp7nb1VCs9Zz/viwueKpkievjFhehj'
 alias test_all='RRT_TEST_ALL=true'
 
+# gcm via ro-gcm: ropensci in ropensci-org/buffy, main elsewhere
+alias gcm='ro-gcm'
+

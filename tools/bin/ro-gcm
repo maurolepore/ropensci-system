@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+#
+# ro-gcm - Check out the main branch, or ropensci in a ropensci-org/buffy clone.
+# Usage: ro-gcm [git-checkout-options...]
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Check out the main branch; in a clone of ropensci-org/buffy, check out ropensci.
+
+Usage:
+  ro-gcm [git-checkout-options...]
+
+Example:
+  ro-gcm
+  ro-gcm -q
+HELP
+  exit 0
+fi
+
+set -euo pipefail
+
+main_branch() {
+  local ref remote
+  for ref in refs/{heads,remotes/{origin,upstream}}/{main,trunk,mainline,default,stable,master}; do
+    if git show-ref -q --verify "$ref"; then
+      printf '%s\n' "${ref##*/}"
+      return 0
+    fi
+  done
+  for remote in origin upstream; do
+    ref=$(git rev-parse --abbrev-ref "$remote/HEAD" 2>/dev/null || true)
+    if [[ $ref == "$remote/"* ]]; then
+      printf '%s\n' "${ref#"$remote/"}"
+      return 0
+    fi
+  done
+  printf 'master\n'
+}
+
+if ! git rev-parse --git-dir >/dev/null 2>&1; then
+  echo 'Error: not a git repository' >&2
+  exit 1
+fi
+
+origin=$(git remote get-url origin 2>/dev/null || true)
+if [[ $origin == *ropensci-org/buffy* ]]; then
+  branch=ropensci
+else
+  branch=$(main_branch)
+fi
+
+git checkout "$branch" "$@"
