@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+gh run rerun $1 --failed --repo ropensci-review-tools/dashboard
