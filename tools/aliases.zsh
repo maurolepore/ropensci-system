@@ -20,4 +20,6 @@ alias gcm=buffy-trunk
 alias buffy-test-submission="Rscript -e \"devtools::load_all('script/vampire'); test_buffy(presubmission = FALSE)\""
 alias buffy-test-pre-submission="Rscript -e \"devtools::load_all('script/vampire'); test_buffy(presubmission = TRUE)\""
 alias buffy-pr="gh pr create -B ropensci"
+alias buffy-site="open script/vampire/docs/index.html"
+alias buffy-build-site='Rscript -e "pkgdown::build_site(\"script/vampire\")" && buffy-site'
 
