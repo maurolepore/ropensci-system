@@ -187,6 +187,9 @@ sources:
   - id: vampire-readme
     title: script/vampire README (ropensci-org/buffy clone)
     resource: /Users/maurolepore/git/ropensci-system/ropensci-org/buffy/script/vampire/README.md
+  - id: dashboard-rerun-failed-workflow-script
+    title: tools/bin/ro-dashboard-rerun-failed-workflow
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-dashboard-rerun-failed-workflow
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -207,7 +210,11 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 | Tool | Type | Description |
 | --- | --- | --- |
-| `buffy-test` | alias[^aliases] | Run buffy's smoke test from the buffy clone: `Rscript -e` loads `script/vampire` with `devtools::load_all()` and runs `test_buffy()`, which checks the bot cheatsheet commands still work[^vampire-readme]. |
+| `buffy-build-site` | alias[^aliases] | Build the pkgdown site for `script/vampire` in the buffy clone with `pkgdown::build_site("script/vampire")`, then open it locally with `buffy-site`. |
+| `buffy-pr` | alias[^aliases] | Create a GitHub pull request against the `ropensci` branch with `gh pr create -B ropensci`. |
+| `buffy-site` | alias[^aliases] | Open the local `script/vampire/docs/index.html` pkgdown site in the default browser. |
+| `buffy-test-pre-submission` | alias[^aliases] | Run buffy's smoke test from the buffy clone with `test_buffy(presubmission = TRUE)` after loading `script/vampire` with `devtools::load_all()`; the smoke test checks that the bot cheatsheet commands still work[^vampire-readme]. |
+| `buffy-test-submission` | alias[^aliases] | Run buffy's smoke test from the buffy clone with `test_buffy(presubmission = FALSE)` after loading `script/vampire` with `devtools::load_all()`; the smoke test checks that the bot cheatsheet commands still work[^vampire-readme]. |
 | `buffy-trunk` | script in this repo's `tools/bin/`[^buffy-trunk-script] | Check out the repository's main branch, or the `ropensci` production branch when `origin` is `ropensci-org/buffy`; options pass to `git checkout`. |
 | `gcm` | alias[^aliases] | Run `buffy-trunk`. |
 | `ro` | script in this repo's `tools/bin/`[^ro-script] | List the commands available in `tools/bin/`; `ro <pattern>` lists only command names matching the pattern (like `ls tools/bin \| rg <pattern>`). |
@@ -217,6 +224,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 | `ro-checklist-workday` | script in this repo's `tools/bin/`[^checklist-workday-script] | Open the workday checklist gist in a web browser; the checklist text lives in a GitHub gist rather than in this repo. |
 | `ro-commits-monthly` | script in this repo's `tools/bin/`[^commits-monthly-script] | Print a text histogram of the Git commit count per month for the current Git repository, including zero-commit months; `--commits-per-dot NUM` (or a positional `NUM`) marks one dot per NUM commits (default 1). |
 | `ro-copy-out` | script in this repo's `tools/bin/`[^copy-out-script] | Print stdin to stdout; with `-c`/`--copy` also copy it to the clipboard. Used as the output stage of the `ro-*` prompt scripts. |
+| `ro-dashboard-rerun-failed-workflow` | script in this repo's `tools/bin/`[^dashboard-rerun-failed-workflow-script] | Rerun the failed jobs of a GitHub Actions workflow run of the [Review dashboard](./review-dashboard.md) repository (`ropensci-review-tools/dashboard`) with `gh run rerun <run-id> --failed`. Usage: `ro-dashboard-rerun-failed-workflow <run-id>`. |
 | `ro-editors-airtable` | script in this repo's `tools/bin/`[^editors-airtable-script] | Print an aligned terminal table of active editors from the Airtable editors view, excluding Emeritus and On Leave, with columns `name`, `github`, `editor`, `other_langs`, `email`; `-f` / `--fields-to-add FIELD` appends more Airtable fields (repeatable or comma-separated), `--help` prints usage, an example, and the table URL; reads the Airtable token from this repo's `.env`. |
 | `ro-email` | alias[^aliases] | Print the reviewtools@ropensci.org address and the reviewtools Google Group URL. |
 | `ro-find-on-cran` | script in this repo's `tools/bin/`[^find-on-cran-script] | Open the CRAN page for a package in a web browser. |
@@ -304,6 +312,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 | `ro-checklist-update-pkgcheck-users` | `ro-checklist-update-pkgcheck-users` |
 | `ro-checklist-workday` | `ro-checklist-workday` |
 | `ro-commits-monthly` | `ro-commits-monthly --commits-per-dot 10` |
+| `ro-dashboard-rerun-failed-workflow` | `ro-dashboard-rerun-failed-workflow 1234567890` |
 | `ro-editors-airtable` | `ro-editors-airtable -f comfort_other_langs,Affiliation` |
 | `ro-find-on-cran` | `ro-find-on-cran pkgcheck` |
 | `ro-jobs` | `ro-jobs` |
@@ -400,6 +409,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 [^checklist-update-pkgcheck-users-template]: Source `checklist-update-pkgcheck-users-template` - see frontmatter `sources`.
 [^find-on-cran-script]: Source `find-on-cran-script` - see frontmatter `sources`.
 [^buffy-trunk-script]: Source `buffy-trunk-script` - see frontmatter `sources`.
+[^dashboard-rerun-failed-workflow-script]: Source `dashboard-rerun-failed-workflow-script` - see frontmatter `sources`.
 [^vampire-readme]: Source `vampire-readme` - see frontmatter `sources`.
 [^learn-pause-system-template]: Source `learn-pause-system-template` - see frontmatter `sources`.
 [^learn-polish-and-update-commands-template]: Source `learn-polish-and-update-commands-template` - see frontmatter `sources`.

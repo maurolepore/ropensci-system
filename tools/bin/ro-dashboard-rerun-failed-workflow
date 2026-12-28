@@ -1,3 +1,17 @@
 #!/usr/bin/env bash
+# ro-dashboard-rerun-failed-workflow - Rerun failed jobs of a dashboard workflow run.
+# Usage: ro-dashboard-rerun-failed-workflow <run-id>
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Rerun the failed jobs of a GitHub Actions workflow run in ropensci-review-tools/dashboard.
+
+Usage:
+  ro-dashboard-rerun-failed-workflow <run-id>
+
+Example:
+  ro-dashboard-rerun-failed-workflow 1234567890
+HELP
+  exit 0
+fi
 
 gh run rerun $1 --failed --repo ropensci-review-tools/dashboard
