@@ -1,15 +1,13 @@
 ---
 type: Plan
 status: draft
-description: Issue draft for a buffy command that opens a full submission from a pre-submission, from software-review-meta#132.
+description: "Issue ropensci-org/buffy#174: a command that opens a full submission from a pre-submission, from software-review-meta#132."
 ---
 # Add a submit command to turn a pre-submission into a full submission
 
-This comes from [software-review-meta#132](https://github.com/ropensci/software-review-meta/issues/132). The policy it supports is drafted in [the pre-submission-first plan](../../ropensci/dev_guide/2026-12-30-all-software-must-start-with-a-pre-submission-inquiry.md).
+Filed as [ropensci-org/buffy#174](https://github.com/ropensci-org/buffy/issues/174), assigned to maurolepore. It comes from [software-review-meta#132](https://github.com/ropensci/software-review-meta/issues/132). The policy it supports: [dev_guide#1082](../../ropensci/dev_guide/1082_all-software-must-start-with-a-pre-submission-inquiry.md).
 
-## Issue draft
-
-Repo: `ropensci-org/buffy` · Assignee: `maurolepore`
+## Issue as filed
 
 Title: Add a `submit` command to open a full submission
 
@@ -17,7 +15,7 @@ Title: Add a `submit` command to open a full submission
 Relates to:
 - https://github.com/ropensci/software-review-meta/issues/132#issuecomment-7813544297
 - https://github.com/ropensci/software-review-meta/issues/130
-- ropensci/dev_guide#N
+- ropensci/dev_guide#1082
 
 ---
 
