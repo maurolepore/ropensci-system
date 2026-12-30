@@ -44,6 +44,16 @@ Branch `fix-last-update-auth`, pushed to `origin` (no PR yet); squash on merge:
 
 Both runs had `GITHUB_TOKEN` set on the render step, so the change from 60 to 5000 is the code starting to send it. Next: open the PR from the draft above.
 
+### Re-review of `a423311` (2026-12-30)
+
+No blockers. Findings, by confidence then severity:
+
+| # | Summary | Type | Confidence | Severity |
+| --- | --- | --- | --- | --- |
+| 1 | PR draft body predates the logging line and the CI evidence. | process | 100% | 30% |
+| 2 | `attr (body, "response")` is not in `?gh`'s documented return value; if gh drops it, the log line prints no number (no error). | maintainability | 85% | 20% |
+| 3 | Lines 38-39 are 89 and 103 chars; the chunk already has lines over 80 (46, 51), and the style hook does not wrap. | style | 90% | 5% |
+
 ## How to verify before merging
 
 From the clone, with `GITHUB_PAT` and `GH_TOKEN` unset (CI sets only `GITHUB_TOKEN`):
