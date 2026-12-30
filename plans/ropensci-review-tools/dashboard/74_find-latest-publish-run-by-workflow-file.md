@@ -4,9 +4,9 @@ status: draft
 ---
 # Find the latest publish run by its workflow file
 
-Issue and PR drafts for a simplification of the `last-update` chunk of `quarto/index.qmd`, found while working on [dashboard #71](./71_authenticate-github-api-requests.md). Separate from [Keep the last-update footer from failing the publish](./2026-12-30-last-update-never-fails-publish.md), which wraps the same chunk in `tryCatch()`.
+Notes for [ropensci-review-tools/dashboard#74](https://github.com/ropensci-review-tools/dashboard/issues/74) and the PR that fixes it: issue and PR drafts for a simplification of the `last-update` chunk of `quarto/index.qmd`, found while working on [dashboard #71](./71_authenticate-github-api-requests.md). Separate from [Keep the last-update footer from failing the publish](./2026-12-30-last-update-never-fails-publish.md), which wraps the same chunk in `tryCatch()`.
 
-## Issue draft
+## Issue (filed as #74)
 
 **Title:** Find the latest publish run by its workflow file
 
@@ -38,7 +38,7 @@ paste0 ("/repos/ropensci-review-tools/dashboard/actions/workflows/", wf_id, "/ru
 
 ````markdown
 Relates to:
-- Closes #N
+- Closes #74
 
 ---
 
@@ -58,7 +58,7 @@ The rate-limit log is out of scope here: it only moves to the remaining request,
 
 ## Code
 
-Local branch `use-publish-workflow-file` in the dashboard clone (not pushed): commit `2d06cb2`, changing only `quarto/index.qmd`.
+Local branch `74_find-latest-publish-run-by-workflow-file` in the dashboard clone (not pushed): commit `dac23a8`, changing only `quarto/index.qmd`.
 
 `$workflow_runs` drops the response's attributes, so the chunk keeps the whole response in `resp` long enough to log the rate limit, then extracts the runs.
 
