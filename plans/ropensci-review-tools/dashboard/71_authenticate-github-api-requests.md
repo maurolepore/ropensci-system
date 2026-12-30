@@ -52,6 +52,22 @@ From the clone, on each commit of the branch:
 
 Verified 2026-12-30 on exported copies of both commits: tests fail 2/pass 2 on `2aeb5f7` and pass 4/4 on `43fe0e8`; live limits 60 and 5000. Next: push the branch to `origin` and open the PR from the draft above.
 
+## Review (2026-12-30)
+
+Is there a token on CI? Yes. Repo secret `MY_GH_TOKEN` exists (updated 2026-12-11) and is valid: the failure-notify step that uses it posted as `ropensci-review-bot` on #25 on 2026-12-30. In run #1205 attempt 1 the render step had `GITHUB_TOKEN: ***`, and `editors.qmd` and `history.qmd`, which call GraphQL (always authenticated), rendered before `index.qmd` failed with the 403. So the PR does fix the anonymous rate limit.
+
+Findings, by confidence then severity:
+
+| # | Summary | Type | Confidence | Severity |
+| --- | --- | --- | --- | --- |
+| 1 | A cosmetic footer chunk can still fail the whole publish (now on any transient API error, not just the rate limit). | robustness | 95% | 50% |
+| 2 | `gh::gh()` (already imported, gh 1.6.1) does auth and clearer errors with no new exported helper, tests or man page. | simplification | 90% | 30% |
+| 3 | The 403 is inferred to be the anonymous rate limit; the log shows only `HTTP 403 Forbidden`, not GitHub's message. | correctness | 85% | 40% |
+| 4 | `2aeb5f7` has failing tests by design; this breaks bisect unless the PR is squashed. | process | 90% | 15% |
+| 5 | Version not bumped; `.hooks/description` asks for it on main, but recent main commits skip it. | convention | 60% | 10% |
+
+The token is not a gap. Decide whether to wrap the chunk in `tryCatch` (#1) and whether to switch to `gh::gh()` (#2) before opening the PR.
+
 ## Evidence
 
 - Run #1201 attempt 1 (2026-12-26) and run #1205 (2026-12-30) failed at `index.qmd:31-71 [last-update]` with `HTTP 403 Forbidden`, both on `main` at `f62bf82`.
