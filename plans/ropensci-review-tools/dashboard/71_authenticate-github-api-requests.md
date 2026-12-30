@@ -71,6 +71,15 @@ The token is not a gap.
 4. Squashed now into `2c74267` (old tip `43fe0e8`).
 5. Done: version bumped to 0.2.3.011.
 
+### Re-review of `2c74267` (2026-12-30)
+
+No blockers. Checked: no `httr2` use left in `index.qmd`; `gh` 1.6.1 is in `renv.lock`; CI exports no `GITHUB_PAT` (which `gh` reads before `GITHUB_TOKEN`), so `gh` uses `MY_GH_TOKEN`; `quarto render index.qmd` of the commit, with only `GITHUB_TOKEN` set, produces the correct footer.
+
+| # | Summary | Type | Confidence | Severity |
+| --- | --- | --- | --- | --- |
+| 1 | Not yet exercised on CI itself; the first scheduled publish after merge confirms it. | process | 95% | 20% |
+| 2 | Pre-existing: `wf_id` assumes exactly one workflow named like "publish"; 0 or 2 matches make the second call fail, as before. | robustness | 90% | 10% |
+
 ## Evidence
 
 - Run #1201 attempt 1 (2026-12-26) and run #1205 (2026-12-30) failed at `index.qmd:31-71 [last-update]` with `HTTP 403 Forbidden`, both on `main` at `f62bf82`.
