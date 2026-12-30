@@ -41,7 +41,7 @@ Closes #74
 
 The Quarto Publish workflow now finds its latest run with one GitHub API request instead of two, and by the workflow file-name instead of matching the word "publish", which could match more than one workflow. With two matches `gh::gh()` gets two endpoints and stops, so the publish fails.
 
-The trade-off: the chunk now depends on the file being named `.github/workflows/publish.yaml` instead of the workflow's display name containing "publish". Renaming either breaks the chunk the same way (a 404), so this adds no new fragility.
+The trade-off: the chunk now depends on the file being named `.github/workflows/publish.yaml` instead of the workflow's display name containing "publish". Before, renaming the display name broke the chunk with a 404; now renaming the file does. The fragility moves; it doesn't grow.
 
 Verified with a local render of `main` and of this branch: both give the same footer, linking to run 52836219671, and both log a rate limit of 5000. The API returns that run when asked by file-name:
 
