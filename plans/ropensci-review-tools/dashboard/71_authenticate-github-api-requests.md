@@ -68,6 +68,15 @@ From the clone, with `GITHUB_PAT` and `GH_TOKEN` unset (CI sets only `GITHUB_TOK
 - `gh::gh("/rate_limit")$resources$core$limit` is 5000 with only `GITHUB_TOKEN` set, 60 with no token.
 - CI wiring: `publish.yaml` sets `GITHUB_TOKEN` on the render step; `gh` is already in `Imports`.
 
+Local render of the page, CI-like (token only in `GITHUB_TOKEN`, empty gh cache), from the clone's `quarto/`:
+
+```sh
+env -u GITHUB_PAT -u GH_TOKEN GITHUB_TOKEN=$(gh auth token) R_USER_CACHE_DIR=$(mktemp -d) \
+  quarto render index.qmd --output-dir $(mktemp -d) 2>&1 | grep 'rate limit'
+```
+
+It logs 5000 on `a423311` and 60 on `294c61e` (2026-12-30). `quarto/_site/` is not gitignored and the render still creates it despite `--output-dir`; remove it afterwards with `rm -rf _site`.
+
 Verified 2026-12-30 on `2c74267`. Next: push the branch to `origin` and open the PR from the draft above.
 
 ## Review (2026-12-30)
