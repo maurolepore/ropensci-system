@@ -42,26 +42,17 @@ Relates to:
 
 The Quarto Publish workflow now finds its latest run with one GitHub API request instead of two. It names the workflow by its file, so another workflow with "publish" in its name can no longer break the publish.
 
-The "Updated at" footer and the rate-limit log stay the same.
-
-[Before](https://github.com/ropensci-review-tools/dashboard/actions/runs/52836219671/job/163558114385#step:8:288)
+The API returns the latest Quarto Publish run when asked by file name:
 
 ```
-gh run view 52836219671 --repo ropensci-review-tools/dashboard --log | grep "rate limit"
-quarto-build-deploy	Render and Publish	2026-12-30T20:45:38.4123002Z ^[[31mGitHub API rate limit: 5000
-```
-
-[After](TODO: job URL with #step:8:LINE of the run dispatched on this branch)
-
-```
-gh run view <run-id> --repo ropensci-review-tools/dashboard --log | grep "rate limit"
-TODO: output
+gh api 'repos/ropensci-review-tools/dashboard/actions/workflows/publish.yaml/runs?per_page=1' --jq '.workflow_runs[0] | "\(.name) \(.html_url)"'
+Quarto Publish https://github.com/ropensci-review-tools/dashboard/actions/runs/52836219671
 ```
 
 I'll merge after review, then check the publish triggered by the merge to main. If something fails I can always revert.
 ````
 
-The "After" evidence needs a publish run dispatched on the pushed branch, which deploys to the live site.
+The rate-limit log is out of scope here: it only moves to the remaining request, which the diff shows.
 
 ## Code
 
