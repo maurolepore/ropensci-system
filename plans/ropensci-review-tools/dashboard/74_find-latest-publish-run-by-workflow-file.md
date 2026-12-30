@@ -75,3 +75,9 @@ A review of PR #75 found the code correct and changed:
 - The code comment above the request now names the file (`.github/workflows/publish.yaml`) instead of saying "named by its file"; uncommitted in the clone on top of `15cdae2`.
 - The PR draft above adds what the posted body lacks: the failure it fixes, the file-name coupling trade-off, the verification, and the post-merge check.
 - The PR and commit titles keep "file-name"; rewording the pushed commit would need a force-push for a cosmetic gain.
+
+## Addendum 2026-12-30: closed, won't implement
+
+maurolepore closed [PR #75](https://github.com/ropensci-review-tools/dashboard/pull/75#issuecomment-8235692846) and issue #74 as not planned: the change moves the fragility from the display name to the file name rather than removing it, so it is not a clear improvement. The uncommitted code-comment change was discarded.
+
+Open question for a possible future issue: the footer picks the newest-*created* run, so a re-run of an older run links to another run and shows an earlier time; it also redeploys the old commit's code. The commented-out `max(updated_at)` line would pick the re-run, if it is among the 10 runs fetched.
