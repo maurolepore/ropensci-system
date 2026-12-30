@@ -21,21 +21,27 @@ Relates to:
 The publish workflow sometimes fails with `HTTP 403 Forbidden` because the `last-update` chunk of `quarto/index.qmd` makes unauthenticated calls to the GitHub API, which hit the anonymous rate limit on shared CI runners.
 ```
 
-## PR draft
+## PR (opened as #73)
 
 **Title:** Authenticate GitHub API requests in index.qmd
 
 **Body:**
 
 ```markdown
-Closes #71
+Relates to:
+- Closes #71
+- https://github.com/ropensci-review-tools/dashboard/issues/25#issuecomment-8158635474
 
-Switches the two GitHub REST requests of the `last-update` chunk from bare `httr2` calls to `gh::gh()`, as the package already does for GraphQL. `gh` sends `GITHUB_TOKEN` (already set for the render step from `secrets.MY_GH_TOKEN`), so the requests get the authenticated rate limit instead of the anonymous one.
+---
+
+The publish workflow already gives the render step a GitHub token, but the requests behind the "Updated at" footer never sent it. These requests now go through the GitHub client the package uses elsewhere, which sends the token, so GitHub applies the authenticated rate limit instead of the anonymous one.
+
+The render also logs that rate limit to the CI log. With the token set in both runs, it read 60 before this change ([run](https://github.com/ropensci-review-tools/dashboard/actions/runs/52774404720)) and 5000 after it ([run](https://github.com/ropensci-review-tools/dashboard/actions/runs/52774991077)).
 ```
 
 ## Code
 
-Branch `fix-last-update-auth`, pushed to `origin` (no PR yet); squash on merge:
+Branch `fix-last-update-auth`, opened as [PR #73](https://github.com/ropensci-review-tools/dashboard/pull/73); squash on merge:
 
 | Commit | Change | CI publish run | Logged rate limit |
 | --- | --- | --- | --- |
