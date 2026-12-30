@@ -12,6 +12,8 @@ Wrap the chunk's API calls and table building in `tryCatch()`; on error, print n
 
 Keep it as small as #71: base R, same chunk, no new helper.
 
+The chunk is also being simplified to one request in [Find the latest publish run by its workflow file](./2026-12-30-find-latest-publish-run-by-workflow-file.md); build on that if it merges first.
+
 ## Verify
 
 - Render `index.qmd` locally with a valid token: footer unchanged.
