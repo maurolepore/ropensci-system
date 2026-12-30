@@ -22,7 +22,7 @@ Relates to:
 To find the latest run of the Quarto Publish workflow, the `last-update` chunk of `quarto/index.qmd` makes two GitHub API requests: one lists all workflows to find the one whose name contains "publish", the other gets that workflow's runs. I expected one request that can match only the publish workflow. If a second workflow's name also contains "publish", the code builds two URLs for a request that takes one, so the request fails, and the publish with it:
 
 ``` r
-wfdat <- data.frame (id = c (89694777, 1), name = c ("Quarto Publish", "Publish preview"))
+wfdat <- data.frame (id = c (89694777, 1), name = c ("Quarto Publish", "Break Publish"))
 wf_id <- wfdat$id [grep ("publish", wfdat$name, ignore.case = TRUE)]
 paste0 ("/repos/ropensci-review-tools/dashboard/actions/workflows/", wf_id, "/runs")
 #> [1] "/repos/ropensci-review-tools/dashboard/actions/workflows/89694777/runs"
