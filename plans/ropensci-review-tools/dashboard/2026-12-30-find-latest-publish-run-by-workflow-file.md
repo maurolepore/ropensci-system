@@ -17,11 +17,9 @@ Relates to:
 - https://github.com/ropensci-review-tools/dashboard/blob/d58a13a/quarto/index.qmd#L34-L45
 - https://github.com/ropensci-review-tools/dashboard/pull/73
 
----
+----
 
-I expected the "Updated at" footer to find the latest publish run with one request that can only match the publish workflow.
-
-Instead, it first lists all workflows and keeps every one whose name contains "publish", then asks for that workflow's runs. A second workflow with "publish" in its name makes the second request fail, and the whole publish with it:
+To find the latest run of the Quarto Publish workflow, the `last-update` chunk of `quarto/index.qmd` makes two GitHub API requests: one lists all workflows to find the one whose name contains "publish", the other gets that workflow's runs. I expected one request that can match only the publish workflow. If a second workflow's name also contains "publish", the second request fails, and the publish with it:
 
 ``` r
 wf_names <- c ("Quarto Publish", "Publish preview")
@@ -36,14 +34,34 @@ grep ("publish", wf_names, ignore.case = TRUE)
 
 **Body:**
 
-```markdown
+````markdown
 Relates to:
 - Closes #N
 
 ---
 
-GitHub's API accepts a workflow's file name wherever it takes the workflow's ID. The footer now asks for the publish workflow's runs by its file name, so one request replaces two and can match only that workflow.
+The Quarto Publish workflow now finds its latest run with one GitHub API request instead of two. It names the workflow by its file, so another workflow with "publish" in its name can no longer break the publish.
+
+The "Updated at" footer and the rate-limit log stay the same.
+
+[Before](https://github.com/ropensci-review-tools/dashboard/actions/runs/52836219671/job/163558114385#step:8:288)
+
 ```
+gh run view 52836219671 --repo ropensci-review-tools/dashboard --log | grep "rate limit"
+quarto-build-deploy	Render and Publish	2026-12-30T20:45:38.4123002Z ^[[31mGitHub API rate limit: 5000
+```
+
+[After](TODO: job URL with #step:8:LINE of the run dispatched on this branch)
+
+```
+gh run view <run-id> --repo ropensci-review-tools/dashboard --log | grep "rate limit"
+TODO: output
+```
+
+I'll merge after review, then check the publish triggered by the merge to main. If something fails I can always revert.
+````
+
+The "After" evidence needs a publish run dispatched on the pushed branch, which deploys to the live site.
 
 ## Code
 
