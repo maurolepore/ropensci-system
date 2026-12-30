@@ -44,4 +44,59 @@ Draft an issue and the PR that fixes it as one plan in the KB (ropensci-system/)
 6. After filing with `gh issue create --repo <owner>/<repo>`, rename the plan to plans/<owner>/<repo>/<number>_<slug>.md with the OpenKnowledge `move` tool, replace `#N` with the real number, link the issue in the plan, lint, and commit the KB.
 
 Do not push branches or open the PR unless I ask.
+
+## Example: my style
+
+ropensci-review-tools/dashboard issue #71 and PR #73, as I edited them by hand. Write new drafts in this style. What my edits to the PR show:
+
+- Lead with the outcome for the reader, in plain words ("to avoid hitting the rate-limit. This should mean less flaky runs"), not with background or mechanism.
+- Name things as the reader sees them, e.g. the workflow by its name in the GitHub UI ("Quarto Publish").
+- Show evidence instead of describing it: link the exact log line (the job URL with its `#step:N:LINE` anchor) and paste the command with its output, so the reader can rerun it.
+- End the PR with how I'll merge: who reviews, why I'm confident, what I'll check after merging, and how I'd undo a failure. Write it in the first person.
+
+### Issue #71
+
+Title: Authenticate GitHub API requests in index.qmd
+
+````markdown
+Relates to:
+- https://github.com/ropensci-review-tools/dashboard/issues/25#issuecomment-8158635474
+
+----
+
+The publish workflow sometimes fails with `HTTP 403 Forbidden` because the `last-update` chunk of `quarto/index.qmd` makes unauthenticated calls to the GitHub API, which hit the anonymous rate limit on shared CI runners.
+````
+
+### PR #73
+
+Title: Authenticate GitHub API requests in index.qmd
+
+````markdown
+Relates to:
+- Closes #71
+- https://github.com/ropensci-review-tools/dashboard/issues/25#issuecomment-8158635474
+
+---
+
+The Quarto Publish workflow now sends authenticated requests to avoid hitting the rate-limit. This should mean less flaky runs.
+
+We now also print the rate limit to the CI log so we can more easily observe if the workflow is actually using the token.
+
+
+[Before](https://github.com/ropensci-review-tools/dashboard/actions/runs/52774404720/job/163347115946#step:8:288)
+
+```
+gh run view 52774404720   --repo ropensci-review-tools/dashboard --log | grep "rate limit"
+quarto-build-deploy	Render and Publish	2026-12-30T14:55:02.5853362Z ^[[31mGitHub API rate limit: 60
+```
+
+[After](https://github.com/ropensci-review-tools/dashboard/actions/runs/52774991077/job/163349132954#step:8:288)
+
+```
+gh run view 52774991077 --repo ropensci-review-tools/dashboard --log | grep "rate limit"
+quarto-build-deploy	Render and Publish	2026-12-30T14:58:16.0833311Z ^[[31mGitHub API rate limit: 5000
+```
+
+I'll merge with review by AI only. Running the workflow Quarto Publish manually works fine so I'm quite confident this works as expected. Also I'll check the publishing triggered by the merge to main, and the one triggered by the scheduled job tomorrow. If something fails I can always revert.
+````
 RO_TEMPLATE_EOF
