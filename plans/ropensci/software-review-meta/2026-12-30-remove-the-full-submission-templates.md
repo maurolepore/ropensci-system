@@ -11,7 +11,7 @@ The full-submission templates today are `A-submit-software-for-review.md`, `D-en
 
 ## Issue draft
 
-Repo: `ropensci/software-review` · Assignee: `maurolepore`
+Repo: `ropensci/software-review-meta` · Assignee: `maurolepore`
 
 Title: Remove the full-submission issue templates
 

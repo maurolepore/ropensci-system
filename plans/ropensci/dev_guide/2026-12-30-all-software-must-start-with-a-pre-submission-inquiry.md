@@ -5,7 +5,7 @@ description: "Issue draft to require a pre-submission inquiry for all software, 
 ---
 # All software must start with a pre-submission inquiry
 
-This comes from [software-review-meta#132](https://github.com/ropensci/software-review-meta/issues/132). Related drafts: [the buffy submit command](../../ropensci-org/buffy/2026-12-30-add-submit-command.md) and [the follow-up to remove the full-submission templates](../software-review/2026-12-30-remove-the-full-submission-templates.md).
+This comes from [software-review-meta#132](https://github.com/ropensci/software-review-meta/issues/132). Related drafts: [the buffy submit command](../../ropensci-org/buffy/2026-12-30-add-submit-command.md) and [the follow-up to remove the full-submission templates](../software-review-meta/2026-12-30-remove-the-full-submission-templates.md).
 
 The title reuses the dev guide's own wording. The author guide's Scope section (`softwarereview_author.Rmd`, "Planning a Submission") already says "Statistical software *must* also start with a pre-submission inquiry." under the stats bullet; the fix would lift that sentence to apply to all software. The editor guide (`softwarereview_editor.Rmd`) already covers the EiC inviting a full submission once a pre-submission is in good shape.
 
@@ -28,7 +28,7 @@ I'll follow up here:
 
 - ropensci/dev_guide#N
 - ropensci-org/buffy#M
-- ropensci/software-review#K
+- ropensci/software-review-meta#K
 
 Closing
 ````
