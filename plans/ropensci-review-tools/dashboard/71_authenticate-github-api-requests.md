@@ -46,7 +46,7 @@ Branch `fix-last-update-auth`, opened as [PR #73](https://github.com/ropensci-re
 | Commit | Change | CI publish run | Logged rate limit |
 | --- | --- | --- | --- |
 | `294c61e` | Logs the first request's `x-ratelimit-limit` to stderr (red). | [52774404720](https://github.com/ropensci-review-tools/dashboard/actions/runs/52774404720), success | 60 |
-| `fb524da` | Moves the log block below the ID lookup, so the heading comment again heads the whole lookup; keeps maurolepore's wording, naming the workflows request. Local render logs 5000. Not pushed yet. | | |
+| `292bd15` | Moves the log block below the ID lookup, so the heading comment again heads the whole lookup; comment reads "anonymous (60) or authenticated (>60)", naming the workflows request. Local render logs 5000. Not pushed yet. | | |
 | `6f434b8` | Removes the duplicate log the merge `67d5d63` produced (`817a8bd`, maurolepore's in-place comment edit, plus `183ca58`, which had moved the block); keeps the in-place block. | | |
 | `183ca58` | Fixes the heading comments' grammar and names the workflow ID in the second one. | | |
 | `a423311` | Switches to `gh::gh()`; bumps version to 0.2.3.011 (green). | [52774991077](https://github.com/ropensci-review-tools/dashboard/actions/runs/52774991077), success | 5000 |
