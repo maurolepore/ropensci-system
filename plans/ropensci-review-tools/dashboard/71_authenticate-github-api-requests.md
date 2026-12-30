@@ -6,7 +6,7 @@ status: stable
 
 Notes for [ropensci-review-tools/dashboard#71](https://github.com/ropensci-review-tools/dashboard/issues/71) and the PR that fixes it.
 
-Merged 2026-12-30 as [PR #73](https://github.com/ropensci-review-tools/dashboard/pull/73), squashed to `d58a13a` on main; #71 closed. The squash kept only the `quarto/index.qmd` change: the version bump to 0.2.3.011 was dropped. Follow-ups: [Keep the last-update footer from failing the publish](./2026-12-30-last-update-never-fails-publish.md) and [Extract the repeated GraphQL issue-pagination loop](./2026-12-30-extract-graphql-pagination.md).
+Merged 2026-12-30 as [PR #73](https://github.com/ropensci-review-tools/dashboard/pull/73), squashed to `d58a13a` on main; #71 closed. The publish run the merge triggered, [52836219671](https://github.com/ropensci-review-tools/dashboard/actions/runs/52836219671), succeeded and logged a rate limit of 5000. The squash kept only the `quarto/index.qmd` change: the version bump to 0.2.3.011 was dropped. Follow-ups: [Keep the last-update footer from failing the publish](./2026-12-30-last-update-never-fails-publish.md) and [Extract the repeated GraphQL issue-pagination loop](./2026-12-30-extract-graphql-pagination.md).
 
 ## Issue (filed as #71)
 
