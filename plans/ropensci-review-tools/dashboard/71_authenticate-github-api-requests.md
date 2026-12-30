@@ -82,18 +82,25 @@ No blockers. Checked: no `httr2` use left in `index.qmd`; `gh` 1.6.1 is in `renv
 
 ### Observing the token on CI (proposal, not committed)
 
-Log the core rate limit from the `last-update` chunk to stderr, which lands in the CI log but not on the page (`message()` does land on the page): 5000 means GitHub saw the request as authenticated, 60 means anonymous. Read it with `gh run view <id> --repo ropensci-review-tools/dashboard --log | grep 'rate limit'`.
+Log the `x-ratelimit-limit` header of the chunk's own first request to stderr, which lands in the CI log but not on the page (`message()` does land on the page): 5000 means GitHub saw that request as authenticated, 60 means anonymous. Read it with `gh run view <id> --repo ropensci-review-tools/dashboard --log | grep 'rate limit'`.
+
+Red (on main's `httr2` code, after `req_perform()`):
 
 ```r
-op <- options (gh_cache = FALSE)
-rl <- gh::gh ("/rate_limit")$resources$core
-options (op)
-cat ("GitHub API rate limit:", rl$limit, "\n", file = stderr ())
+cat ("GitHub API rate limit:", httr2::resp_header (resp, "x-ratelimit-limit"), "\n", file = stderr ())
 ```
 
-`/rate_limit` does not count against the limit. The cache is turned off because gh 1.6 caches responses through httr2 in `tools::R_user_dir("gh", "cache")`, and a replayed response carries the old headers; CI runners start with that cache empty.
+Green (on the fix, after the first `gh::gh()` call):
 
-Local check, scratch render: the line goes to stderr only and the footer still renders. Not fully explained: on maurolepore's Mac, `quarto render` with every token variable, `~/.Renviron` and git credential helpers disabled still sent an `Authorization` header and reported 5000; plain `Rscript` in the same environment reported 60. CI has none of those local credential sources.
+```r
+cat ("GitHub API rate limit:", attr (body, "response") [["x-ratelimit-limit"]], "\n", file = stderr ())
+```
+
+Locally, both with `GITHUB_TOKEN` set as on CI: red logs 60, green logs 5000.
+
+Rejected: a separate `gh::gh("/rate_limit")` call. It measures gh's auth, not the chunk's requests, so it would read 5000 on main too and cannot go red. gh 1.6 also caches responses through httr2 in `tools::R_user_dir("gh", "cache")`, and a replayed response carries the old headers; CI runners start with that cache empty.
+
+Not fully explained: on maurolepore's Mac, `quarto render` with every token variable, `~/.Renviron` and git credential helpers disabled still sent an `Authorization` header and reported 5000; plain `Rscript` in the same environment reported 60. CI has none of those local credential sources.
 
 ## Evidence
 
