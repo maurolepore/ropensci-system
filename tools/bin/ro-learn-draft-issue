@@ -33,12 +33,11 @@ Draft an issue and the PR that fixes it as one plan in the KB (ropensci-system/)
 
    - Title: imperative, specific, under ~60 characters. It becomes the commit message of the fix and the entry in NEWS.md, so it must read well in both places. Use the same title for the issue and the PR.
    - Relates to: link the exact pages that show the problem (a comment, a failed run, another issue). In the PR, add `Closes #N` as the first item.
-   - Keep a blank line above `---`; directly under a line of text it turns that line into a heading.
-   - Description: run `ro-learn-writing` and follow it. In the issue, describe the problem and its cause, not the fix. In the PR, describe the change.
-
-3. Add short sections for what the reviewer needs: the local branch and its commits, how to verify the behaviour before merging (a failing test before the fix, passing after), and the evidence (run numbers, commit SHAs, dates).
-
-4. Check every link in the drafts with `gh api` or a fetch, and lint the plan. Commit the plan to the KB.
+   - Keep a blank line above `---` to avoid turning the text above into a heading.
+   - Description: 
+     - Write for humans. Be clear and succinct. If the reader needs more details they can ask. Write following `ro-learn-writing`.
+     - In the issue describe what I expected and what happened intead. Do now describe the fix. Do include some way to reproduce the problem. In R use the reprex package and their equivalent in other languages. See [do's and dont's](https://reprex.tidyverse.org/articles/reprex-dos-and-donts.html) and apply its general principles in any language. If the issue isn't reproducible in a simple, human-readable way then at least try to include links to show (rather than tell) what the issue is. 
+     - In the PR, describe how the PR fixes the issue at high-level only. Don't include details visible in the git diff, e.g. avoid file/funciton names, lines numbers, commit shas, etc. Also exclude any details that are only visible or relevant to the local environment of the developer, e.g. local pahts, branch names, etc.
 
 5. Show me the issue draft and ask before filing it. Do not file without my approval.
 

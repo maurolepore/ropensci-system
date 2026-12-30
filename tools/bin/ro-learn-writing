@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   cat <<'HELP'
-Print a prompt for clear writing and proofreading based on Gopen and Swan's "The Science of Scientific Writing", covering stress position, nominalizations, links, names, time-proof facts, punctuation, and proofreading rules.
+Print a prompt for clear writing and proofreading based on Gopen and Swan's "The Science of Scientific Writing", covering its seven reader-expectation principles (subject-verb separation, stress and topic positions, old and new information, action in the verb) and proofreading rules.
 
 Usage:
   ro-learn-writing [-c|--copy]
@@ -15,25 +15,22 @@ HELP
 fi
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
-Follow Gopen and Swan, "The Science of Scientific Writing":
+Follow Gopen and Swan, "The Science of Scientific Writing" (American Scientist, 1990). Readers interpret prose by where things appear in its structure, so put each piece of information where readers expect it:
 
-- Keep the subject and verb close.
-- Put the action in the verb, not in a noun phrase.
-- Open sentences with old information that links backward.
-- End sentences with the new or important point.
-- Give each clause one job.
-- Tie prose to tables and figures instead of leaving numbers detached.
+1. Follow a grammatical subject as soon as possible with its verb. Readers treat whatever intervenes as an interruption of lesser importance: if it matters, give it its own clause; if not, cut it.
+2. Place in the stress position the new information you want the reader to emphasize. The stress position is the moment of syntactic closure, usually the end of the sentence. When material unworthy of emphasis sits there, readers guess what matters or emphasize the wrong thing.
+3. Place the person or thing whose story a sentence is telling at its beginning, in the topic position. Readers expect a sentence to be a story about whoever shows up first, so choose the voice that keeps that story in front: "Pollen is dispersed by bees" belongs in a paragraph about pollen.
+4. Place old information (material already stated) in the topic position, for linkage backward and context forward. A sentence with no old information anywhere signals a logical gap: state the missing connection.
+5. Articulate the action of every clause in its verb. List a passage's verbs: if most are "is", "has", or "are presumed to be", the actions are hiding in nouns. "The enthalpy ... has been determined by direct measurement" becomes "We have directly measured the enthalpy ...".
+6. Provide context before asking the reader to consider anything new.
+7. Make the emphasis the structure creates match the emphasis the substance needs.
 
-Review for:
+Also:
 
-- Stress position. Put what the sentence is for at its end. When a prompt asks "who", end the answer with the who. A trailing `, which ...` often parks a detail in the stress position: move the detail into a link or cut it, so the important words end the sentence.
-- More stress positions. A colon, semicolon, or em-dash opens a new clause with its own stress position; use one to end on two important points instead of one.
-- Nominalizations. When a noun hides the action (significance, contributions, communication), name the actor and give the action to the verb. Fix it where clarity gains much and length grows little.
-- Links. Link every organization to its website (where one exists; the OSC has none), in every section, because readers may read one section alone. Link a quotation itself to the exact page (and anchor) where it appears, rather than a nearby label.
-- Names. Call each thing by one name throughout, and make the name show when two things are the same: our role-specific guidelines are updates to the developer guide, so the narrative calls both "guidelines" and links them to the same book.
-- Time-proof facts. State what has already happened ("two reviewers were assigned"), not what will be true by a date the reader may have passed.
-- Punctuation (Mauro, Dec 27). A colon follows a complete clause and introduces only what that clause announces: a list, an example, or an explanation. Do not end a topic sentence with a colon when the sentences after it carry the content; end it with a period. Separate list items with commas; use semicolons between items only when an item has its own commas. Join two independent clauses with a semicolon only when they are a balanced pair (a contrast or a restatement); otherwise use a period or a connective that states the relationship.
-- Precise verbs. Avoid pairs that seem to contradict ("keep these steps and change three things"); prefer one verb that covers both ("adapt").
+- Each unit of discourse, from clause to section, should serve a single function or make a single point.
+- A properly used colon or semicolon creates a secondary stress position; the material before it must stand as a complete sentence. A flag word such as "both" lets one stress position hold two points.
+- A sentence is too long when it has more viable candidates for stress positions than there are stress positions available, not when it passes a word count.
+- These are principles, not rules. Old and new information also fill the space between topic and stress positions, and good writers break an expectation only rarely and on purpose.
 
 ### Proofreading
 

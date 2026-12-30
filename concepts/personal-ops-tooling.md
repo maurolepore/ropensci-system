@@ -301,7 +301,7 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `pattern-on-cran`[^pattern-on-cran-template] | Ready-to-paste note that the package is already on CRAN and that review feedback may bring renaming and breaking changes; printed by `ro-pattern-on-cran`. |
 | `pattern-see-pkgmatch`[^pattern-see-pkgmatch-template] | Ready-to-paste note pointing to the pkgmatch results to spot similar packages the authors may not know about; printed by `ro-pattern-see-pkgmatch`. |
 | `pattern-seems-in-scope`[^pattern-seems-in-scope-template] | Ready-to-paste note that the package seems in scope pending the handling editor's deeper checks; printed by `ro-pattern-seems-in-scope`. |
-| `learn-writing`[^learn-writing-template] | Prompt for clear writing and proofreading based on Gopen and Swan's "The Science of Scientific Writing": stress position, nominalizations, links, names, time-proof facts, punctuation, and paragraph-by-paragraph proofreading; printed by `ro-learn-writing`. |
+| `learn-writing`[^learn-writing-template] | Prompt for clear writing and proofreading based on Gopen and Swan's "The Science of Scientific Writing": its seven reader-expectation principles and paragraph-by-paragraph proofreading; printed by `ro-learn-writing`. |
 
 ## Help
 
