@@ -80,6 +80,21 @@ No blockers. Checked: no `httr2` use left in `index.qmd`; `gh` 1.6.1 is in `renv
 | 1 | Not yet exercised on CI itself; the first scheduled publish after merge confirms it. | process | 95% | 20% |
 | 2 | Pre-existing: `wf_id` assumes exactly one workflow named like "publish"; 0 or 2 matches make the second call fail, as before. | robustness | 90% | 10% |
 
+### Observing the token on CI (proposal, not committed)
+
+Log the core rate limit from the `last-update` chunk to stderr, which lands in the CI log but not on the page (`message()` does land on the page): 5000 means GitHub saw the request as authenticated, 60 means anonymous. Read it with `gh run view <id> --repo ropensci-review-tools/dashboard --log | grep 'rate limit'`.
+
+```r
+op <- options (gh_cache = FALSE)
+rl <- gh::gh ("/rate_limit")$resources$core
+options (op)
+cat ("GitHub API rate limit:", rl$limit, "\n", file = stderr ())
+```
+
+`/rate_limit` does not count against the limit. The cache is turned off because gh 1.6 caches responses through httr2 in `tools::R_user_dir("gh", "cache")`, and a replayed response carries the old headers; CI runners start with that cache empty.
+
+Local check, scratch render: the line goes to stderr only and the footer still renders. Not fully explained: on maurolepore's Mac, `quarto render` with every token variable, `~/.Renviron` and git credential helpers disabled still sent an `Authorization` header and reported 5000; plain `Rscript` in the same environment reported 60. CI has none of those local credential sources.
+
 ## Evidence
 
 - Run #1201 attempt 1 (2026-12-26) and run #1205 (2026-12-30) failed at `index.qmd:31-71 [last-update]` with `HTTP 403 Forbidden`, both on `main` at `f62bf82`.
