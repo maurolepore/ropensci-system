@@ -48,6 +48,9 @@ From the clone, on each commit of the branch:
 
 - Tests: `Rscript --no-init-file -e 'library(testthat); source("R/gh-api.R"); test_file("tests/testthat/test-gh-api.R")'` fail on `2aeb5f7`, pass on `43fe0e8`.
 - Live: with `GITHUB_TOKEN=$(gh auth token)`, a request built by `gh_api_request()` reports `x-ratelimit-limit` 60 on `2aeb5f7` and 5000 on `43fe0e8`.
+- CI wiring: `publish.yaml` runs `R CMD INSTALL .` before the render step (so `dashboard::gh_api_request()` resolves) and sets `GITHUB_TOKEN` on the render step; `httr2` is already in `Imports`.
+
+Verified 2026-12-30 on exported copies of both commits: tests fail 2/pass 2 on `2aeb5f7` and pass 4/4 on `43fe0e8`; live limits 60 and 5000. Next: push the branch to `origin` and open the PR from the draft above.
 
 ## Evidence
 
