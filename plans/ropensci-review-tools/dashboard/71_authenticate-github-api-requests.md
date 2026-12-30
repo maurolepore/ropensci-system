@@ -2,11 +2,11 @@
 type: Plan
 status: draft
 ---
-# Authenticate GitHub API requests in index.qmd (dashboard)
+# Authenticate GitHub API requests in index.qmd (dashboard #71)
 
-Drafts and notes for one unit of work: an issue in ropensci-review-tools/dashboard, and the PR that fixes it. Not filed yet; once the issue exists, rename this file to `<number>_authenticate-github-api-requests.md` and replace `#N` below.
+Notes for [ropensci-review-tools/dashboard#71](https://github.com/ropensci-review-tools/dashboard/issues/71) and the PR that fixes it.
 
-## Issue draft
+## Issue (filed as #71)
 
 **Title:** Authenticate GitHub API requests in index.qmd
 
@@ -28,7 +28,7 @@ The publish workflow sometimes fails with `HTTP 403 Forbidden` because the `last
 **Body:**
 
 ```markdown
-Closes #N
+Closes #71
 
 Routes the two GitHub API requests of the `last-update` chunk through a new `gh_api_request()` helper that sends `GITHUB_TOKEN` (already set for the render step from `secrets.MY_GH_TOKEN`), so the requests get the authenticated rate limit instead of the anonymous one.
 ```
