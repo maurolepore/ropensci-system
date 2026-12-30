@@ -30,27 +30,22 @@ The publish workflow sometimes fails with `HTTP 403 Forbidden` because the `last
 ```markdown
 Closes #71
 
-Routes the two GitHub API requests of the `last-update` chunk through a new `gh_api_request()` helper that sends `GITHUB_TOKEN` (already set for the render step from `secrets.MY_GH_TOKEN`), so the requests get the authenticated rate limit instead of the anonymous one.
+Switches the two GitHub REST requests of the `last-update` chunk from bare `httr2` calls to `gh::gh()`, as the package already does for GraphQL. `gh` sends `GITHUB_TOKEN` (already set for the render step from `secrets.MY_GH_TOKEN`), so the requests get the authenticated rate limit instead of the anonymous one.
 ```
 
 ## Code
 
-Local branch `fix-last-update-auth` in the dashboard clone (not pushed):
-
-| Commit | Change |
-| --- | --- |
-| `2aeb5f7` | Adds `gh_api_request()` (still unauthenticated) and failing tests. |
-| `43fe0e8` | Sends the token when set; tests pass. |
+Local branch `fix-last-update-auth` in the dashboard clone (not pushed): one commit, `2c74267`, changing `quarto/index.qmd` and bumping the version to 0.2.3.011 in `DESCRIPTION` and `codemeta.json`.
 
 ## How to verify before merging
 
-From the clone, on each commit of the branch:
+From the clone, with `GITHUB_PAT` and `GH_TOKEN` unset (CI sets only `GITHUB_TOKEN`):
 
-- Tests: `Rscript --no-init-file -e 'library(testthat); source("R/gh-api.R"); test_file("tests/testthat/test-gh-api.R")'` fail on `2aeb5f7`, pass on `43fe0e8`.
-- Live: with `GITHUB_TOKEN=$(gh auth token)`, a request built by `gh_api_request()` reports `x-ratelimit-limit` 60 on `2aeb5f7` and 5000 on `43fe0e8`.
-- CI wiring: `publish.yaml` runs `R CMD INSTALL .` before the render step (so `dashboard::gh_api_request()` resolves) and sets `GITHUB_TOKEN` on the render step; `httr2` is already in `Imports`.
+- Extract the `last-update` chunk and run it with `GITHUB_TOKEN=$(gh auth token)`: it prints the "Updated at" footer.
+- `gh::gh("/rate_limit")$resources$core$limit` is 5000 with only `GITHUB_TOKEN` set, 60 with no token.
+- CI wiring: `publish.yaml` sets `GITHUB_TOKEN` on the render step; `gh` is already in `Imports`.
 
-Verified 2026-12-30 on exported copies of both commits: tests fail 2/pass 2 on `2aeb5f7` and pass 4/4 on `43fe0e8`; live limits 60 and 5000. Next: push the branch to `origin` and open the PR from the draft above.
+Verified 2026-12-30 on `2c74267`. Next: push the branch to `origin` and open the PR from the draft above.
 
 ## Review (2026-12-30)
 
@@ -66,7 +61,15 @@ Findings, by confidence then severity:
 | 4 | `2aeb5f7` has failing tests by design; this breaks bisect unless the PR is squashed. | process | 90% | 15% |
 | 5 | Version not bumped; `.hooks/description` asks for it on main, but recent main commits skip it. | convention | 60% | 10% |
 
-The token is not a gap. Decide whether to wrap the chunk in `tryCatch` (#1) and whether to switch to `gh::gh()` (#2) before opening the PR.
+The token is not a gap.
+
+### Addendum 2026-12-30: decisions
+
+1. Out of scope here: planned in [Keep the last-update footer from failing the publish](./2026-12-30-last-update-never-fails-publish.md).
+2. Done: switched to `gh::gh()`, dropping `gh_api_request()`, its export, man page and tests. No REST pattern left to extract; the repeated GraphQL pagination loop is planned in [Extract the repeated GraphQL issue-pagination loop](./2026-12-30-extract-graphql-pagination.md).
+3. Accepted.
+4. Squashed now into `2c74267` (old tip `43fe0e8`).
+5. Done: version bumped to 0.2.3.011.
 
 ## Evidence
 
