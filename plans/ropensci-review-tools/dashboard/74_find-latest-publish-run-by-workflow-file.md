@@ -30,14 +30,16 @@ paste0 ("/repos/ropensci-review-tools/dashboard/actions/workflows/", wf_id, "/ru
 ```
 ````
 
-## PR draft (to replace the body of #75)
+## PR body (posted to #75)
 
 **Title:** Find the latest publish run by its workflow file-name
 
 **Body:**
 
 ````markdown
-Closes #74
+- Closes #74
+
+---
 
 The Quarto Publish workflow now finds its latest run with one GitHub API request instead of two, and by the workflow file-name instead of matching the word "publish", which could match more than one workflow. With two matches `gh::gh()` gets two endpoints and stops, so the publish fails.
 
