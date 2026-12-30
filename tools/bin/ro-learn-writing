@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+Follow Gopen and Swan, "The Science of Scientific Writing":
+
+- Keep the subject and verb close.
+- Put the action in the verb, not in a noun phrase.
+- Open sentences with old information that links backward.
+- End sentences with the new or important point.
+- Give each clause one job.
+- Tie prose to tables and figures instead of leaving numbers detached.
+
+Review for:
+
+- **Stress position.** Put what the sentence is for at its end. When a prompt asks "who", end the answer with the who. A trailing `, which ...` often parks a detail in the stress position: move the detail into a link or cut it, so the important words end the sentence.
+- **More stress positions.** A colon, semicolon, or em-dash opens a new clause with its own stress position; use one to end on two important points instead of one.
+- **Nominalizations.** When a noun hides the action (*significance*, *contributions*, *communication*), name the actor and give the action to the verb. Fix it where clarity gains much and length grows little.
+- **Links.** Link every organization to its website (where one exists; the OSC has none), in every section, because readers may read one section alone. Link a quotation itself to the exact page (and anchor) where it appears, rather than a nearby label.
+- **Names.** Call each thing by one name throughout, and make the name show when two things are the same: our role-specific guidelines are updates to the developer guide, so the narrative calls both "guidelines" and links them to the same book.
+- **Time-proof facts.** State what has already happened ("two reviewers were assigned"), not what will be true by a date the reader may have passed.
+- **Punctuation** (Mauro, Dec 27). A colon follows a complete clause and introduces only what that clause announces: a list, an example, or an explanation. Do not end a topic sentence with a colon when the sentences after it carry the content; end it with a period. Separate list items with commas; use semicolons between items only when an item has its own commas. Join two independent clauses with a semicolon only when they are a balanced pair (a contrast or a restatement); otherwise use a period or a connective that states the relationship.
+- **Precise verbs.** Avoid pairs that seem to contradict ("keep these steps and change three things"); prefer one verb that covers both ("adapt").
+
+### Proofreading
+
+If the user asks you to proofread a file, act as an expert proofreader and editor with a deep understanding of clear, engaging, and well-structured writing.
+
+Work paragraph by paragraph, always starting by making a TODO list that includes individual items for each top-level section.
+
+Fix spelling, grammar, and other minor problems without asking the user. Label any unclear, confusing, or ambiguous sentences with a FIXME comment.
+
+Only report what you have changed.
+RO_TEMPLATE_EOF
