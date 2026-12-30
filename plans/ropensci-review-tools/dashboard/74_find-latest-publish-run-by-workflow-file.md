@@ -4,7 +4,7 @@ status: draft
 ---
 # Find the latest publish run by its workflow file
 
-Notes for [ropensci-review-tools/dashboard#74](https://github.com/ropensci-review-tools/dashboard/issues/74) and the PR that fixes it: issue and PR drafts for a simplification of the `last-update` chunk of `quarto/index.qmd`, found while working on [dashboard #71](./71_authenticate-github-api-requests.md). Separate from [Keep the last-update footer from failing the publish](./2026-12-30-last-update-never-fails-publish.md), which wraps the same chunk in `tryCatch()`.
+Notes for [ropensci-review-tools/dashboard#74](https://github.com/ropensci-review-tools/dashboard/issues/74) and the PR that fixes it, [#75](https://github.com/ropensci-review-tools/dashboard/pull/75): issue and PR drafts for a simplification of the `last-update` chunk of `quarto/index.qmd`, found while working on [dashboard #71](./71_authenticate-github-api-requests.md). Separate from [Keep the last-update footer from failing the publish](./2026-12-30-last-update-never-fails-publish.md), which wraps the same chunk in `tryCatch()`.
 
 ## Issue (filed as #74)
 
@@ -30,35 +30,32 @@ paste0 ("/repos/ropensci-review-tools/dashboard/actions/workflows/", wf_id, "/ru
 ```
 ````
 
-## PR draft
+## PR draft (to replace the body of #75)
 
-**Title:** Find the latest publish run by its workflow file
+**Title:** Find the latest publish run by its workflow file-name
 
 **Body:**
 
 ````markdown
-Relates to:
-- Closes #74
+Closes #74
 
----
+The Quarto Publish workflow now finds its latest run with one GitHub API request instead of two, and by the workflow file-name instead of matching the word "publish", which could match more than one workflow. With two matches `gh::gh()` gets two endpoints and stops, so the publish fails.
 
-The Quarto Publish workflow now finds its latest run with one GitHub API request instead of two. It names the workflow by its file, so another workflow with "publish" in its name can no longer break the publish.
+The trade-off: the chunk now depends on the file being named `.github/workflows/publish.yaml` instead of the workflow's display name containing "publish". Renaming either breaks the chunk the same way (a 404), so this adds no new fragility.
 
-The API returns the latest Quarto Publish run when asked by file name:
+Verified with a local render of `main` and of this branch: both give the same footer, linking to run 52836219671, and both log a rate limit of 5000. The API returns that run when asked by file-name:
 
 ```
 gh api 'repos/ropensci-review-tools/dashboard/actions/workflows/publish.yaml/runs?per_page=1' --jq '.workflow_runs[0] | "\(.name) \(.html_url)"'
 Quarto Publish https://github.com/ropensci-review-tools/dashboard/actions/runs/52836219671
 ```
 
-I'll merge after review, then check the publish triggered by the merge to main. If something fails I can always revert.
+CI on this PR doesn't render `quarto/`, so after merging I'll check the publish run it triggers, and revert if it fails.
 ````
-
-The rate-limit log is out of scope here: it only moves to the remaining request, which the diff shows.
 
 ## Code
 
-Local branch `74_find-latest-publish-run-by-workflow-file` in the dashboard clone (not pushed): commit `dac23a8`, changing only `quarto/index.qmd`.
+Branch `74_find-latest-publish-run-by-workflow-file` in the dashboard clone, pushed and open as draft PR #75: commit `15cdae2`, changing only `quarto/index.qmd`.
 
 `$workflow_runs` drops the response's attributes, so the chunk keeps the whole response in `resp` long enough to log the rate limit, then extracts the runs.
 
@@ -66,4 +63,13 @@ Local branch `74_find-latest-publish-run-by-workflow-file` in the dashboard clon
 
 - Local render (recipe in [#71](./71_authenticate-github-api-requests.md#how-to-verify-before-merging)) of `main` and of the branch: identical footer, linking to run 52836219671; both log a rate limit of 5000 (2026-12-30).
 - With two matching names, the current code fails: `gh::gh()` stops with "the condition has length > 1" when given two endpoints.
-- Coupling: the chunk now depends on the file being named `publish.yaml` instead of the workflow's display name containing "publish".
+- CI gives no evidence: `.Rbuildignore` excludes `^quarto*`, so R-CMD-check and test-coverage never render the chunk. Dispatching Quarto Publish from the branch would test it, but it deploys the branch to `gh-pages`; the local render covers the same ground, so check the publish run after merge instead.
+- Out of scope: the runs request is not filtered by branch, so the footer can link a `workflow_dispatch` run from a feature branch. That run did deploy, so the link is arguably right; behavior is unchanged by this PR.
+
+## Addendum 2026-12-30: review of #75
+
+A review of PR #75 found the code correct and changed:
+
+- The code comment above the request now names the file (`.github/workflows/publish.yaml`) instead of saying "named by its file"; uncommitted in the clone on top of `15cdae2`.
+- The PR draft above adds what the posted body lacks: the failure it fixes, the file-name coupling trade-off, the verification, and the post-merge check.
+- The PR and commit titles keep "file-name"; rewording the pushed commit would need a force-push for a cosmetic gain.
