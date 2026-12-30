@@ -19,18 +19,14 @@ Relates to:
 
 ----
 
-To find the latest run of the Quarto Publish workflow, the `last-update` chunk of `quarto/index.qmd` makes two GitHub API requests: one lists all workflows to find the one whose name contains "publish", the other gets that workflow's runs. I expected one request that can match only the publish workflow. If a second workflow's name also contains "publish", the second request fails, and the publish with it:
+To find the latest run of the Quarto Publish workflow, the `last-update` chunk of `quarto/index.qmd` makes two GitHub API requests: one lists all workflows to find the one whose name contains "publish", the other gets that workflow's runs. I expected one request that can match only the publish workflow. If a second workflow's name also contains "publish", the code builds two URLs for a request that takes one, so the request fails, and the publish with it:
 
 ``` r
-wf_names <- c ("Quarto Publish", "Publish preview")
-
-# Matching part of the name also finds the new workflow:
-grep ("publish", wf_names, ignore.case = TRUE)
-#> [1] 1 2
-
-# Matching the exact name finds only the publish workflow:
-which (wf_names == "Quarto Publish")
-#> [1] 1
+wfdat <- data.frame (id = c (89694777, 1), name = c ("Quarto Publish", "Publish preview"))
+wf_id <- wfdat$id [grep ("publish", wfdat$name, ignore.case = TRUE)]
+paste0 ("/repos/ropensci-review-tools/dashboard/actions/workflows/", wf_id, "/runs")
+#> [1] "/repos/ropensci-review-tools/dashboard/actions/workflows/89694777/runs"
+#> [2] "/repos/ropensci-review-tools/dashboard/actions/workflows/1/runs"
 ```
 ````
 
