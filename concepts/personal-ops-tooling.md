@@ -193,6 +193,9 @@ sources:
   - id: learn-writing-template
     title: tools/bin/ro-learn-writing
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-writing
+  - id: learn-draft-issue-template
+    title: tools/bin/ro-learn-draft-issue
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-draft-issue
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -257,7 +260,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-estimate-stats-compliance`, `ro-learn-pause-system`, `ro-learn-polish-and-update-commands`, `ro-learn-review`, and `ro-learn-writing`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-break`, `ro-pattern-editor-checks-intro`, `ro-pattern-eic-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-bad`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-inform-change-to-pre-submission`, `ro-pattern-invite-full-submission`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-draft-issue`, `ro-learn-estimate-stats-compliance`, `ro-learn-pause-system`, `ro-learn-polish-and-update-commands`, `ro-learn-review`, and `ro-learn-writing`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-break`, `ro-pattern-editor-checks-intro`, `ro-pattern-eic-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-bad`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-inform-change-to-pre-submission`, `ro-pattern-invite-full-submission`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -286,6 +289,7 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `checklist-blog-new-editor`[^checklist-blog-new-editor-template] | Details to collect from a new editor for their welcome blog post - full name and preferred spelling, headshot, links, the date they joined, a bio, and a quote about why they joined; links to the 2024 editors post as an example. |
 | `checklist-rotate-gh-pat-in-server`[^checklist-rotate-gh-pat-in-server-template] | Checklist for rotating the GitHub PAT used in the roreviewapi server's `.env` - create and test a new token, update the `.env` and restart the service, notify staff, and revoke the old token; printed by `ro-checklist-rotate-gh-pat-in-server`. |
 | `learn-checklist-for-any-role`[^learn-checklist-for-any-role-template] | Prompt for a terse, action-oriented workflow checklist for any rOpenSci role based strictly on one dev-guide URL - required R and bot commands, deadlines, and direct links in sequence, optional background and style nits in a separate tail section, output escaped for pasting into a GitHub issue; printed by `ro-learn-checklist-for-any-role`. |
+| `learn-draft-issue`[^learn-draft-issue-template] | Prompt for an agent asked to draft an issue and its PR: write both as one plan in `plans/<owner>/<repo>/` with a short title that becomes the fix's commit message and NEWS entry, a "Relates to" link list, and a description following `ro-learn-writing`; check links, ask before filing, then re-index the plan to the issue number and commit; printed by `ro-learn-draft-issue`. |
 | `estimate-stats-compliance`[^estimate-stats-compliance-template] | Prompt to assess whether an R package is likely to meet rOpenSci's Statistical Software peer review standards and which category fits best - downloads the General and category-specific standards with `srr`, judges every standard Y/N/NA on potential compliance, scores each set as Y / (Y + N + NA), and writes a verifiable report to `srr/standards-compliance.md`; printed by `ro-learn-estimate-stats-compliance`. |
 | `checklist-update-pkgcheck-users`[^checklist-update-pkgcheck-users-template] | Checklist for rebuilding the pkgcheck Docker images via workflow dispatch and restarting the roreviewapi service, ending with a `check package` test; printed by `ro-checklist-update-pkgcheck-users`. |
 | `learn-polish-and-update-commands`[^learn-polish-and-update-commands-template] | Instructions for an agent asked to update the KB or index the last commit: polish the `ro-*` commands in that commit, add `-h` help, add `-c`/`--copy` only where the command prints text, document them in this KB, and commit; printed by `ro-learn-polish-and-update-commands`. |
@@ -321,6 +325,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 | `ro-find-on-cran` | `ro-find-on-cran pkgcheck` |
 | `ro-jobs` | `ro-jobs` |
 | `ro-learn-checklist-for-any-role` | `ro-learn-checklist-for-any-role` |
+| `ro-learn-draft-issue` | `ro-learn-draft-issue` |
 | `ro-learn-estimate-stats-compliance` | `ro-learn-estimate-stats-compliance` |
 | `ro-learn-full-to-pre-submission-conversion` | `ro-learn-full-to-pre-submission-conversion 842` |
 | `ro-learn-pause-system` | `ro-learn-pause-system` |
@@ -419,6 +424,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 [^learn-pause-system-template]: Source `learn-pause-system-template` - see frontmatter `sources`.
 [^learn-polish-and-update-commands-template]: Source `learn-polish-and-update-commands-template` - see frontmatter `sources`.
 [^learn-review-template]: Source `learn-review-template` - see frontmatter `sources`.
+[^learn-draft-issue-template]: Source `learn-draft-issue-template` - see frontmatter `sources`.
 [^learn-writing-template]: Source `learn-writing-template` - see frontmatter `sources`.
 [^pattern-hold-template]: Source `pattern-hold-template` - see frontmatter `sources`.
 [^pattern-on-cran-template]: Source `pattern-on-cran-template` - see frontmatter `sources`.

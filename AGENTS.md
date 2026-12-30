@@ -48,6 +48,10 @@ If a doc truly cannot be updated now, leave `(TODO: needs reconcile — <date>)`
 
 When asked to review a local branch, call `ro-learn-review` and follow the instructions it prints.
 
+## Drafting an issue or PR
+
+When asked to draft an issue or PR, call `ro-learn-draft-issue` and follow the instructions it prints.
+
 ## Git model
 
 - The KB repo tracks curated content and plans (`index.md`, `concepts/`, `plans/`, `AGENTS.md`, `.gitignore`, `.okignore`, `scripts/`). The `<org>/` clone dirs are **gitignored** - clones are independent repos and never enter KB history.

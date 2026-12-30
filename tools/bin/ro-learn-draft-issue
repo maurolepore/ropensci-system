@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print the prompt for drafting an issue and its PR as a plan in the KB, filing the issue, and re-indexing the plan to the issue number.
+
+Usage:
+  ro-learn-draft-issue [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
+
+Example:
+  ro-learn-draft-issue
+HELP
+  exit 0
+fi
+
+
+cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
+Draft an issue and the PR that fixes it as one plan in the KB (ropensci-system/).
+
+1. Create the plan with the OpenKnowledge MCP tools at plans/<owner>/<repo>/YYYY-MM-DD-<slug>.md, where <owner>/<repo> is the GitHub repo that holds the code to change and <slug> is the title in kebab-case. Use frontmatter `type: Plan` and `status: draft`.
+
+2. In the plan, write the issue draft and the PR draft. Both use this structure:
+
+   <Short clear title>
+
+   Relates to:
+   - <link/s>
+
+   ---
+
+   <Short clear description>
+
+   - Title: imperative, specific, under ~60 characters. It becomes the commit message of the fix and the entry in NEWS.md, so it must read well in both places. Use the same title for the issue and the PR.
+   - Relates to: link the exact pages that show the problem (a comment, a failed run, another issue). In the PR, add `Closes #N` as the first item.
+   - Keep a blank line above `---`; directly under a line of text it turns that line into a heading.
+   - Description: run `ro-learn-writing` and follow it. In the issue, describe the problem and its cause, not the fix. In the PR, describe the change.
+
+3. Add short sections for what the reviewer needs: the local branch and its commits, how to verify the behaviour before merging (a failing test before the fix, passing after), and the evidence (run numbers, commit SHAs, dates).
+
+4. Check every link in the drafts with `gh api` or a fetch, and lint the plan. Commit the plan to the KB.
+
+5. Show me the issue draft and ask before filing it. Do not file without my approval.
+
+6. After filing with `gh issue create --repo <owner>/<repo>`, rename the plan to plans/<owner>/<repo>/<number>_<slug>.md with the OpenKnowledge `move` tool, replace `#N` with the real number, link the issue in the plan, lint, and commit the KB.
+
+Do not push branches or open the PR unless I ask.
+RO_TEMPLATE_EOF
