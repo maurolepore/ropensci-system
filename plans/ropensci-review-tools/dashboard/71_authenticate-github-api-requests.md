@@ -35,7 +35,14 @@ Switches the two GitHub REST requests of the `last-update` chunk from bare `httr
 
 ## Code
 
-Local branch `fix-last-update-auth` in the dashboard clone (not pushed): one commit, `2c74267`, changing `quarto/index.qmd` and bumping the version to 0.2.3.011 in `DESCRIPTION` and `codemeta.json`.
+Branch `fix-last-update-auth`, pushed to `origin` (no PR yet); squash on merge:
+
+| Commit | Change | CI publish run | Logged rate limit |
+| --- | --- | --- | --- |
+| `294c61e` | Logs the first request's `x-ratelimit-limit` to stderr (red). | [52774404720](https://github.com/ropensci-review-tools/dashboard/actions/runs/52774404720), success | 60 |
+| `a423311` | Switches to `gh::gh()`; bumps version to 0.2.3.011 (green). | [52774991077](https://github.com/ropensci-review-tools/dashboard/actions/runs/52774991077), success | 5000 |
+
+Both runs had `GITHUB_TOKEN` set on the render step, so the change from 60 to 5000 is the code starting to send it. Next: open the PR from the draft above.
 
 ## How to verify before merging
 
