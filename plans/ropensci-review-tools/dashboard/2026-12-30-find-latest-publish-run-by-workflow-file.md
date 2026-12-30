@@ -23,8 +23,14 @@ To find the latest run of the Quarto Publish workflow, the `last-update` chunk o
 
 ``` r
 wf_names <- c ("Quarto Publish", "Publish preview")
+
+# Matching part of the name also finds the new workflow:
 grep ("publish", wf_names, ignore.case = TRUE)
 #> [1] 1 2
+
+# Matching the exact name finds only the publish workflow:
+which (wf_names == "Quarto Publish")
+#> [1] 1
 ```
 ````
 
