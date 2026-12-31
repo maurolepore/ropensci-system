@@ -72,7 +72,7 @@ In `ropensci-org/buffy`, branch `97_keep-stage-when-reassigning-editor` off `ori
 4. **Outer green: config.** Add `add_labels_unless_labeled` (stages `2/` to `6/`) to `assign_editor` in `config/settings-production.yml`. Step 1 now passes, and the guard is still green.
 5. **Refactor**, if the guard reads poorly. Then run the full suite with no failures. The existing example "should label issue with defined labels" already covers adding labels when the setting is absent.
 6. **Docs:** add the setting to `docs/labeling.md`, in one sentence and one example.
-7. **Wiki:** update labeling in `ropensci-org/buffy-wiki/` (`concepts/responder.md`).
+7. **Wiki, after the merge:** the wiki branch only sees merged code, so refresh it then, following the [working-a-feature loop](../../../concepts/codebase-wiki-setup.md#working-a-feature-eg-buffy142). The labeling text lives in `concepts/responder.md`.
 8. Draft the PR to `ropensci` (not the default branch, so close #97 by hand). Paste each red and green output into the PR.
 
 Tests use made-up names such as `@new-editor`, not people from the issue.
@@ -128,3 +128,47 @@ The branch has four unpushed commits on top of `origin/ropensci`:
 | `d17af20` | Green: look up labels only when the setting is set | 952 examples, 0 failures |
 
 This departs from the cycles above. The guard was written straight from the outer test, so step 2's unit test never ran red. Step 3's red came from three existing `label_command_responder_spec.rb` examples (lines 44, 51, 93): the unconditional `issue_labels` call broke them, so no new test was needed. The generic setting has no unit test in `responder_spec.rb` yet, and one written now would pass on arrival. Steps 6 to 8 (docs, wiki, PR) are open.
+
+### 2026-12-31: docs and PR draft
+
+`0b7a9c1` adds the setting to `docs/labeling.md`, with an example. The branch has five commits, one per TDD stage, so the PR can't take its title and body from a single commit. Open it with `--title` and `--body-file` instead of `--fill`. The branch keeps its name, `97_keep-stage-when-reassigning-editor`.
+
+## PR draft
+
+Repo: `ropensci-org/buffy`, base `ropensci` (not the default branch `main`, so close #97 and software-review-meta#126 by hand after merging). Draft, assigned to maurolepore. Not pushed.
+
+Title: Keep the review stage when reassigning an editor
+
+````markdown
+Relates to:
+- Closes #97
+- ropensci/software-review-meta#126
+- https://github.com/ropensci/software-review/issues/805#event-36924467327
+
+---
+
+Reassigning an editor no longer moves a submission back to `1/editor-checks`, so the dashboard stops listing it as having multiple stages.
+
+Responders get a new labeling setting, `add_labels_unless_labeled`: if the issue already has any of the listed labels, the responder adds none of its `add_labels`. `assign editor` lists the stages from `2/seeking-reviewer(s)` to `6/approved`. Unlike `if: labels:`, the setting never rejects the command, so the editor is still assigned.
+
+A new test replays ropensci/software-review#805 against the production config, and a second checks that the first assignment still moves a submission from `0/editorial-team-prep` to `1/editor-checks`.
+
+Before the fix:
+
+```
+bundle exec rspec spec/responders/ropensci/assign_editor_keeps_stage_spec.rb
+2 examples, 1 failure
+```
+
+After:
+
+```
+bundle exec rspec spec/responders/ropensci/assign_editor_keeps_stage_spec.rb
+2 examples, 0 failures
+
+bundle exec rspec
+952 examples, 0 failures
+```
+
+I'll merge after a review. After the deploy I'll try it on a test issue in ropenscilabs/statistical-software-review: seek reviewers, then reassign the editor, and check that `1/editor-checks` doesn't come back. I'll also watch the next real reassignment. If something goes wrong I'll revert.
+````
