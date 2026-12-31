@@ -62,9 +62,9 @@ Open question: should the editor guide say what the EiC does when an author open
 
 ## PR draft
 
-Repo: `ropensci/dev_guide`, targeting `main`. Local branch `1082_all-software-must-start-with-a-pre-submission-inquiry` from `upstream/main` (`dd808bc`), commit `26ca352` (message = this PR draft), not pushed. In this clone `origin` is the fork and `upstream` is ropensci/dev_guide.
+Repo: `ropensci/dev_guide`, targeting `main`. Local branch `1082_all-software-must-start-with-a-pre-submission-inquiry` from `upstream/main` (`dd808bc`), commit `b6e92e2` (message = this PR draft), not pushed. In this clone `origin` is the fork and `upstream` is ropensci/dev_guide.
 
-Title: All software must start with a pre-submission inquiry
+Title: Start all submissions with a pre-submission inquiry
 
 ````markdown
 Relates to:
