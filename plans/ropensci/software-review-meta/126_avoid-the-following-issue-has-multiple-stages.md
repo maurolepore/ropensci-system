@@ -114,11 +114,11 @@ Assigning an editor keeps the review stage
 
 A second example, at `0/editorial-team-prep` the command adds `1/editor-checks` and removes `0/`, was added back at maurolepore's request. It already passes, so it's a guard, not a red test: it must stay green through every cycle, which proves the fix leaves the first assignment alone.
 
-The spec records label calls in plain arrays instead of using `have_received`. A failed `have_received` prints the whole responder, and its settings hold values that the production config's ERB reads from the shell environment (`AIRTABLE_API_KEY` among them). `submissions_trigger_external_services_spec.rb` has the same exposure if one of its `have_received` expectations fails. Any spec that loads `settings-production.yml` should avoid matchers that print the responder.
+A failed `have_received` prints the whole responder, and its settings held values that the production config's ERB read from the shell environment (`AIRTABLE_API_KEY` among them). The spec now renders the config with `stub_const("ENV", {})` (`c39101f`), so no real secret reaches the responder: a check with a fake key found it only without the stub. The spec still records label calls in plain arrays, because failures read better that way. `submissions_trigger_external_services_spec.rb` keeps the exposure; fixing it belongs in a separate change.
 
 ### 2026-12-31: green
 
-The branch has four unpushed commits on top of `origin/ropensci`:
+The TDD stages, on top of `origin/ropensci`:
 
 | Commit | Stage | Full suite |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ This departs from the cycles above. The guard was written straight from the oute
 
 ## PR draft
 
-Repo: `ropensci-org/buffy`, base `ropensci` (not the default branch `main`, so close #97 and software-review-meta#126 by hand after merging). Draft, assigned to maurolepore. Not pushed.
+Repo: `ropensci-org/buffy`, base `ropensci` (not the default branch `main`, so close #97 and software-review-meta#126 by hand after merging). Draft, assigned to maurolepore. Not pushed. Merge with **Squash and merge**: two commits are deliberate red stages that fail the suite, and the squashed commit takes the PR text as its message.
 
 Title: Keep the review stage when reassigning an editor
 
@@ -172,3 +172,12 @@ bundle exec rspec
 
 I'll merge after a review. After the deploy I'll try it on a test issue in ropenscilabs/statistical-software-review: seek reviewers, then reassign the editor, and check that `1/editor-checks` doesn't come back. I'll also watch the next real reassignment. If something goes wrong I'll revert.
 ````
+
+### 2026-12-31: critical review
+
+The branch has eight commits; full suite 952 examples, 0 failures. Fixed after the review: the docs said labeling takes "two keys", the comment on `process_adding_labels` didn't mention the skip (`4385d65`), and the spec no longer loads real secrets (`c39101f`). Weighed and skipped:
+
+- **The guard also applies when a responder undoes its labels.** No responder sets it, and skipping an earlier stage on undo is arguably right, so a doc caveat would be noise.
+- **Unit tests in `responder_spec.rb`.** The production spec exercises both branches of the guard, and three `label_command_responder_spec.rb` examples catch an extra label lookup. New tests would pass on arrival. Add them if the setting goes upstream to openjournals/buffy.
+- **Proposing the setting upstream.** Upstream last touched `responder.rb` on 2026-01-21, so conflicts are unlikely. Decide after this merges.
+- **The typo in `fb75562`.** Squash-merging replaces it.
