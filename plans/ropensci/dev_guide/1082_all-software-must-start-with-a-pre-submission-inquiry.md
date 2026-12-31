@@ -30,3 +30,51 @@ I'll follow up here:
 
 Closing
 ````
+
+## Changes for the PR (to ropensci/dev_guide)
+
+Each English change comes with its Spanish and Portuguese counterpart in the same PR, as in recent PRs (e.g. #1078). Spanish and Portuguese wording needs a native-speaker check. The label change in the editor guide depends on [software-review#850](https://github.com/ropensci/software-review/pull/850), so merge this PR after that one.
+
+| Where | Today | Proposed |
+| --- | --- | --- |
+| `softwarereview_author`, Scope | "If you are unsure whether a package meets our criteria, feel free to open an issue as a pre-submission inquiry…" (under the policies bullet); "Statistical software *must* also start with a pre-submission inquiry." (under the stats bullet) | Drop both; add a top-level bullet after the policies bullet: "All software *must* start with a pre-submission inquiry. Once the editors agree that your package is in scope, they will invite you to open a full submission." |
+| `softwarereview_author`, The Submission Process | "Software is submitted for review by [opening a new issue](…) in the software review repository and filling out the template." | "Software is submitted for review in two steps, each by [opening a new issue](…) in the software review repository and filling out its template: first a pre-submission inquiry, then a full submission when the editors invite you to open one." |
+| `softwarereview_policies`, Aims and Scope | "If you are unsure whether your package fits into one of the general or statistical categories, please open an issue as a pre-submission inquiry ([**Examples**](…))." | "Every package starts with a pre-submission inquiry, where the editors decide whether it fits into one of the general or statistical categories ([**Examples**](…))." |
+| `softwarereview_editor`, Initial EiC duties for full submissions | "Initially tag each new full submission with `0/editorial-team-prep`" | "New full submissions open with the `0/editorial-team-prep` label. Add it if it's missing." |
+
+Spanish (`.es.Rmd`), same places:
+
+- Scope: drop "Si no sabes si un paquete cumple con nuestros criterios…" and "Software estadístico *debe* comenzar también…"; add "Todo el software *debe* comenzar con una consulta previa a la presentación. Cuando el equipo editorial confirme que tu paquete está dentro del alcance, te invitará a abrir un envío completo."
+- Submission process: "La presentación a revisión tiene dos pasos, y en cada uno tienes que [abrir un nuevo *issue*](…) en el repositorio de revisión de software y completar su plantilla: primero una consulta previa a la presentación y luego, cuando el equipo editorial te invite, un envío completo."
+- Policies: "Todo paquete comienza con una consulta previa a la presentación, en la que el equipo editorial decide si encaja en una de las categorías generales o estadísticas ([**Ejemplos**](…))." This also fixes today's "Si te queda claro", which says the opposite of the English.
+- Editor: "Los nuevos envíos completos se abren con la etiqueta `0/editorial-team-prep`. Añádela si falta."
+
+Portuguese (`.pt.Rmd`), same places:
+
+- Scope: drop "Caso não tenha certeza se um pacote atende…" and "O software estatístico também *deve* começar…"; add "Todo software *deve* começar com uma consulta de pré-submissão. Quando a equipe editorial confirmar que o seu pacote está no escopo, ela convidará você a abrir uma submissão completa."
+- Submission process: "A submissão para revisão tem duas etapas, e em cada uma você deve [abrir uma nova _issue_](…) no repositório de revisão do software e preencher o seu modelo: primeiro uma consulta de pré-submissão e depois, quando a equipe editorial convidar você, uma submissão completa."
+- Policies: "Todo pacote começa com uma consulta de pré-submissão, na qual a equipe editorial decide se ele se encaixa em uma das categorias citadas ([**Exemplos**](…))."
+- Editor: "Novos envios completos são abertos com a etiqueta `0/editorial-team-prep`. Adicione-a se estiver faltando."
+
+Left as is: the policies' experimental-scope line ("please open a pre-submission inquiry if you are interested…") still holds, and the editor guide already covers inviting a full submission and closing the pre-submission.
+
+Open question: should the editor guide say what the EiC does when an author opens a full submission without a pre-submission (today maurolepore converts it with `ro-learn-full-to-pre-submission-conversion`)?
+
+## PR draft
+
+Repo: `ropensci/dev_guide`, targeting `main`. Not started: no branch yet.
+
+Title: All software must start with a pre-submission inquiry
+
+````markdown
+Relates to:
+- Closes #1082
+- ropensci/software-review#850
+- ropensci/software-review-meta#132
+
+---
+
+The dev guide now says that all software must start with a pre-submission inquiry, not only statistical software. The author guide and the policies say so where they explain scope and how to submit, in English, Spanish, and Portuguese. The editor guide now says that new full submissions already carry the `0/editorial-team-prep` label.
+
+I'll merge after review by maelle, and after ropensci/software-review#850, so the guide and the issue templates change together. The Spanish and Portuguese wording needs a native-speaker check. After merging I'll check the rendered pages in all three languages. If something looks wrong I'll revert.
+````
