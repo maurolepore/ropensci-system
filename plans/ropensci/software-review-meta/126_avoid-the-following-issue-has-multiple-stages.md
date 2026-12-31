@@ -49,25 +49,22 @@ Rejected alternatives:
 
 ## Steps, test first
 
-In `ropensci-org/buffy`, branch `97_keep-stage-when-reassigning-editor` off `origin/ropensci`. Run specs with `bundle exec rspec`, using the [dev environment](../../ropensci-org/buffy/2026-10-24-buffy-dev-environment.md).
+In `ropensci-org/buffy`, branch `97_keep-stage-when-reassigning-editor` off `origin/ropensci`. Run specs with `bundle exec rspec`, using the [dev environment](../../ropensci-org/buffy/2026-10-24-buffy-dev-environment.md). Each cycle adds one test, sees it fail, and then writes only the code that test needs. The outer test replays #805 and stays red while the inner cycles build the setting.
 
-1. **Red: replay #805 against the production config.** Add `spec/responders/ropensci/assign_editor_keeps_stage_spec.rb`, built like `submissions_trigger_external_services_spec.rb`: it builds `AssignEditorResponder` from `settings-production.yml` and stubs `issue_labels`. It has two examples:
-   - The issue has `2/seeking-reviewer(s)`: `assign @x as editor` assigns the editor, and `label_issue` is not called.
-   - The issue has `0/editorial-team-prep`: `label_issue` gets `["1/editor-checks"]`, and `0/editorial-team-prep` is removed.
-
-   Run it and confirm that the first example fails and the second passes. The failure proves that the spec reproduces the bug.
-2. **Red: unit spec for the setting.** In `spec/responder_spec.rb`, in the `labeling` / `#process_adding_labels` block, add three examples:
-   - A listed label is present: no `label_issue` call.
-   - No listed label is present: labels are added.
-   - The setting is absent: `issue_labels` is never called.
-
-   Run them and confirm that the first fails.
-3. **Green: implement the guard** in `Responder#process_adding_labels`, plus a reader for the setting, built like `labels_to_add`. Run steps 1–2 and see them pass.
-4. **Green: config.** Add `add_labels_unless_labeled` to `assign_editor` in `config/settings-production.yml`. Step 1's first example passes only now. Step 3 alone doesn't make it pass, which shows that the config change is needed too.
-5. Run the full suite with no failures.
+1. **Outer red: replay #805 against the production config.** `spec/responders/ropensci/assign_editor_keeps_stage_spec.rb` builds `AssignEditorResponder` from `settings-production.yml`. On an issue labeled `2/seeking-reviewer(s)`, `assign @new-editor as editor` must assign the editor and add no label. It fails today.
+2. **Inner cycle: the setting skips `add_labels`.**
+   - Red: in `spec/responder_spec.rb`, in the `#process_adding_labels` block, set `add_labels_unless_labeled` and give the issue a listed label. Expect no `label_issue` call.
+   - Green: in `Responder#process_adding_labels`, return early when `issue_labels` includes a label listed in the setting.
+3. **Inner cycle: a responder without the setting makes no extra GitHub call.**
+   - Red: without the setting, expect `issue_labels` never to be called. Step 2's minimal code calls it every time, so this test fails.
+   - Green: check that the setting is present before calling `issue_labels`.
+4. **Outer green: config.** Add `add_labels_unless_labeled` (stages `2/` to `6/`) to `assign_editor` in `config/settings-production.yml`. Step 1 now passes.
+5. **Refactor**, if the guard reads poorly. Then run the full suite with no failures. The existing example "should label issue with defined labels" already covers adding labels when the setting is absent.
 6. **Docs:** add the setting to `docs/labeling.md`, in one sentence and one example.
 7. **Wiki:** update labeling in `ropensci-org/buffy-wiki/` (`concepts/responder.md`).
-8. Draft the PR to `ropensci` (not the default branch, so close #97 by hand). Paste the red-then-green spec output into the PR.
+8. Draft the PR to `ropensci` (not the default branch, so close #97 by hand). Paste each red and green output into the PR.
+
+Tests use made-up names such as `@new-editor`, not people from the issue.
 
 ## Verify after deploy
 
@@ -95,17 +92,15 @@ I'd like to add an opt-in labeling setting, `add_labels_unless_labeled`: if the 
 
 ### 2026-12-31: step 1 red
 
-Branch `97_keep-stage-when-reassigning-editor` off `origin/ropensci` (`d927b5e`); `spec/responders/ropensci/assign_editor_keeps_stage_spec.rb` is untracked and not committed. Output:
+The spec (untracked, not committed) has one example:
 
 ```
 Assigning an editor keeps the review stage
   doesn't add 1/editor-checks to a submission seeking reviewers (FAILED - 1)
-  moves a submission from 0/editorial-team-prep to 1/editor-checks
-
-  1) ... Failure/Error: expect(@added).to be_empty
        expected `[["1/editor-checks"]].empty?` to be truthy, got false
-
-2 examples, 1 failure
+1 example, 1 failure
 ```
+
+A second example, `0/` to `1/` still works, was dropped: it passed before any change, so it couldn't drive the code.
 
 The spec records label calls in plain arrays instead of using `have_received`. A failed `have_received` prints the whole responder, and its settings hold values that the production config's ERB reads from the shell environment (`AIRTABLE_API_KEY` among them). `submissions_trigger_external_services_spec.rb` has the same exposure if one of its `have_received` expectations fails. Any spec that loads `settings-production.yml` should avoid matchers that print the responder.
