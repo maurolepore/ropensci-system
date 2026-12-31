@@ -43,20 +43,20 @@ I'll follow up here:
 
 ## Notes for the PR (to ropensci/software-review)
 
-All four full-submission templates in `.github/ISSUE_TEMPLATE/` get `labels: "0/editorial-team-prep"`; F needs it too, so buffy can detect every full submission by label. All four get the same `about:` wording (maurolepore's): "All submissions should start with a pre-submission enquiry. Use this template to submit (statistical) software following an invitation from a pre-submission.", with "statistical" only in F.
+All four full-submission templates in `.github/ISSUE_TEMPLATE/` get `labels: "0/editorial-team-prep"`; F needs it too, so buffy can detect every full submission by label. All four get the same `about:` wording (maurolepore's): "Use this template to submit (statistical) software for review after discussing it first via a pre-submission.", with "statistical" only in F.
 
 The base is the `about:` text restored on 2027-01-04, when the holiday banner (added in software-review `4c99adf`) is reverted; open the PR after that revert. Spanish and Portuguese wording needs a native-speaker check.
 
 | Template | `about:` after the revert | Proposed `about:` |
 | --- | --- | --- |
-| A (English) | Use this template to submit software for review | All submissions should start with a pre-submission enquiry. Use this template to submit software following an invitation from a pre-submission. |
-| D (Spanish) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) | Todos los envíos deben comenzar con una consulta previa. Usa esta plantilla para enviar un software a revisar en Español (Experimental) tras recibir una invitación en una consulta previa. |
-| I (Portuguese) | Use este modelo para enviar um software para revisão | Todas as submissões devem começar com uma consulta de pré-submissão. Use este modelo para enviar um software para revisão após um convite em uma consulta de pré-submissão. |
-| F (stats) | Use this template to submit statistical software for review | All submissions should start with a pre-submission enquiry. Use this template to submit statistical software following an invitation from a pre-submission. |
+| A (English) | Use this template to submit software for review | Use this template to submit software for review after discussing it first via a pre-submission. |
+| D (Spanish) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) después de haberlo discutido primero en una consulta previa. |
+| I (Portuguese) | Use este modelo para enviar um software para revisão | Use este modelo para enviar um software para revisão depois de discuti-lo primeiro em uma consulta de pré-submissão. |
+| F (stats) | Use this template to submit statistical software for review | Use this template to submit statistical software for review after discussing it first via a pre-submission. |
 
 ## PR draft
 
-Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `f6298f9` (message = this PR draft), not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
+Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `1cfffc8` (message = this PR draft), not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
 
 Title: Label full submissions and point authors to pre-submissions
 
@@ -68,7 +68,7 @@ Relates to:
 
 ---
 
-Full submissions now open with the `0/editorial-team-prep` label, as pre-submissions already open with `0/presubmission`, so editors no longer add it by hand. The template list also tells authors that all submissions should start with a pre-submission enquiry, and that the full-submission templates follow an invitation.
+Full submissions now open with the `0/editorial-team-prep` label, as pre-submissions already open with `0/presubmission`, so editors no longer add it by hand. The template list also tells authors to discuss their software in a pre-submission before submitting it.
 
 I'll merge after agreeing on the wording with maelle, and after the holiday notice is gone from the templates. After merging I'll check the descriptions in the template list and the label on the next full submission. If something looks wrong I'll revert.
 ````
