@@ -5,7 +5,9 @@ description: "Issue draft: each full-submission template adds 0/editorial-team-p
 ---
 # Label full submissions and point authors to pre-submissions
 
-Replaces [software-review-meta#132](https://github.com/ropensci/software-review-meta/issues/132), closed after a long discussion; this issue keeps only the two template changes. Related: [dev_guide#1082](../dev_guide/1082_all-software-must-start-with-a-pre-submission-inquiry.md), and [buffy detecting full submissions by label](../../ropensci-org/buffy/2026-12-30-detect-full-submissions-by-label.md), which depends on this one.
+Filed as [ropensci/software-review-meta#135](https://github.com/ropensci/software-review-meta/issues/135), assigned to maurolepore. A proposal: maurolepore will settle the wording with maelle.
+
+Replaces [software-review-meta#132](https://github.com/ropensci/software-review-meta/issues/132), closed after a long discussion; this issue keeps only the two template changes. Related: [dev_guide#1082](../dev_guide/1082_all-software-must-start-with-a-pre-submission-inquiry.md), and [buffy detecting full submissions by label](../../ropensci-org/buffy/176_detect-full-submissions-by-label.md), which depends on this one.
 
 ## Issue draft
 
@@ -31,10 +33,12 @@ I'd like each full-submission template to:
 
 ## Comment on #132 (stays closed)
 
+[Posted](https://github.com/ropensci/software-review-meta/issues/132#issuecomment-8240623476).
+
 ````markdown
 I'll follow up here:
 
-- ropensci/software-review-meta#N
+- ropensci/software-review-meta#135
 ````
 
 ## Notes for the PR (to ropensci/software-review)

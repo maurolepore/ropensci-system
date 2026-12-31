@@ -5,7 +5,9 @@ description: "Issue draft: buffy matches full submissions by the 0/editorial-tea
 ---
 # Detect full submissions by label, not submission type
 
-Depends on [the template-label issue](../../ropensci/software-review-meta/2026-12-30-label-full-submissions-and-point-to-pre-submissions.md) being live first: if buffy switches before the templates add the label, it stops recognizing new full submissions.
+Filed as [ropensci-org/buffy#176](https://github.com/ropensci-org/buffy/issues/176), assigned to maurolepore.
+
+Depends on [the template-label issue](../../ropensci/software-review-meta/135_label-full-submissions-and-point-to-pre-submissions.md) being live first: if buffy switches before the templates add the label, it stops recognizing new full submissions.
 
 Today's production config (`ropensci` branch) matches the submission type in the welcome responder with `Standard|Estándar|Padrão|Stats` and in `initial_values` with `Standard|Estándar|Stats`. The template values are `Standard` (A), `Estándar` (D), `Stats` (F) and `Padrão` (I). Buffy's generic `if: labels:` condition works for every responder (`meet_conditions?` in `app/lib/responder.rb`).
 
@@ -19,7 +21,7 @@ Title: Detect full submissions by label, not submission type
 
 ````markdown
 Relates to:
-- ropensci/software-review-meta#N
+- ropensci/software-review-meta#135
 - https://github.com/ropensci-org/buffy/pull/162
 - https://github.com/ropensci-org/buffy/blob/d927b5ed40ac48487c9977a51c2302c726092744/config/settings-production.yml#L286
 
@@ -27,5 +29,5 @@ Relates to:
 
 Buffy recognizes a full submission by matching its submission type against a list of names, one per language. The lists drift: #162 added the missing Portuguese `Padrão` to the welcome step, but the initial-values step still lacks it, so Portuguese full submissions skip that step, including its warnings for an empty author or repository.
 
-Once ropensci/software-review-meta#N makes every full-submission template add `0/editorial-team-prep`, buffy could match that label instead, as it already matches `0/presubmission` for pre-submissions. This needs ropensci/software-review-meta#N to be live first.
+Once ropensci/software-review-meta#135 makes every full-submission template add `0/editorial-team-prep`, buffy could match that label instead, as it already matches `0/presubmission` for pre-submissions. This needs ropensci/software-review-meta#135 to be live first.
 ````
