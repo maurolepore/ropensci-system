@@ -34,7 +34,7 @@ Once ropensci/software-review-meta#135 makes every full-submission template add 
 
 ## PR draft
 
-Repo: `ropensci-org/buffy`, targeting `ropensci` (not the default branch, so `Closes` is ignored: close #176 by hand after merging). Local branch `176_detect-full-submissions-by-label`, commit `e3a9958`, not pushed. Full suite: 958 examples, 0 failures. Merge only after the templates PR for software-review-meta#135 is merged.
+Repo: `ropensci-org/buffy`, targeting `ropensci` (not the default branch, so `Closes` is ignored: close #176 by hand after merging). Local branch `176_detect-full-submissions-by-label`, commit `5d0853a` (message = this PR draft), not pushed. Full suite: 958 examples, 0 failures. Merge only after the templates PR for software-review-meta#135 is merged.
 
 Title: Detect full submissions by label, not submission type
 

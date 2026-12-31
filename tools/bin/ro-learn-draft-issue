@@ -45,7 +45,7 @@ Draft an issue and the PR that fixes it as one plan in the KB (ropensci-system/)
 
 4. File it with `gh issue create --repo <owner>/<repo>`. Then rename the plan to plans/<owner>/<repo>/<number>_<slug>.md with `git mv`, replace `#N` with the number, link the issue in the plan, and commit the KB.
 
-5. When I ask for the PR, create a branch named `<number>_<slug>`, like the plan, in the clone whose code changes, from the up-to-date branch the PR will target: usually the default branch, but `ropensci` for ropensci-org/buffy. Commit the change there and update the PR draft in the plan. Don't push or open the PR unless I ask.
+5. When I ask for the PR, create a branch named `<number>_<slug>`, like the plan, in the clone whose code changes, from the up-to-date branch the PR will target: usually the default branch, but `ropensci` for ropensci-org/buffy. Commit the change there as one commit whose message is the PR draft: the title as the subject, a blank line, then the PR body. With a single commit, GitHub's PR form and `gh pr create --fill` use that subject and body as the PR title and description. Write the message to a file and commit with `git commit -F <file>`; `git commit` run from an editor drops lines starting with `#`. Keep the PR draft in the plan identical to the message, apart from the `Co-Authored-By` trailer. Don't push or open the PR unless I ask.
 
 [^refs]: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls#issues-and-pull-requests
 [^close]: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword
