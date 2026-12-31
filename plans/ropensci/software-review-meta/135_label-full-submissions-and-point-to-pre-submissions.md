@@ -43,20 +43,20 @@ I'll follow up here:
 
 ## Notes for the PR (to ropensci/software-review)
 
-All four full-submission templates in `.github/ISSUE_TEMPLATE/` get `labels: "0/editorial-team-prep"`; F needs it too, so buffy can detect every full submission by label. All four get the same `about:` wording (maurolepore's): "Use this template to submit (statistical) software for review after discussing it first via a pre-submission.", with "statistical" only in F.
+All four full-submission templates in `.github/ISSUE_TEMPLATE/` get `labels: "0/editorial-team-prep"`; F needs it too, so buffy can detect every full submission by label. All four get the same `about:` wording (maurolepore's): "Use this template to submit (statistical) software for review after a pre-submission.", with "statistical" only in F.
 
 The base is the `about:` text restored on 2027-01-04, when the holiday banner (added in software-review `4c99adf`) is reverted; open the PR after that revert. Spanish and Portuguese wording needs a native-speaker check.
 
 | Template | `about:` after the revert | Proposed `about:` |
 | --- | --- | --- |
-| A (English) | Use this template to submit software for review | Use this template to submit software for review after discussing it first via a pre-submission. |
-| D (Spanish) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) después de haberlo discutido primero en una consulta previa. |
-| I (Portuguese) | Use este modelo para enviar um software para revisão | Use este modelo para enviar um software para revisão depois de discuti-lo primeiro em uma consulta de pré-submissão. |
-| F (stats) | Use this template to submit statistical software for review | Use this template to submit statistical software for review after discussing it first via a pre-submission. |
+| A (English) | Use this template to submit software for review | Use this template to submit software for review after a pre-submission. |
+| D (Spanish) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) después de una consulta previa. |
+| I (Portuguese) | Use este modelo para enviar um software para revisão | Use este modelo para enviar um software para revisão depois de uma consulta de pré-submissão. |
+| F (stats) | Use this template to submit statistical software for review | Use this template to submit statistical software for review after a pre-submission. |
 
 ## PR draft
 
-Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `1cfffc8` (message = this PR draft), not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
+Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `2a0456e` (message = this PR draft), not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
 
 Title: Label full submissions and point authors to pre-submissions
 
