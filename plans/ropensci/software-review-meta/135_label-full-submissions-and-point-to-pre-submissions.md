@@ -43,7 +43,7 @@ I'll follow up here:
 
 ## Notes for the PR (to ropensci/software-review)
 
-All four full-submission templates in `.github/ISSUE_TEMPLATE/` get `labels: "0/editorial-team-prep"`; F needs it too, so buffy can detect every full submission by label. All four get the same `about:` wording (maurolepore's): "Use this template to submit (statistical) software for review after a pre-submission.", with "statistical" only in F. The three pre-submission templates (B, E, J) get one `about:` wording too (maurolepore's): "Use this template to start the process to submit standard or statistical software for review."
+All four full-submission templates in `.github/ISSUE_TEMPLATE/` get `labels: "0/editorial-team-prep"`; F needs it too, so buffy can detect every full submission by label. All four get the same `about:` wording (maurolepore's): "Use this template to submit (statistical) software for review after a pre-submission.", with "statistical" only in F. The three pre-submission templates (B, E, J) get one `about:` wording too (maurolepore's): "Use this template to start the process of submitting standard or statistical software for review."
 
 The base is the `about:` text restored on 2027-01-04, when the holiday banner (added in software-review `4c99adf`) is reverted; open the PR after that revert. Spanish and Portuguese wording needs a native-speaker check.
 
@@ -53,13 +53,13 @@ The base is the `about:` text restored on 2027-01-04, when the holiday banner (a
 | D (Spanish) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) después de una consulta previa. |
 | I (Portuguese) | Use este modelo para enviar um software para revisão | Use este modelo para enviar um software para revisão depois de uma consulta de pré-submissão. |
 | F (stats) | Use this template to submit statistical software for review | Use this template to submit statistical software for review after a pre-submission. |
-| B (English, pre-submission) | Not sure your software fits, or submitting a statistical package? Use this template to get a quick response from the editors | Use this template to start the process to submit standard or statistical software for review. |
+| B (English, pre-submission) | Not sure your software fits, or submitting a statistical package? Use this template to get a quick response from the editors | Use this template to start the process of submitting standard or statistical software for review. |
 | E (Spanish, pre-submission) | ¿Quieres confirmar que tu paquete encaja en una revisión, o quieres enviar un paquete estadistico? Usa esta plantilla para obtener una repuesta por parte del equipo editorial en Español (Experimental) | Usa esta plantilla para iniciar el proceso de envío de software estándar o estadístico para revisión en Español (Experimental). |
 | J (Portuguese, pre-submission) | Não tem certeza de que seu software se encaixa ou está enviando um pacote estatístico? Use este modelo para obter uma resposta rápida dos editores | Use este modelo para iniciar o processo de submissão de software padrão ou estatístico para revisão. |
 
 ## PR draft
 
-Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `0c0780b` (message = this PR draft), not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
+Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `61ca971` (message = this PR draft), not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
 
 Title: Label full submissions and point authors to pre-submissions
 
