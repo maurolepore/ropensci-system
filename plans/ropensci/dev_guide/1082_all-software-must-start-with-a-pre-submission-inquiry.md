@@ -62,7 +62,7 @@ Open question: should the editor guide say what the EiC does when an author open
 
 ## PR draft
 
-Opened as draft [ropensci/dev_guide#1083](https://github.com/ropensci/dev_guide/pull/1083), targeting `main`, assigned to maurolepore. Branch `1082_all-software-must-start-with-a-pre-submission-inquiry` from `main` (`dd808bc`), local commit `daf2e6c` (message = this PR draft); `origin` (ropensci/dev_guide) still has `b6e92e2`.
+Opened as draft [ropensci/dev_guide#1083](https://github.com/ropensci/dev_guide/pull/1083), targeting `main`, assigned to maurolepore. Branch `1082_all-software-must-start-with-a-pre-submission-inquiry` from `main` (`dd808bc`), local commit `7a5783d` (message = this PR draft); `origin` (ropensci/dev_guide) still has `b6e92e2`.
 
 Title: Start all submissions with a pre-submission inquiry
 
@@ -78,7 +78,7 @@ The branch departs from the change table above after three review passes (clarit
 
 - Author guide heading: "Planning a Pre-Submission Inquiry and a Full Submission" (anchor kept), since the pre-submission is no longer an alternative.
 - Author guide, Scope: "All submissions start with a pre-submission inquiry, in which the editors discuss whether your package is in scope." The "If you are unsure whether a package meets our criteria…" sub-bullet stays (maurolepore: unsure authors may not know a pre-submission is what to open). No "must": maurolepore's call, kinder and shorter. The invitation moved out of Scope to avoid saying it twice.
-- Author guide, The Submission Process: "Software is submitted for review in two steps: first a pre-submission inquiry, then, when the editors invite you, a full submission. For each step, open a new issue in the software review repository and fill out its template."
+- Author guide, The Submission Process: unchanged ("Software is submitted for review by opening a new issue… and filling out the template."). The process itself is the same; what changed is the step before it. Revisit with [software-review-meta#134](../software-review-meta/134_remove-the-full-submission-templates.md).
 - Policies: "All submissions start with a pre-submission inquiry, in which the editors decide whether the package fits into one of the general or statistical categories (Examples)."
 - Editor guide: the `0/editorial-team-prep` bullet is dropped, as planned.
 - Also fixed: "Consult our policies see if" (missing "to"); Spanish "ente" for "entre" next to the changed submission line.

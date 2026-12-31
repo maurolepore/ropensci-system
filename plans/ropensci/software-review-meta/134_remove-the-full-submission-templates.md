@@ -25,3 +25,7 @@ Once all software starts with a pre-submission inquiry (ropensci/dev_guide#1082)
 
 This is a follow-up: it waits until ropensci/dev_guide#1082 is done, and maybe until ropensci-org/buffy#174 can open the full submission from an approved pre-submission.
 ````
+
+## Dev guide follow-up
+
+When the full-submission templates go (or buffy opens the full submission), revisit the dev guide's author guide, The Submission Process: "Software is submitted for review by opening a new issue… and filling out the template." [dev_guide#1083](https://github.com/ropensci/dev_guide/pull/1083) keeps it as is, because until then the submission process itself doesn't change; only the step before it does.
