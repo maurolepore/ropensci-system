@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   cat <<'HELP'
-Print the prompt for drafting an issue and its PR as a plan in the KB, filing the issue, and re-indexing the plan to the issue number.
+Print the prompt for drafting an issue and its PR as a plan in the KB, filing the issue, re-indexing the plan to the issue number, and branching for the PR as <number>_<slug>.
 
 Usage:
   ro-learn-draft-issue [-c|--copy]
@@ -18,32 +18,38 @@ fi
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Draft an issue and the PR that fixes it as one plan in the KB (ropensci-system/).
 
-1. Create the plan with the OpenKnowledge MCP tools at plans/<owner>/<repo>/YYYY-MM-DD-<slug>.md, where <owner>/<repo> is the GitHub repo that holds the code to change and <slug> is the title in kebab-case. Use frontmatter `type: Plan` and `status: draft`.
+1. Create the plan with the OpenKnowledge MCP tools at plans/<owner>/<repo>/YYYY-MM-DD-<slug>.md, with frontmatter `type: Plan` and `status: draft`. <owner>/<repo> is the repo that will hold the issue: usually the repo whose code changes, but never ropensci/software-review, whose issues are package submissions (use ropensci/software-review-meta). <slug> is the title in kebab-case.
 
-2. In the plan, write the issue draft and the PR draft. Both use this structure:
+2. Write the issue draft and the PR draft in the plan, both in this shape:
 
-   <Short clear title>
+   Title: <title>
 
+   ```markdown
    Relates to:
-   - <link/s>
+   - <reference>
 
    ---
 
-   <Short clear description>
+   <description>
+   ```
 
-   - Title: imperative, specific, under ~60 characters. It becomes the commit message of the fix and the entry in NEWS.md, so it must read well in both places. Use the same title for the issue and the PR.
-   - Relates to: link the exact pages that show the problem (a comment, a failed run, another issue). In the PR, add `Closes #N` as the first item.
-   - Keep a blank line above `---` to avoid turning the text above into a heading.
-   - Description: 
-     - Write for humans. Be clear and succinct. If the reader needs more details they can ask. Write following `ro-learn-writing`.
-     - In the issue describe what I expected and what happened intead. Do now describe the fix. Do include some way to reproduce the problem. In R use the reprex package and their equivalent in other languages. See [do's and dont's](https://reprex.tidyverse.org/articles/reprex-dos-and-donts.html) and apply its general principles in any language. If the issue isn't reproducible in a simple, human-readable way then at least try to include links to show (rather than tell) what the issue is. 
-     - In the PR, describe how the PR fixes the issue at high-level only. Don't include details visible in the git diff, e.g. avoid file/funciton names, lines numbers, commit shas, etc. Also exclude any details that are only visible or relevant to the local environment of the developer, e.g. local pahts, branch names, etc.
+   - Title: imperative, specific, under ~60 characters. Use it for both the issue and the PR; it becomes the commit message and the NEWS.md entry.
+   - Relates to: one list item (`- ` or `* `) per page that shows the problem. For a whole issue or PR write `#N` in the same repo or `owner/repo#N` in another: GitHub unfurls a reference in a list into its title and state[^refs]. For anything finer (a comment, a failed run) use its URL.
+   - In the PR, the first item is `- Closes #N`, or `- Closes owner/repo#N` when the issue is in another repo. Closing keywords (`Closes`, `Fixes`, `Resolves`) work only when the PR targets the default branch[^close]; otherwise, close the issue by hand after merging.
+   - Keep a blank line above `---`, or the text above it becomes a heading.
+   - Description: for humans, clear and succinct; readers can ask for more. Follow `ro-learn-writing`.
+     - Issue: what I expected and what happened instead, not the fix. Show how to reproduce it: a reprex in R, its equivalent elsewhere (apply the reprex do's and don'ts[^reprex]). Without a simple reproduction, link pages that show the problem.
+     - PR: how it fixes the issue, at a high level. Leave out what the diff shows (file and function names, line numbers, commit SHAs) and what only exists on my machine (local paths, branch names).
 
-5. Show me the issue draft and ask before filing it. Do not file without my approval.
+3. Show me the issue draft. File nothing without my approval.
 
-6. After filing with `gh issue create --repo <owner>/<repo>`, rename the plan to plans/<owner>/<repo>/<number>_<slug>.md with the OpenKnowledge `move` tool, replace `#N` with the real number, link the issue in the plan, lint, and commit the KB.
+4. File it with `gh issue create --repo <owner>/<repo>`. Then rename the plan to plans/<owner>/<repo>/<number>_<slug>.md with the OpenKnowledge `move` tool, replace `#N` with the number, link the issue in the plan, lint, and commit the KB.
 
-Do not push branches or open the PR unless I ask.
+5. When I ask for the PR, create a branch named `<number>_<slug>`, like the plan, in the clone whose code changes, from the up-to-date branch the PR will target: usually the default branch, but `ropensci` for ropensci-org/buffy. Commit the change there and update the PR draft in the plan. Don't push or open the PR unless I ask.
+
+[^refs]: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls#issues-and-pull-requests
+[^close]: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword
+[^reprex]: https://reprex.tidyverse.org/articles/reprex-dos-and-donts.html
 
 ## Example: my style
 

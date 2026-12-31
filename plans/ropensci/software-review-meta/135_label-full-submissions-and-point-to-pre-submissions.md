@@ -53,3 +53,22 @@ The base is the `about:` text restored on 2027-01-04, when the holiday banner (a
 | D (Spanish) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) | Todos los envíos deben comenzar con una consulta previa. Usa esta plantilla para enviar un software a revisar en Español (Experimental) tras recibir una invitación en una consulta previa. |
 | I (Portuguese) | Use este modelo para enviar um software para revisão | Todas as submissões devem começar com uma consulta de pré-submissão. Use este modelo para enviar um software para revisão após um convite em uma consulta de pré-submissão. |
 | F (stats) | Use this template to submit statistical software for review | All submissions should start with a pre-submission enquiry. Use this template to submit statistical software following an invitation from a pre-submission. |
+
+## PR draft
+
+Repo: `ropensci/software-review`, targeting `main` (the default branch, so the closing keywords apply). Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `937f6e4`, not pushed. It was cut before the 2027-01-04 holiday-banner revert, so its diff also drops the banner: rebase onto `main` after the revert, before pushing, so the diff shows only this change.
+
+Title: Label full submissions and point authors to pre-submissions
+
+````markdown
+Relates to:
+- Closes ropensci/software-review-meta#135
+- Closes ropensci/software-review-meta#130
+- ropensci-org/buffy#176
+
+---
+
+Full submissions now open with the `0/editorial-team-prep` label, as pre-submissions already open with `0/presubmission`, so editors no longer add it by hand. The template list also tells authors that all submissions should start with a pre-submission enquiry, and that the full-submission templates follow an invitation.
+
+I'll merge after agreeing on the wording with maelle, and after the holiday notice is gone from the templates. After merging I'll check the descriptions in the template list and the label on the next full submission. If something looks wrong I'll revert.
+````

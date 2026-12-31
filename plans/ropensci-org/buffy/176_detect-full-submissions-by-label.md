@@ -31,3 +31,29 @@ Buffy recognizes a full submission by matching its submission type against a lis
 
 Once ropensci/software-review-meta#135 makes every full-submission template add `0/editorial-team-prep`, buffy could match that label instead, as it already matches `0/presubmission` for pre-submissions. This needs ropensci/software-review-meta#135 to be live first.
 ````
+
+## PR draft
+
+Repo: `ropensci-org/buffy`, targeting `ropensci` (not the default branch, so `Closes` is ignored: close #176 by hand after merging). Local branch `176_detect-full-submissions-by-label`, commit `e3a9958`, not pushed. Full suite: 958 examples, 0 failures. Merge only after the templates PR for software-review-meta#135 is merged.
+
+Title: Detect full submissions by label, not submission type
+
+````markdown
+Relates to:
+- Closes #176
+- ropensci/software-review-meta#135
+- #162
+
+---
+
+Buffy now recognizes full submissions by their `0/editorial-team-prep` label, as it already recognizes pre-submissions by `0/presubmission`. Portuguese full submissions now also get their initial values filled in and checked, which the old list of submission types missed.
+
+The tests now cover a full submission in every language, and one without the label, which buffy ignores. On the old config, the same tests fail for exactly those two cases:
+
+```
+bundle exec rspec spec/responders/ropensci/submissions_trigger_external_services_spec.rb
+13 examples, 0 failures
+```
+
+I'll merge only after the templates add the label (ropensci/software-review-meta#135); before that, buffy would stop welcoming new full submissions. After merging I'll watch the deploy and the next full submission for the welcome and the initial values. If something fails I'll revert.
+````
