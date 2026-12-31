@@ -21,9 +21,9 @@ clone() { # clone <path> <remote-url>
   fi
 }
 
-# ropensci — dev_guide and roweb3 are maurolepore forks; canonical upstreams are
-# github.com/ropensci/dev_guide and github.com/ropensci/roweb3.
-clone ropensci/dev_guide                            git@github.com:maurolepore/dev_guide.git
+# ropensci — roweb3 is a maurolepore fork; its canonical upstream is
+# github.com/ropensci/roweb3.
+clone ropensci/dev_guide                            git@github.com:ropensci/dev_guide.git
 clone ropensci/roweb3                               git@github.com:maurolepore/roweb3.git
 clone ropensci/software-review                      git@github.com:ropensci/software-review.git
 clone ropensci/statistical-software-review-book     https://github.com/ropensci/statistical-software-review-book.git
