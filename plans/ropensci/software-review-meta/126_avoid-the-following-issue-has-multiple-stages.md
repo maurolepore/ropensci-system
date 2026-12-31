@@ -101,6 +101,6 @@ Assigning an editor keeps the review stage
 1 example, 1 failure
 ```
 
-A second example, `0/` to `1/` still works, was dropped: it passed before any change, so it couldn't drive the code.
+A second example, at `0/editorial-team-prep` the command adds `1/editor-checks` and removes `0/`, was added back at maurolepore's request. It already passes, so it's a guard, not a red test: it must stay green through every cycle, which proves the fix leaves the first assignment alone.
 
 The spec records label calls in plain arrays instead of using `have_received`. A failed `have_received` prints the whole responder, and its settings hold values that the production config's ERB reads from the shell environment (`AIRTABLE_API_KEY` among them). `submissions_trigger_external_services_spec.rb` has the same exposure if one of its `have_received` expectations fails. Any spec that loads `settings-production.yml` should avoid matchers that print the responder.
