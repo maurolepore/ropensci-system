@@ -62,7 +62,7 @@ Open question: should the editor guide say what the EiC does when an author open
 
 ## PR draft
 
-Repo: `ropensci/dev_guide`, targeting `main`. Not started: no branch yet.
+Repo: `ropensci/dev_guide`, targeting `main`. Local branch `1082_all-software-must-start-with-a-pre-submission-inquiry` from `upstream/main` (`dd808bc`), commit `26ca352` (message = this PR draft), not pushed. In this clone `origin` is the fork and `upstream` is ropensci/dev_guide.
 
 Title: All software must start with a pre-submission inquiry
 
@@ -71,3 +71,18 @@ Relates to:
 - Closes #1082
 - Merge after ropensci/software-review#850
 ````
+
+## Addendum 2026-12-31: wording after review
+
+The branch departs from the change table above after three review passes (clarity and location, per `ro-learn-writing` and `ro-learn-proofreading`). The branch is the source of truth; in English:
+
+- Author guide heading: "Planning a Pre-Submission Inquiry and a Full Submission" (anchor kept), since the pre-submission is no longer an alternative.
+- Author guide, Scope: "All submissions start with a pre-submission inquiry, in which the editors decide whether your package is in scope." No "must": maurolepore's call, kinder and shorter. The invitation moved out of Scope to avoid saying it twice.
+- Author guide, The Submission Process: "Software is submitted for review in two steps: first a pre-submission inquiry, then, when the editors invite you, a full submission. For each step, open a new issue in the software review repository and fill out its template."
+- Policies: "All submissions start with a pre-submission inquiry, in which the editors decide whether the package fits into one of the general or statistical categories (Examples)."
+- Editor guide: the `0/editorial-team-prep` bullet is dropped, as planned.
+- Also fixed: "Consult our policies see if" (missing "to"); Spanish "ente" for "entre" next to the changed submission line.
+
+Spanish and Portuguese follow the same structure ("Todos los envíos comienzan…", "Todas as submissões começam…") and still need a native-speaker check.
+
+Not changed, flagged: the editor guide's "Look over submissions in `0/presubmission` and `1/editorial-team-prep`" (all three languages; Spanish says `0/editorial-team-prep`) names a label that doesn't exist in ropensci/software-review, which has only `0/editorial-team-prep`.
