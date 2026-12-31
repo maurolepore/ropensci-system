@@ -1,7 +1,7 @@
 ---
 type: Plan
 status: draft
-description: "Issue draft: each full-submission template adds 0/editorial-team-prep and says a pre-submission comes first (required for stats, tentative for the rest). Replaces the closed #132."
+description: "Issue draft: each full-submission template adds 0/editorial-team-prep and says all submissions should start with a pre-submission enquiry. Replaces the closed #132."
 ---
 # Label full submissions and point authors to pre-submissions
 
@@ -26,7 +26,7 @@ Authors sometimes open a full submission when they should start with a pre-submi
 I'd like each full-submission template to:
 
 - add the label `0/editorial-team-prep`, as the pre-submission templates already add `0/presubmission`
-- say in its description that a pre-submission comes first: required for stats, and we're moving towards always requiring one for the rest
+- say in its description that all submissions should start with a pre-submission enquiry, and that the template is for submitting after an invitation from a pre-submission
 ````
 
 ## Comment on #132 (stays closed)
@@ -39,13 +39,13 @@ I'll follow up here:
 
 ## Notes for the PR (to ropensci/software-review)
 
-All four full-submission templates in `.github/ISSUE_TEMPLATE/` get `labels: "0/editorial-team-prep"`; F needs it too, so buffy can detect every full submission by label. All four get a sentence in front of their current `about:`: tentative for A, D and I; firm for F, since stats already must start with a pre-submission (the stats template is the only place an author picking it would see that).
+All four full-submission templates in `.github/ISSUE_TEMPLATE/` get `labels: "0/editorial-team-prep"`; F needs it too, so buffy can detect every full submission by label. All four get the same `about:` wording (maurolepore's): "All submissions should start with a pre-submission enquiry. Use this template to submit (statistical) software following an invitation from a pre-submission.", with "statistical" only in F.
 
 The base is the `about:` text restored on 2027-01-04, when the holiday banner (added in software-review `4c99adf`) is reverted; open the PR after that revert. Spanish and Portuguese wording needs a native-speaker check.
 
 | Template | `about:` after the revert | Proposed `about:` |
 | --- | --- | --- |
-| A (English) | Use this template to submit software for review | We're moving towards always requiring a pre-submission. Use this template to submit software for review |
-| D (Spanish) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) | Estamos avanzando hacia exigir siempre una consulta previa. Usa esta plantilla para enviar un software a revisar en Español (Experimental) |
-| I (Portuguese) | Use este modelo para enviar um software para revisão | Estamos caminhando para sempre exigir uma pré-submissão. Use este modelo para enviar um software para revisão |
-| F (stats) | Use this template to submit statistical software for review | Statistical software must start with a pre-submission inquiry. Use this template to submit statistical software for review |
+| A (English) | Use this template to submit software for review | All submissions should start with a pre-submission enquiry. Use this template to submit software following an invitation from a pre-submission. |
+| D (Spanish) | Usa esta plantilla para enviar un software a revisar en Español (Experimental) | Todos los envíos deben comenzar con una consulta previa. Usa esta plantilla para enviar un software a revisar en Español (Experimental) tras recibir una invitación en una consulta previa. |
+| I (Portuguese) | Use este modelo para enviar um software para revisão | Todas as submissões devem começar com uma consulta de pré-submissão. Use este modelo para enviar um software para revisão após um convite em uma consulta de pré-submissão. |
+| F (stats) | Use this template to submit statistical software for review | All submissions should start with a pre-submission enquiry. Use this template to submit statistical software following an invitation from a pre-submission. |
