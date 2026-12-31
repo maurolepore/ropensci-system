@@ -56,7 +56,7 @@ The base is the `about:` text restored on 2027-01-04, when the holiday banner (a
 
 ## PR draft
 
-Repo: `ropensci/software-review`, targeting `main` (the default branch, so the closing keywords apply). Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `937f6e4`, not pushed. It was cut before the 2027-01-04 holiday-banner revert, so its diff also drops the banner: rebase onto `main` after the revert, before pushing, so the diff shows only this change.
+Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `8880149`, not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
 
 Title: Label full submissions and point authors to pre-submissions
 
@@ -72,3 +72,7 @@ Full submissions now open with the `0/editorial-team-prep` label, as pre-submiss
 
 I'll merge after agreeing on the wording with maelle, and after the holiday notice is gone from the templates. After merging I'll check the descriptions in the template list and the label on the next full submission. If something looks wrong I'll revert.
 ````
+
+## Addendum 2026-12-31: based on `un-pause`, not `main`
+
+The plan was to rebase onto `main` after the 2027-01-04 revert. Instead, the branch was rebased now onto `origin/un-pause`, the revert's branch. Off `main` it conflicted with #838 on the `about:` line of A, D, F and I, and it would have removed the holiday banner from those four templates early. Conflicts were resolved by keeping this branch's wording. The pre-rebase commit `937f6e4` is kept locally as `backup/135-pre-rebase`.
