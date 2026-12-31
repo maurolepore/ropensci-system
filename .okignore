@@ -1,7 +1,6 @@
 # Top-level cloned GitHub repos are reference material, not curated KB content.
 # They stay on disk for code exploration (native tools); curated knowledge
-# lives in index.md, concepts/. Implementation plans live in plans/ (in OK
-# scope but not curated concepts).
+# lives in index.md, concepts/.
 /ropensci/
 /ropensci-org/
 /ropensci-review-tools/
@@ -10,3 +9,6 @@
 # Personal shell tooling: ro-* scripts embed their prompt text as heredocs.
 # Not curated KB content, so OK's frontmatter requirement does not apply.
 /tools/
+
+# Implementation plans: committed working documents, edited with native tools.
+/plans/

@@ -121,7 +121,7 @@ Wiki and PR cannot contaminate each other because they are different branches in
 | ropensci/software-review | [wiki/OVERVIEW.md](https://github.com/maurolepore/software-review/blob/wiki/wiki/OVERVIEW.md) | `ropensci/software-review-wiki/` | `mine/wiki` (maurolepore/software-review) |
 | ropensci-review-tools/dashboard | [wiki/OVERVIEW.md](https://github.com/maurolepore/dashboard/blob/wiki/wiki/OVERVIEW.md) | `ropensci-review-tools/dashboard-wiki/` | `mine/wiki` (maurolepore/dashboard) |
 
-Pending rows come from the [per-repo codebase wiki plan](../plans/maurolepore/ropensci-system/2026-11-26-per-repo-codebase-wikis.md):
+Pending rows come from the per-repo codebase wiki plan (`plans/maurolepore/ropensci-system/2026-11-26-per-repo-codebase-wikis.md`):
 
 | Wave | Repo | Worktree | Branch pushed to |
 | --- | --- | --- | --- |

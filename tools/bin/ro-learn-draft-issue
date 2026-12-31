@@ -18,7 +18,7 @@ fi
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 Draft an issue and the PR that fixes it as one plan in the KB (ropensci-system/).
 
-1. Create the plan with the OpenKnowledge MCP tools at plans/<owner>/<repo>/YYYY-MM-DD-<slug>.md, with frontmatter `type: Plan` and `status: draft`. <owner>/<repo> is the repo that will hold the issue: usually the repo whose code changes, but never ropensci/software-review, whose issues are package submissions (use ropensci/software-review-meta). <slug> is the title in kebab-case.
+1. Create the plan at plans/<owner>/<repo>/YYYY-MM-DD-<slug>.md, with frontmatter `type: Plan` and `status: draft`. <owner>/<repo> is the repo that will hold the issue: usually the repo whose code changes, but never ropensci/software-review, whose issues are package submissions (use ropensci/software-review-meta). <slug> is the title in kebab-case.
 
 2. Write the issue draft and the PR draft in the plan, both in this shape:
 
@@ -43,7 +43,7 @@ Draft an issue and the PR that fixes it as one plan in the KB (ropensci-system/)
 
 3. Show me the issue draft. File nothing without my approval.
 
-4. File it with `gh issue create --repo <owner>/<repo>`. Then rename the plan to plans/<owner>/<repo>/<number>_<slug>.md with the OpenKnowledge `move` tool, replace `#N` with the number, link the issue in the plan, lint, and commit the KB.
+4. File it with `gh issue create --repo <owner>/<repo>`. Then rename the plan to plans/<owner>/<repo>/<number>_<slug>.md with `git mv`, replace `#N` with the number, link the issue in the plan, and commit the KB.
 
 5. When I ask for the PR, create a branch named `<number>_<slug>`, like the plan, in the clone whose code changes, from the up-to-date branch the PR will target: usually the default branch, but `ropensci` for ropensci-org/buffy. Commit the change there and update the PR draft in the plan. Don't push or open the PR unless I ask.
 
