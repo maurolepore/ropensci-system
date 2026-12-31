@@ -86,3 +86,7 @@ The branch departs from the change table above after three review passes (clarit
 Spanish and Portuguese follow the same structure ("Todos los envíos comienzan…", "Todas as submissões começam…") and still need a native-speaker check.
 
 Not changed, flagged: the editor guide's "Look over submissions in `0/presubmission` and `1/editorial-team-prep`" (all three languages; Spanish says `0/editorial-team-prep`) names a label that doesn't exist in ropensci/software-review, which has only `0/editorial-team-prep`.
+
+## Addendum 2026-12-31: typo fixes moved to #1084
+
+The two "Also fixed" typos above touched lines this PR would not otherwise change, so they moved to [ropensci/dev_guide#1084](https://github.com/ropensci/dev_guide/pull/1084) ([plan](1084_fix-two-typos-in-the-author-guide.md)). #1083's single commit was amended without them and force-pushed.
