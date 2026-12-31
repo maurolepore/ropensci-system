@@ -90,3 +90,7 @@ Not changed, flagged: the editor guide's "Look over submissions in `0/presubmiss
 ## Addendum 2026-12-31: typo fixes moved to #1084
 
 The two "Also fixed" typos above touched lines this PR would not otherwise change, so they moved to [ropensci/dev_guide#1084](https://github.com/ropensci/dev_guide/pull/1084) ([plan](1084_fix-two-typos-in-the-author-guide.md)). #1083's single commit was amended without them and force-pushed.
+
+## Addendum 2026-12-31: "discuss", not "decide"
+
+The policies sentence now says the editors "discuss" (Spanish and Portuguese "discute") whether the package fits, matching the author guide in all three languages (maurolepore's preference). Amended into #1083's single commit and force-pushed.
