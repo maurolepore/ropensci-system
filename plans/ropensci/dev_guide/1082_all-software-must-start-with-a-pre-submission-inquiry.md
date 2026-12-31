@@ -70,11 +70,4 @@ Title: All software must start with a pre-submission inquiry
 Relates to:
 - Closes #1082
 - Merge after ropensci/software-review#850
-- ropensci/software-review-meta#132
-
----
-
-The dev guide now says that all software must start with a pre-submission inquiry, not only statistical software. The author guide and the policies say so where they explain scope and how to submit, in English, Spanish, and Portuguese. The editor guide now says that new full submissions already carry the `0/editorial-team-prep` label.
-
-I'll merge after review by maelle. The Spanish and Portuguese wording needs a native-speaker check. After merging I'll check the rendered pages in all three languages. If something looks wrong I'll revert.
 ````
