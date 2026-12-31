@@ -115,3 +115,16 @@ Assigning an editor keeps the review stage
 A second example, at `0/editorial-team-prep` the command adds `1/editor-checks` and removes `0/`, was added back at maurolepore's request. It already passes, so it's a guard, not a red test: it must stay green through every cycle, which proves the fix leaves the first assignment alone.
 
 The spec records label calls in plain arrays instead of using `have_received`. A failed `have_received` prints the whole responder, and its settings hold values that the production config's ERB reads from the shell environment (`AIRTABLE_API_KEY` among them). `submissions_trigger_external_services_spec.rb` has the same exposure if one of its `have_received` expectations fails. Any spec that loads `settings-production.yml` should avoid matchers that print the responder.
+
+### 2026-12-31: green
+
+The branch has four unpushed commits on top of `origin/ropensci`:
+
+| Commit | Stage | Full suite |
+| --- | --- | --- |
+| `e1c0c65` | Red: #805 replay (maurolepore) | 1 failure, the new test |
+| `fb75562` | Guard: `0/` to `1/` (maurolepore) | same |
+| `2d4bbf4` | Green for #805: guard in `process_adding_labels`, plus the setting on `assign_editor` | 952 examples, 3 failures |
+| `d17af20` | Green: look up labels only when the setting is set | 952 examples, 0 failures |
+
+This departs from the cycles above. The guard was written straight from the outer test, so step 2's unit test never ran red. Step 3's red came from three existing `label_command_responder_spec.rb` examples (lines 44, 51, 93): the unconditional `issue_labels` call broke them, so no new test was needed. The generic setting has no unit test in `responder_spec.rb` yet, and one written now would pass on arrival. Steps 6 to 8 (docs, wiki, PR) are open.
