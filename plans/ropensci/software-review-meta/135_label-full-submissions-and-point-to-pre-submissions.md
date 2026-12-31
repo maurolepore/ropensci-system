@@ -56,7 +56,7 @@ The base is the `about:` text restored on 2027-01-04, when the holiday banner (a
 
 ## PR draft
 
-Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `8880149`, not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
+Repo: `ropensci/software-review`. Local branch `135_label-full-submissions-and-point-to-pre-submissions`, commit `f6298f9` (message = this PR draft), not pushed, based on `un-pause` (`7808a17`, the holiday-banner revert, PR [#838](https://github.com/ropensci/software-review/pull/838), merging on 2027-01-04), so its diff shows only this change. Open the PR with base `un-pause`; when #838 merges and `un-pause` is deleted, GitHub retargets it to `main` (the default branch, so the closing keywords apply). Merge only after that.
 
 Title: Label full submissions and point authors to pre-submissions
 
