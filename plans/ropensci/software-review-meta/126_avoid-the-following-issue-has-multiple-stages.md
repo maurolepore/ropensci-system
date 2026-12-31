@@ -51,14 +51,25 @@ Rejected alternatives:
 
 In `ropensci-org/buffy`, branch `97_keep-stage-when-reassigning-editor` off `origin/ropensci`. Run specs with `bundle exec rspec`, using the [dev environment](../../ropensci-org/buffy/2026-10-24-buffy-dev-environment.md). Each cycle adds one test, sees it fail, and then writes only the code that test needs. The outer test replays #805 and stays red while the inner cycles build the setting.
 
-1. **Outer red: replay #805 against the production config.** `spec/responders/ropensci/assign_editor_keeps_stage_spec.rb` builds `AssignEditorResponder` from `settings-production.yml`. On an issue labeled `2/seeking-reviewer(s)`, `assign @new-editor as editor` must assign the editor and add no label. It fails today.
+### Where the tests go
+
+| Test | File | Why there |
+| --- | --- | --- |
+| #805 replay; `0/` guard | `spec/responders/ropensci/assign_editor_keeps_stage_spec.rb` (new) | They test ropensci's production config. `assign_editor_responder_spec.rb` tests the generic responder with made-up params, and the only other production-config spec (`submissions_trigger_external_services_spec.rb`) covers opening a submission. The new file follows that spec's pattern: one production scenario per file. |
+| The setting skips `add_labels`; no extra GitHub call without it | `spec/responder_spec.rb`, a new `context` inside `labeling` / `#process_adding_labels` | The guard goes into `Responder#process_adding_labels`, which this block already tests. The context sets its own params, so the block's existing examples keep theirs. |
+
+`assign_editor_responder_spec.rb` gets no new tests, because `AssignEditorResponder` doesn't change. Both production-config specs have their own copy of the `production_config` helper. Two copies are cheap, and moving it to `spec/support/` would change an unrelated spec, so it waits for a third copy.
+
+### Cycles
+
+1. **Outer red: replay #805.** In the new spec, on an issue labeled `2/seeking-reviewer(s)`, `assign @new-editor as editor` must assign the editor and add no label. It fails today. The same file has a guard: at `0/editorial-team-prep`, the command adds `1/editor-checks` and removes `0/`. The guard passes today and must stay green, so that step 4 can't list the wrong stages.
 2. **Inner cycle: the setting skips `add_labels`.**
-   - Red: in `spec/responder_spec.rb`, in the `#process_adding_labels` block, set `add_labels_unless_labeled` and give the issue a listed label. Expect no `label_issue` call.
+   - Red: in the new `responder_spec.rb` context, set `add_labels_unless_labeled`, and have `issue_labels` return a listed label. Expect no `label_issue` call.
    - Green: in `Responder#process_adding_labels`, return early when `issue_labels` includes a label listed in the setting.
 3. **Inner cycle: a responder without the setting makes no extra GitHub call.**
-   - Red: without the setting, expect `issue_labels` never to be called. Step 2's minimal code calls it every time, so this test fails.
+   - Red: in the same context, without the setting, expect `issue_labels` never to be called. Step 2's minimal code calls it every time, so this test fails.
    - Green: check that the setting is present before calling `issue_labels`.
-4. **Outer green: config.** Add `add_labels_unless_labeled` (stages `2/` to `6/`) to `assign_editor` in `config/settings-production.yml`. Step 1 now passes.
+4. **Outer green: config.** Add `add_labels_unless_labeled` (stages `2/` to `6/`) to `assign_editor` in `config/settings-production.yml`. Step 1 now passes, and the guard is still green.
 5. **Refactor**, if the guard reads poorly. Then run the full suite with no failures. The existing example "should label issue with defined labels" already covers adding labels when the setting is absent.
 6. **Docs:** add the setting to `docs/labeling.md`, in one sentence and one example.
 7. **Wiki:** update labeling in `ropensci-org/buffy-wiki/` (`concepts/responder.md`).
