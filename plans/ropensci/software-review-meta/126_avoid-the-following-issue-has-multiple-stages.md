@@ -90,3 +90,22 @@ This happened again in ropensci/software-review#805: after `seeking reviewers`, 
 
 I'd like to add an opt-in labeling setting, `add_labels_unless_labeled`: if the issue already has any of the listed labels, the responder skips `add_labels`. `assign_editor` would list the stages from `2/` to `6/`, so reassigning an editor keeps the current stage. Unlike `if: labels:`, it never rejects the command.
 ````
+
+## Progress
+
+### 2026-12-31: step 1 red
+
+Branch `97_keep-stage-when-reassigning-editor` off `origin/ropensci` (`d927b5e`); `spec/responders/ropensci/assign_editor_keeps_stage_spec.rb` is untracked and not committed. Output:
+
+```
+Assigning an editor keeps the review stage
+  doesn't add 1/editor-checks to a submission seeking reviewers (FAILED - 1)
+  moves a submission from 0/editorial-team-prep to 1/editor-checks
+
+  1) ... Failure/Error: expect(@added).to be_empty
+       expected `[["1/editor-checks"]].empty?` to be truthy, got false
+
+2 examples, 1 failure
+```
+
+The spec records label calls in plain arrays instead of using `have_received`. A failed `have_received` prints the whole responder, and its settings hold values that the production config's ERB reads from the shell environment (`AIRTABLE_API_KEY` among them). `submissions_trigger_external_services_spec.rb` has the same exposure if one of its `have_received` expectations fails. Any spec that loads `settings-production.yml` should avoid matchers that print the responder.
