@@ -33,7 +33,7 @@ Draft an issue and the PR that fixes it as one plan in the KB (ropensci-system/)
    <description>
    ```
 
-   - Title: imperative, specific, under ~60 characters. Use it for both the issue and the PR; it becomes the commit message and the NEWS.md entry.
+   - Title: specific, under ~60 characters. Use it for both the issue and the PR; it becomes the commit message and the NEWS.md entry.
    - Relates to: one list item (`- ` or `* `) per page that shows the problem. For a whole issue or PR write `#N` in the same repo or `owner/repo#N` in another: GitHub unfurls a reference in a list into its title and state[^refs]. For anything finer (a comment, a failed run) use its URL.
    - In the PR, the first item is `- Closes #N`, or `- Closes owner/repo#N` when the issue is in another repo. Closing keywords (`Closes`, `Fixes`, `Resolves`) work only when the PR targets the default branch[^close]; otherwise, close the issue by hand after merging.
    - Keep a blank line above `---`, or the text above it becomes a heading.
