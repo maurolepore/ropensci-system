@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   cat <<'HELP'
-Print a prompt for clear writing and proofreading based on Gopen and Swan's "The Science of Scientific Writing", covering its seven reader-expectation principles (subject-verb separation, stress and topic positions, old and new information, action in the verb) and proofreading rules.
+Print a prompt for clear writing based on Gopen and Swan's "The Science of Scientific Writing", covering its seven reader-expectation principles (subject-verb separation, stress and topic positions, old and new information, action in the verb).
 
 Usage:
   ro-learn-writing [-c|--copy]

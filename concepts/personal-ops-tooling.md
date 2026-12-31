@@ -196,6 +196,9 @@ sources:
   - id: learn-draft-issue-template
     title: tools/bin/ro-learn-draft-issue
     resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-draft-issue
+  - id: learn-proofreading-template
+    title: tools/bin/ro-learn-proofreading
+    resource: /Users/maurolepore/git/ropensci-system/tools/bin/ro-learn-proofreading
 title: Personal ops tooling (ro-*)
 status: draft
 tags:
@@ -260,7 +263,7 @@ maurolepore's personal tools. They are not part of official rOpenSci infrastruct
 
 ## Prompt templates
 
-Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-draft-issue`, `ro-learn-estimate-stats-compliance`, `ro-learn-pause-system`, `ro-learn-polish-and-update-commands`, `ro-learn-review`, and `ro-learn-writing`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-break`, `ro-pattern-editor-checks-intro`, `ro-pattern-eic-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-bad`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-inform-change-to-pre-submission`, `ro-pattern-invite-full-submission`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
+Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and prints it to stdout, so it works from any directory with no separate template file to keep in sync. With `-c`/`--copy` it also copies the text to the clipboard through `ro-copy-out`[^copy-out-script]. Naming follows `ro-learn-<name>` (`ro-learn-full-to-pre-submission-conversion` for the `pre-submission-conversion` text, named after its input format, `ro-learn-checklist-for-any-role`, `ro-learn-draft-issue`, `ro-learn-estimate-stats-compliance`, `ro-learn-pause-system`, `ro-learn-polish-and-update-commands`, `ro-learn-proofreading`, `ro-learn-review`, and `ro-learn-writing`), `ro-checklist-<name>` (`ro-checklist-editor`, `ro-checklist-blog-new-editor`, `ro-checklist-onboard-editor`, `ro-checklist-offboard-editor`, and `ro-checklist-rotate-gh-pat-in-server`, and `ro-checklist-update-pkgcheck-users` - though `ro-checklist-workday` opens a hosted gist instead of printing text), and `ro-pattern-<name>` (`ro-pattern-break`, `ro-pattern-editor-checks-intro`, `ro-pattern-eic-intro`, `ro-pattern-stats-need-pre-submission`, `ro-pattern-estimate-stats-compliance`, `ro-pattern-short-history`, `ro-pattern-repo-stability`, `ro-pattern-large-backlog`, `ro-pattern-large-repo`, `ro-pattern-large-codebase`, `ro-pattern-see-goodpractice`, `ro-pattern-address-goodpractice`, `ro-pattern-pkgcheck-summary-looks-bad`, `ro-pattern-pkgcheck-summary-looks-good`, `ro-pattern-thanks-for-sharing`, `ro-pattern-use-pkgdown-github-pages`, `ro-pattern-hold`, `ro-pattern-inform-change-to-pre-submission`, `ro-pattern-invite-full-submission`, `ro-pattern-on-cran`, `ro-pattern-see-pkgmatch`, `ro-pattern-explain-category`, and `ro-pattern-seems-in-scope`) - ready to paste or to feed a prompt to an agent.
 
 | Template | Description |
 | --- | --- |
@@ -301,7 +304,8 @@ Each prompt script in `tools/bin/` embeds its text in a quoted heredoc and print
 | `pattern-on-cran`[^pattern-on-cran-template] | Ready-to-paste note that the package is already on CRAN and that review feedback may bring renaming and breaking changes; printed by `ro-pattern-on-cran`. |
 | `pattern-see-pkgmatch`[^pattern-see-pkgmatch-template] | Ready-to-paste note pointing to the pkgmatch results to spot similar packages the authors may not know about; printed by `ro-pattern-see-pkgmatch`. |
 | `pattern-seems-in-scope`[^pattern-seems-in-scope-template] | Ready-to-paste note that the package seems in scope pending the handling editor's deeper checks; printed by `ro-pattern-seems-in-scope`. |
-| `learn-writing`[^learn-writing-template] | Prompt for clear writing and proofreading based on Gopen and Swan's "The Science of Scientific Writing": its seven reader-expectation principles and paragraph-by-paragraph proofreading; printed by `ro-learn-writing`. |
+| `learn-writing`[^learn-writing-template] | Prompt for clear writing based on Gopen and Swan's "The Science of Scientific Writing": its seven reader-expectation principles; printed by `ro-learn-writing`. |
+| `learn-proofreading`[^learn-proofreading-template] | Prompt for an agent asked to proofread a file: work paragraph by paragraph with a TODO list for each top-level section, fix spelling, grammar, and minor problems, flag unclear or ambiguous sentences with FIXME comments, and report only changes; printed by `ro-learn-proofreading`. |
 
 ## Help
 
@@ -330,6 +334,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 | `ro-learn-full-to-pre-submission-conversion` | `ro-learn-full-to-pre-submission-conversion 842` |
 | `ro-learn-pause-system` | `ro-learn-pause-system` |
 | `ro-learn-polish-and-update-commands` | `ro-learn-polish-and-update-commands` |
+| `ro-learn-proofreading` | `ro-learn-proofreading` |
 | `ro-learn-review` | `ro-learn-review` |
 | `ro-learn-writing` | `ro-learn-writing` |
 | `ro-learn-summarize-thread` | `ro-learn-summarize-thread` |
@@ -426,6 +431,7 @@ Every script in `tools/bin/` answers `-h` / `--help` with its purpose, `Usage:`,
 [^learn-review-template]: Source `learn-review-template` - see frontmatter `sources`.
 [^learn-draft-issue-template]: Source `learn-draft-issue-template` - see frontmatter `sources`.
 [^learn-writing-template]: Source `learn-writing-template` - see frontmatter `sources`.
+[^learn-proofreading-template]: Source `learn-proofreading-template` - see frontmatter `sources`.
 [^pattern-hold-template]: Source `pattern-hold-template` - see frontmatter `sources`.
 [^pattern-on-cran-template]: Source `pattern-on-cran-template` - see frontmatter `sources`.
 [^pattern-see-pkgmatch-template]: Source `pattern-see-pkgmatch-template` - see frontmatter `sources`.

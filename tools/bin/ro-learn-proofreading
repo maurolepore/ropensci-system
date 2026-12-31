@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Print a prompt for proofreading a file paragraph by paragraph, fixing spelling, grammar, and minor problems, flagging unclear sentences with FIXME comments, and reporting only changes.
+
+Usage:
+  ro-learn-proofreading [-c|--copy]
+
+  -c, --copy  Also copy the text to the clipboard.
+
+Example:
+  ro-learn-proofreading
+HELP
+  exit 0
+fi
 
 cat <<'RO_TEMPLATE_EOF' | ro-copy-out "$@"
 If the user asks you to proofread a file, act as an expert proofreader and editor with a deep understanding of clear, engaging, and well-structured writing.
